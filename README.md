@@ -96,9 +96,9 @@ npx um-love-ui design check src          # 記録の抜け、根拠のない決�
 画面を作る・直すときは、先に `npx um-love-ui design` を読み、設計の記録を書いてから始める。
 ```
 
-## 不具合・脆弱性・開発
+## 不具合・提案・脆弱性
 
-不具合と提案は [Issue](https://github.com/uumee-dev/um-love-ui/issues) へ。脆弱性は、[SECURITY.md](https://github.com/uumee-dev/um-love-ui/blob/main/SECURITY.md) の手順で、公開せずに送ってください。開発への参加は [CONTRIBUTING.md](https://github.com/uumee-dev/um-love-ui/blob/main/CONTRIBUTING.md) を見てください。
+不具合と提案は [Issue](https://github.com/uumee-dev/um-love-ui/issues) へ。脆弱性は、[SECURITY.md](https://github.com/uumee-dev/um-love-ui/blob/main/SECURITY.md) の手順で、公開せずに送ってください。プルリクエストは受け付けていません。
 
 ## ライセンス
 

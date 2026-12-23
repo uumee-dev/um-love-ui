@@ -29,15 +29,18 @@ function run([topic, command, target]: string[]): number {
   }
   if (command === "new" && target) {
     const path = target.replace(/(?:\.design\.md|\.[jt]sx?)?$/, ".design.md");
-    if (existsSync(path)) {
-      console.error(`${path} は、すでにあります`);
-      return 1;
-    }
     if (!existsSync(dirname(path))) {
       console.error(`${dirname(path)} がありません`);
       return 1;
     }
-    writeFileSync(path, TEMPLATE(basename(path).replace(/\.design\.md$/, ".tsx")));
+    try {
+      // wx: すでにあれば失敗する。先に有無を調べると、その間に作られた記録を上書きしうる
+      writeFileSync(path, TEMPLATE(basename(path).replace(/\.design\.md$/, ".tsx")), { flag: "wx" });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      console.error(`${path} は、すでにあります`);
+      return 1;
+    }
     console.log(`${path} を作りました。先に書いてから、画面を書きます`);
     return 0;
   }
