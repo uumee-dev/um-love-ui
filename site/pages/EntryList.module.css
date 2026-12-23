@@ -1,0 +1,19 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+}
+/* 低い画面では、名前の並びだけを送る。分類の欄は、いつも見える */
+.scroller {
+  min-height: 0;
+  overflow-y: auto;
+}
+/* 名前は短いので 2 列にして、いちばん多い分類も、送らずに見渡せるようにする */
+.names {
+  columns: 2;
+  column-gap: 0.25rem;
+}
+.names > * {
+  break-inside: avoid;
+}

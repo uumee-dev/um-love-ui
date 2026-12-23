@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // ライブラリの入口（src/index.ts）は vite.config.ts から knip が見つける。画面（site/）の入口はここに書く（tools/ のスクリプトは .mise.toml から見つける）
+  "entry": ["site/main.tsx"],
+  // サイトは、利用側と同じ名前（@uumee/um-love-ui）で読む。CSS の場所は、vite.site.config.ts の alias と同じ
+  "paths": {
+    "@uumee/um-love-ui/fonts.css": ["src/styles/fonts.css"],
+    "@uumee/um-love-ui/styles.css": ["src/styles/global.css"]
+  },
+  "project": ["src/**/*.{ts,tsx,css}", "site/**/*.{ts,tsx,css}", "tools/**/*.ts"]
+}

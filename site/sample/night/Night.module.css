@@ -1,0 +1,212 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  container-type: inline-size;
+}
+/* 選んだ店の絵まで戻すとき、上の端に張り付かせない */
+.anchor {
+  scroll-margin-block: 1rem;
+}
+.stage {
+  position: relative;
+  display: grid;
+  min-height: clamp(24rem, 34cqw, 30rem);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--veil);
+  color: var(--foreground);
+  box-shadow: var(--card-shadow);
+  isolation: isolate;
+}
+.stage > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+.entering {
+  animation: entering var(--duration-slow) var(--ease-out-strong) both;
+}
+@keyframes entering {
+  from {
+    opacity: 0;
+  }
+}
+/* 字の後ろだけを沈める。店の側は、絵のまま見せる */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, color-mix(in oklab, var(--veil) 92%, transparent) 18%, transparent 52%);
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+  width: min(100%, 27rem);
+  padding: 1.75rem;
+}
+.about h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.kind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.note {
+  max-width: 23rem;
+  line-height: 1.75;
+}
+.stay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.5rem;
+  align-items: baseline;
+  min-height: 2.25rem;
+}
+.stay b {
+  color: var(--primary-ink);
+  font-size: 1.375rem;
+}
+.stay small {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.875rem;
+}
+.facts li {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+.facts svg,
+.leave svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-foreground);
+}
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 2.5rem;
+  align-items: start;
+}
+.count {
+  font-variant-numeric: tabular-nums;
+}
+.seats {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 56rem;
+}
+.seats > li {
+  display: grid;
+  grid-template-columns: 15rem 9rem minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--border),
+    var(--card-shadow);
+}
+.seats img {
+  width: 100%;
+  height: 100%;
+  min-height: 9rem;
+  object-fit: cover;
+}
+/* 半券のように、出る時刻を切り取り線で分ける */
+.leave {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px dashed var(--border);
+}
+.leave span {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+.leave b {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.leave small,
+.seat p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.seat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  justify-content: center;
+  padding: 1rem 1.25rem;
+}
+.seat h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.375rem;
+}
+@container (max-width: 44rem) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* 狭い所では、上に絵、下に字。店が字に隠れない */
+  .stage {
+    /* 店を替えても、下の一覧が上下に動きにくい高さ */
+    min-height: 37rem;
+    align-content: start;
+    padding-top: 14rem;
+  }
+  .stage > img {
+    height: 16rem;
+    object-position: 66% 60%;
+  }
+  .stage::before {
+    height: 16rem;
+    background: linear-gradient(to bottom, transparent 62%, var(--veil));
+  }
+  .about {
+    width: 100%;
+    padding: 0.75rem 1.25rem 1.25rem;
+  }
+  .note {
+    max-width: none;
+  }
+  .about h2 {
+    font-size: 1.75rem;
+  }
+}
+@media (max-width: 47.99rem) {
+  .seats > li {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+  .seats img {
+    grid-column: 1 / -1;
+    height: 9rem;
+  }
+}

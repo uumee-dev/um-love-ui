@@ -1,0 +1,17 @@
+name: 提案
+description: 足してほしいコンポーネントや、変えてほしい動き
+labels: [enhancement]
+body:
+  - type: textarea
+    id: scene
+    attributes:
+      label: 使う場面
+      description: だれが、どの画面で、何をするときに要るか
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: ほしい動き
+    validations:
+      required: true

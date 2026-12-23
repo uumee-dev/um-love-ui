@@ -1,0 +1,12 @@
+{
+  /* 型（.d.ts）だけを dist/ に出す。JS と CSS は vite build が出す */
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}

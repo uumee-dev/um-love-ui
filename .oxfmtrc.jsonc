@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  // 改行はどの環境でも LF（.gitattributes で取り出しも LF にそろえる）。auto がないため決め打ちにする
+  "endOfLine": "lf",
+  "sortImports": { "newlinesBetween": false },
+  // JSONC を読む道具（knip・fallow など）には、末尾のカンマを読めないものがあるため
+  "overrides": [{ "files": ["*.jsonc"], "options": { "trailingComma": "none" } }],
+  "ignorePatterns": [
+    "dist",
+    // 文章と CI の設定は、書式をそろえない
+    "**/*.md",
+    "**/*.yml",
+    "**/*.yaml",
+    "**/*.html"
+  ]
+}

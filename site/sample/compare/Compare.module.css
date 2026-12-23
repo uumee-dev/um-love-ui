@@ -1,0 +1,106 @@
+/* 1 件だけを読んで返す画面。読む幅に収め、題名を主役にする */
+.reply {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: min(100%, 40rem);
+  margin-inline: auto;
+}
+.letter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.next {
+  display: flex;
+  flex: 1;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 12rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.next svg {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+/* 上で比べて、選んだ人の中身を下で直す */
+.load {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+.sub {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+}
+.sub span {
+  color: var(--danger-ink);
+  font-variant-numeric: tabular-nums;
+}
+/* 質問の文を、引用として読ませる。件数は左の決まった幅に大きく置き、上から順に見比べる */
+.repeat {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.answer {
+  min-height: 2lh;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+.answer b {
+  color: var(--primary-ink);
+}
+.questions {
+  display: flex;
+  flex-direction: column;
+}
+.questions li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+.questions li[data-added] q {
+  color: var(--muted-foreground);
+}
+.count {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.count b {
+  padding-right: 0.125rem;
+  font-size: 1.75rem;
+}
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+@container compare (max-width: 34rem) {
+  .questions li {
+    grid-template-columns: 3.75rem 1fr;
+  }
+  .questions li > button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

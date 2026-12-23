@@ -1,0 +1,107 @@
+.lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(2.5rem, 9dvh, 6rem) 0 clamp(3rem, 9dvh, 5.5rem);
+  text-align: center;
+}
+.lead span {
+  display: inline-block;
+}
+.lead h1 {
+  /* いちばん長い行（11 字）が、スマホでも途中で折れない大きさ */
+  font-size: min(1rem + 4.4vw, (100vw - 2rem) / 11.5, 4.5rem);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.lead h1 span {
+  display: block;
+}
+/* 灯りがともっているのは、この言葉だけ */
+.lead em {
+  color: var(--primary-ink);
+  font-style: normal;
+  text-shadow: 0 0 0.6em color-mix(in oklab, var(--primary) 75%, transparent);
+}
+.lead p {
+  padding-top: 1.25rem;
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);
+  line-height: 1.8;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  padding-top: 2.25rem;
+}
+/* 主ナビに同じ入口がある広い画面では、重ねて置かない */
+.guides {
+  display: none;
+}
+@media (max-width: 639.98px) {
+  .guides {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    padding-top: 1.5rem;
+  }
+}
+/* 部品の並び。言葉より先に目に入らないように、小さく暗くして、下へ薄れさせる。ポインターを乗せた 1 つだけ、明るくする */
+.place {
+  container-type: inline-size;
+  max-height: 34rem;
+  overflow: clip;
+  zoom: 0.82;
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
+.board > div > * {
+  opacity: 0.45;
+  filter: saturate(0.55);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-strong),
+    filter var(--duration-slow) var(--ease-out-strong);
+}
+.board > div > *:hover,
+.board > div > *:focus-within {
+  opacity: 1;
+  filter: none;
+}
+.board {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+.board > div {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+  min-width: 0;
+}
+/* 入る列だけを出す。下に回すと、薄れて見えない所に操作できるものが残る */
+.board > div:nth-child(n + 2) {
+  display: none;
+}
+@container (min-width: 40rem) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .board > div:nth-child(2) {
+    display: grid;
+  }
+}
+@container (min-width: 60rem) {
+  .board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .board > div:nth-child(3) {
+    display: grid;
+  }
+}
+.center {
+  display: grid;
+  justify-items: center;
+}

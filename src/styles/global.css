@@ -1,0 +1,9 @@
+/*
+ * um-love-ui のスタイルの入口。ビルドすると dist/um-love-ui.css になる（書体は別。fonts.css）。
+ * Tailwind のクラスは components/ui の中でだけ使う。それ以外のファイルは読まない（外に書いても CSS ができない）
+ */
+@import "tailwindcss" source(none);
+@source "../components/ui";
+@import "./tokens.css";
+@import "./shape.css";
+@import "./theme.css";

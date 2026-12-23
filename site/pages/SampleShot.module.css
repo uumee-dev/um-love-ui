@@ -1,0 +1,9 @@
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:global(.dark) .light,
+:global(html:not(.dark)) .dark {
+  display: none;
+}

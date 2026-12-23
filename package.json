@@ -1,0 +1,84 @@
+{
+  "name": "@uumee/um-love-ui",
+  "version": "0.9.2",
+  "description": "アプリの画面を組み立てる、React 19 向けの UI コンポーネントライブラリ",
+  "keywords": [
+    "components",
+    "design-system",
+    "react",
+    "tailwindcss",
+    "ui"
+  ],
+  "homepage": "https://um-love-ui.web.app",
+  "bugs": "https://github.com/uumee-dev/um-love-ui/issues",
+  "license": "MIT",
+  "author": "uumee",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uumee-dev/um-love-ui.git"
+  },
+  "bin": {
+    "um-love-ui": "dist/cli/main.js"
+  },
+  "files": [
+    "AGENTS.md",
+    "dist",
+    "docs",
+    "src/styles"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/um-love-ui.css",
+    "./tailwind.css": "./src/styles/tailwind.css",
+    "./fonts.css": "./src/styles/fonts.css"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && bun run tools/build-design.ts && test -s dist/um-love-ui.css",
+    "site:dev": "vite --config vite.site.config.ts",
+    "site:build": "vite build --config vite.site.config.ts",
+    "site:start": "vite preview --config vite.site.config.ts",
+    "tsc": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings --report-unused-disable-directives && oxfmt --check && knip --no-progress",
+    "format": "oxlint --fix && oxfmt",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@fontsource/line-seed-jp": "^5.3.2",
+    "cn": "^0.5.0",
+    "diff": "^9.0.0",
+    "lucide-react": "^1.61.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "knip": "^6.43.0",
+    "oxfmt": "0.74.0",
+    "oxlint": "1.89.0",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -1,0 +1,41 @@
+# main に入ったサイトを、Firebase Hosting に出す。鍵は持たず、GitHub の身元で入る（Workload Identity Federation）
+name: site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+
+jobs:
+  deploy:
+    # 置き先の設定がないリポジトリ（フォークなど）では動かさない
+    if: vars.GCP_PROJECT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: site
+      url: https://um-love-ui.web.app
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - run: bun install --frozen-lockfile
+      - run: mise run site:build
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - run: npx --yes "firebase-tools@$FIREBASE_TOOLS" deploy --only hosting --project "$GCP_PROJECT" --non-interactive
+        env:
+          FIREBASE_TOOLS: 16.0.1
+          GCP_PROJECT: ${{ vars.GCP_PROJECT }}

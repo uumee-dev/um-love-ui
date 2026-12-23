@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 脆弱性の報告
+    url: https://github.com/uumee-dev/um-love-ui/security/advisories/new
+    about: 公開の Issue には書かず、ここから送ってください

@@ -1,0 +1,9 @@
+/*
+ * Tailwind CSS 4 を使うアプリ向けの入口。アプリの CSS で @import "tailwindcss" の後に読む（styles.css の代わり）。
+ * ビルド済みの CSS を並べて読むと、同じ名前のクラス（.hidden など）が 2 回出て、後のほうが @md:flex などに勝って表示が壊れる。
+ * アプリの Tailwind に、このライブラリのクラスも一緒に作らせて 1 枚にする
+ */
+@source "../../dist/components";
+@import "./tokens.css";
+@import "./shape.css";
+@import "./theme.css";

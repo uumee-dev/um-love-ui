@@ -1,0 +1,215 @@
+/*
+ * um-love-ui の値。色は「地の色相（--hue・--tint）」と「プライマリカラーの色相（--primary-h・--primary-c）」の 4 つから作る。
+ * カラーテーマはこの 4 つだけを替え、明るさ（L）はライト / ダークが決める。だから、どのテーマでも読みやすさが変わらない
+ * （test/theme.test.ts が全テーマで確かめる）。色を混ぜる color-mix は in oklab（色相が回らない）。
+ */
+:root {
+  /* 夜（既定）: 暗い紫にピンク */
+  --hue: 300;
+  --tint: 1;
+  --primary-h: 355;
+  --primary-c: 0.2;
+
+  --radius: 0.75rem;
+  --font-family-sans: "LINE Seed JP", system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --font-family-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* 動き。反応・出現・移動。繰り返す動き（処理中）は loop */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+  --duration-loop: 1400ms;
+  --motion-distance: 0.5rem;
+
+  /* アプリの枠。利用側で替えてよい */
+  --app-header-height: 3.5rem;
+  --app-nav-width: 14rem;
+  --app-nav-rail-width: 5rem;
+  --app-aside-width: 20rem;
+}
+:root[data-theme="kon"] {
+  --hue: 262;
+  --tint: 1.7;
+  --primary-h: 250;
+  --primary-c: 0.16;
+}
+:root[data-theme="sakura"] {
+  --hue: 350;
+  --tint: 1.3;
+  --primary-h: 5;
+  --primary-c: 0.18;
+}
+:root[data-theme="sumi"] {
+  --hue: 50;
+  --tint: 0.35;
+  --primary-h: 29;
+  --primary-c: 0.19;
+}
+
+/* ライト */
+:root {
+  /*
+   * 面の段。奥から手前へ 地 → 枠（ヘッダー・ナビ）→ 面（一覧・まとまり）→ 手前の面（選んだ 1 件）→ 浮く面。
+   * 手前ほど明るい。--well は、文字を書き込む所のくぼみ
+   */
+  --background: oklch(0.945 calc(0.012 * var(--tint)) var(--hue));
+  --frame: oklch(0.972 calc(0.008 * var(--tint)) var(--hue));
+  --foreground: oklch(0.24 calc(0.03 * var(--tint)) var(--hue));
+  --card: oklch(0.985 calc(0.004 * var(--tint)) var(--hue));
+  --raised: oklch(1 0 0);
+  --well: oklch(0.96 calc(0.01 * var(--tint)) var(--hue));
+  --popover: oklch(1 0 0);
+  --muted: oklch(0.925 calc(0.016 * var(--tint)) var(--hue));
+  --muted-foreground: oklch(0.47 calc(0.03 * var(--tint)) var(--hue));
+  --primary: oklch(0.56 var(--primary-c) var(--primary-h));
+  /* プライマリカラーを文字に使うとき。塗りとは明るさが違う */
+  --primary-ink: oklch(0.5 var(--primary-c) var(--primary-h));
+  /* 画面のタイトルの、色の始まり */
+  --title: oklch(0.56 var(--primary-c) var(--primary-h));
+  /* 元に戻せない操作の塗りと、エラーの文字 */
+  --danger: oklch(0.54 0.2 25);
+  --danger-ink: oklch(0.5 0.2 25);
+  /* 増える・良い側の値（ファイルを受け付けた印など） */
+  --gain: oklch(0.47 0.12 155);
+  --border: oklch(0.3 0.06 var(--hue) / 18%);
+  --control-line: oklch(0.3 0.06 var(--hue) / 36%);
+  --float-shadow: 0 0 0 1px oklch(0.24 0.03 var(--hue) / 10%), 0 12px 32px -8px oklch(0.24 0.05 var(--hue) / 28%);
+  --card-shadow: 0 1px 2px oklch(0.24 0.05 var(--hue) / 8%), 0 14px 30px -16px oklch(0.24 0.05 var(--hue) / 26%);
+  --raised-shadow:
+    -14px 0 34px -14px oklch(0.24 0.05 var(--hue) / 24%), 0 22px 44px -14px oklch(0.24 0.05 var(--hue) / 34%);
+  --frame-shadow: 0 0 26px -8px oklch(0.24 0.05 var(--hue) / 22%);
+  /* 分類や人の色。--tone は塗りと縁、--tone-ink は名前の文字 */
+  --tone-l: 0.62;
+  --tone-ink-l: 0.47;
+  /* 灯りの強さ。にじむ光・縁に当たる光・画面の奥の光 */
+  --glow: 55%;
+  --edge: 34%;
+  /* クリックして選ぶ所・操作する所の塗り。どの段の面に置いても、その面より少し明るくなる */
+  --field: oklch(1 0 0 / 62%);
+  /* 面の上の端の見出し・下の端の操作の帯。中身と分ける */
+  --head: color-mix(in oklab, var(--background) 55%, var(--card));
+  --raised-head: color-mix(in oklab, var(--background) 45%, var(--raised));
+  /* 手前の面・浮く面の中に置くまとまり */
+  --nested: color-mix(in oklab, var(--background) 38%, var(--raised));
+  --nested-head: color-mix(in oklab, var(--background) 75%, var(--raised));
+  --haze: 9%;
+  --dots: 13%;
+  /* 動く背景（SceneBackground）の強さ。明るい地では同じ濃さでも重く見え、補足の字が読みにくくなるので弱める */
+  --scene: 30%;
+  color-scheme: light;
+}
+
+/* ダーク。data-on-image（画像の上に重ねる所）の中は、外がライトでも必ずこの値（画像の上で読めるのは、暗い面に白い文字だけ） */
+.dark,
+[data-on-image] {
+  --background: oklch(0.13 calc(0.019 * var(--tint)) var(--hue));
+  --frame: oklch(0.195 calc(0.024 * var(--tint)) var(--hue));
+  --foreground: oklch(0.95 calc(0.01 * var(--tint)) var(--hue));
+  --card: oklch(0.212 calc(0.028 * var(--tint)) var(--hue));
+  --raised: oklch(0.262 calc(0.034 * var(--tint)) var(--hue));
+  --well: oklch(0.168 calc(0.022 * var(--tint)) var(--hue));
+  --popover: oklch(0.275 calc(0.034 * var(--tint)) var(--hue));
+  --muted: oklch(0.32 calc(0.034 * var(--tint)) var(--hue));
+  --muted-foreground: oklch(0.73 calc(0.03 * var(--tint)) var(--hue));
+  --primary: oklch(0.56 var(--primary-c) var(--primary-h));
+  --primary-ink: oklch(0.77 calc(var(--primary-c) * 0.7) var(--primary-h));
+  --title: oklch(0.72 var(--primary-c) var(--primary-h));
+  --danger: oklch(0.54 0.2 25);
+  --danger-ink: oklch(0.76 0.14 22);
+  --gain: oklch(0.8 0.14 158);
+  --border: oklch(0.85 0.07 var(--hue) / 19%);
+  --control-line: oklch(0.85 0.07 var(--hue) / 34%);
+  --float-shadow: 0 0 0 1px oklch(1 0 0 / 12%), 0 12px 32px -4px oklch(0 0 0 / 60%);
+  --card-shadow: 0 1px 2px oklch(0 0 0 / 30%), 0 18px 40px -14px oklch(0 0 0 / 80%);
+  --raised-shadow: -18px 0 44px -12px oklch(0 0 0 / 80%), 0 24px 50px -12px oklch(0 0 0 / 90%);
+  --frame-shadow: 0 0 34px -6px oklch(0 0 0 / 90%);
+  --tone-l: 0.7;
+  --tone-ink-l: 0.82;
+  --glow: 90%;
+  --edge: 60%;
+  --field: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --head: color-mix(in oklab, var(--foreground) 4%, var(--card));
+  --raised-head: color-mix(in oklab, var(--foreground) 4%, var(--raised));
+  --nested: color-mix(in oklab, var(--foreground) 5%, var(--raised));
+  --nested-head: color-mix(in oklab, var(--foreground) 9%, var(--raised));
+  --haze: 24%;
+  --dots: 17%;
+  --scene: 100%;
+  color-scheme: dark;
+}
+
+/* 上の値から作る色。data-on-image の中で計算し直すため、同じ範囲で宣言する */
+:root,
+.dark,
+[data-on-image] {
+  --primary-foreground: oklch(1 0 0);
+  --ring: var(--primary-ink);
+  /* 面の上の縁と、区切りの線の明るい所に当たる光 */
+  --edge-light: color-mix(in oklab, var(--primary-ink) var(--edge), transparent);
+  /* 地と面の間（切り抜きの台など、中身を置く前の場所） */
+  --inset: color-mix(in oklab, var(--card) 55%, var(--background));
+  /* ポインターを乗せた・いま開いている */
+  --hover: color-mix(in oklab, var(--foreground) 7%, transparent);
+  --hover-2: color-mix(in oklab, var(--foreground) 12%, transparent);
+
+  /* 画像の上に敷く幕と、画像の上に置く面 */
+  --veil: oklch(0.12 calc(0.03 * var(--tint)) var(--hue));
+  --glass: color-mix(in oklab, var(--veil) 78%, transparent);
+}
+
+/* 分類と状態の色。data-tone を付けた要素の中で --tone と --tone-ink が決まる */
+:root,
+.dark,
+[data-on-image],
+[data-tone] {
+  --tone-h: var(--hue);
+  --tone-c: 0.02;
+  --tone: oklch(var(--tone-l) var(--tone-c) var(--tone-h));
+  --tone-ink: oklch(var(--tone-ink-l) calc(var(--tone-c) * 0.8) var(--tone-h));
+}
+/* 誰の色でもない選択の印。カラーテーマのプライマリカラーに従う */
+[data-tone="primary"] {
+  --tone-h: var(--primary-h);
+  --tone-c: var(--primary-c);
+}
+[data-tone="pink"] {
+  --tone-h: 355;
+  --tone-c: 0.19;
+}
+[data-tone="sky"] {
+  --tone-h: 235;
+  --tone-c: 0.14;
+}
+[data-tone="amber"] {
+  --tone-h: 75;
+  --tone-c: 0.15;
+}
+[data-tone="emerald"] {
+  --tone-h: 160;
+  --tone-c: 0.14;
+}
+[data-tone="violet"] {
+  --tone-h: 295;
+  --tone-c: 0.17;
+}
+[data-tone="orange"] {
+  --tone-h: 45;
+  --tone-c: 0.17;
+}
+/* 状態の色。分類の色と同じ仕組みで使う（必ず文字かアイコンを添える） */
+[data-tone="success"] {
+  --tone-h: 155;
+  --tone-c: 0.15;
+}
+[data-tone="warning"] {
+  --tone-h: 80;
+  --tone-c: 0.15;
+}
+[data-tone="danger"] {
+  --tone-h: 25;
+  --tone-c: 0.19;
+}
+[data-tone="info"] {
+  --tone-h: 245;
+  --tone-c: 0.15;
+}

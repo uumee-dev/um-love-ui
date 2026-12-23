@@ -1,0 +1,74 @@
+[tools]
+# メジャー（bun はマイナー）まで決める。latest だと入れた時期で版が変わるため
+node = "24"
+bun = "1.4"
+
+[tasks.setup]
+description = "Install dependencies"
+run = "bun install"
+
+[tasks.dev]
+description = "Start the showcase site with HMR (http://localhost:4611/). Reads src/ directly"
+run = "bun run site:dev"
+depends = ["setup"]
+
+[tasks.build]
+description = "Build the library into dist/ (JS, types and um-love-ui.css). Fails if a component has no demo"
+run = "bun run build"
+depends = ["setup", "showcase"]
+
+[tasks.showcase]
+description = "Check that every exported component has a demo in the catalog"
+run = "bun run tools/check-showcase.ts"
+
+[tasks.pack]
+description = "Build and pack the library into um-love-ui.tgz (to try unpublished changes in an app)"
+run = "bun pm pack --filename um-love-ui.tgz --quiet"
+depends = ["build"]
+
+[tasks.package]
+description = "Build, pack and install the package into an empty app to prove that it works for users"
+run = ["bunx publint --strict", "bun run tools/check-package.ts"]
+depends = ["build"]
+
+[tasks."site:build"]
+description = "Build the showcase site into dist-site/"
+run = "bun run site:build"
+depends = ["setup"]
+
+[tasks.start]
+description = "Serve the built showcase site (http://localhost:4610/)"
+run = "bun run site:start"
+depends = ["site:build"]
+
+[tasks.lint]
+description = "Lint, format check and unused-code checks"
+run = "bun run lint"
+
+[tasks.fix]
+description = "Auto-fix lint errors and format code"
+run = "bun run format"
+
+[tasks.typecheck]
+description = "Check TypeScript types"
+run = "bun run tsc"
+
+[tasks.test]
+description = "Run unit tests (vitest)"
+run = "bun run test"
+
+[tasks.check]
+description = "Run all checks (lint, typecheck, unit tests, showcase coverage and motion tokens in CSS)"
+depends = ["lint", "typecheck", "test", "showcase", "motion", "samples"]
+
+[tasks.samples]
+description = "Check that src/cli/samples.json (used to spot copied samples) matches the samples"
+run = "bun run tools/build-design.ts --check"
+
+[tasks."samples:update"]
+description = "Rewrite src/cli/samples.json from the samples"
+run = "bun run tools/build-design.ts --write && bunx oxfmt src/cli/samples.json"
+
+[tasks.motion]
+description = "Check that transitions and animations in CSS use the motion tokens"
+run = "bun run tools/check-css-motion.ts"
