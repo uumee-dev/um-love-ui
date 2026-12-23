@@ -92,13 +92,18 @@ function AppFrameDemo() {
   return (
     <DemoRow
       label="アプリの枠"
-      note="実際の画面では、ページ全体に 1 つだけ置きます。ヘッダーのいちばん左は、いつもアプリの名前です。広い画面では、ナビと中身の境界線を引くと幅が変わり、境界線の上のボタンで、細い帯にできます。小さい画面ではいつも細い帯、スマホでは下に、phoneNav で決めた項目だけを並べます。右のパネルは、ヘッダーの右端のボタンで開き、もう一度押すと閉じます。"
+      note="実際の画面では、ページ全体に 1 つだけ置きます。ヘッダーのいちばん左は、いつもアプリの名前です。そのすぐ右の headerStart には、いま扱っている支社やバージョンなど、アプリ全体に関わるものを置きます。広い画面では、ナビと中身の境界線を引くと幅が変わり、境界線の上のボタンで、細い帯にできます。小さい画面ではいつも細い帯、スマホでは下に、phoneNav で決めた項目だけを並べます。右のパネルは、ヘッダーの右端のボタンで開き、もう一度押すと閉じます。"
       column
     >
       <div style={{ height: "32rem", overflow: "hidden", borderRadius: "var(--radius)" }}>
         <AppFrame
           brand="設備管理"
           onHome={() => setCurrent("facilities")}
+          headerStart={
+            <Text as="span" size="xs" color="muted">
+              東京支社
+            </Text>
+          }
           storageKey="um-love-ui:demo-frame"
           mainMinWidth={20}
           nav={
