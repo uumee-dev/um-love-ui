@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: site
-      url: https://um-love-ui.web.app
+      url: https://love-ui.uumee.dev
     permissions:
       contents: read
       id-token: write

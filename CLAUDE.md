@@ -91,6 +91,6 @@
 
 - npm の `@uumee/um-love-ui`。利用側は、同じ名前で import する（`um-love-ui` の別名で入れているアプリも、そのまま動く）
 - 出し方: `version` を上げて main に入れ、`v` を付けた同じ番号のタグを押す。`release.yml` が検査して npm の公開待ちに置くので、npm の画面で承認する。同じ番号は出し直せない
-- サイトは、main に入ると `site.yml` が https://um-love-ui.web.app に出す。外のサーバーの画像・スクリプト・書体は、`firebase.json` の Content-Security-Policy で止まる
+- サイトは、main に入ると `site.yml` が https://love-ui.uumee.dev に出す。外のサーバーの画像・スクリプト・書体は、`firebase.json` の Content-Security-Policy で止まる
 - ワークフローの Action は、コミットの番号で固定する（更新は Dependabot が送る）
 - PR は Claude が読んでコメントする（`claude-review.yml`）。見ることは、そのファイルの `prompt` に書く
