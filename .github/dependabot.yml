@@ -7,6 +7,10 @@ updates:
     # 出たばかりの版は待つ（乗っ取られた版は、数日のうちに見つかって消えることが多い）。脆弱性の修正は待たずに届く
     cooldown:
       default-days: 7
+    ignore:
+      # Node.js の型は、.mise.toml の Node.js と同じメジャーに合わせる
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       dependencies:
         dependency-type: production
