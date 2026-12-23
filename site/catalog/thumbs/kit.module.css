@@ -1,0 +1,80 @@
+/* 図の色。どれもトークンから作る（テーマとライト / ダークに従う） */
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ink {
+  fill: color-mix(in oklab, var(--foreground) 80%, transparent);
+}
+.soft {
+  fill: color-mix(in oklab, var(--foreground) 32%, transparent);
+}
+.faint {
+  fill: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+.card {
+  fill: var(--card);
+  stroke: var(--control-line);
+}
+.field {
+  fill: var(--field);
+  stroke: var(--control-line);
+}
+.ground {
+  fill: var(--background);
+  stroke: var(--control-line);
+}
+.primary {
+  fill: var(--primary);
+}
+.lit {
+  fill: color-mix(in oklab, var(--primary) 20%, transparent);
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+.danger {
+  fill: var(--danger);
+}
+.dangerLine {
+  fill: none;
+  stroke: var(--danger-ink);
+  stroke-width: 1.5;
+}
+.tone {
+  fill: var(--tone);
+}
+.wash {
+  fill: color-mix(in oklab, var(--tone) 22%, transparent);
+}
+.onPrimary {
+  fill: var(--primary-foreground);
+}
+.scrim {
+  fill: color-mix(in oklab, var(--veil) 55%, transparent);
+}
+.line,
+.accent,
+.dashed,
+.mark,
+.onLine {
+  fill: none;
+  stroke: var(--control-line);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mark {
+  stroke: color-mix(in oklab, var(--foreground) 75%, transparent);
+}
+.accent {
+  stroke: var(--primary-ink);
+  stroke-width: 2;
+}
+.dashed {
+  stroke-dasharray: 3 3;
+}
+.onLine {
+  stroke: var(--primary-foreground);
+  stroke-width: 1.8;
+}

@@ -1,0 +1,58 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+/* PageHeader の下の余白と、並びの間を重ねない */
+.page > :first-child {
+  margin-bottom: -1.5rem;
+}
+.companions {
+  display: block;
+  padding-top: 0.125rem;
+  font-size: 0.75rem;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+/* 名前の先に線を引いて、ここから別のまとまりだと示す（一覧のグループの見出しと同じ形） */
+.section > h2 {
+  display: flex;
+  gap: 0.875rem;
+  align-items: center;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.section > h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--edge-light), var(--border) 45%);
+}
+/* 読む文は、幅いっぱいに伸ばさない */
+.section > p,
+.section > ul {
+  max-width: 52rem;
+}
+.section > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.compact {
+  gap: 1.25rem;
+}
+/* 後ろのまとまり（使い分け・Props）は、デモと取り違えないように空ける */
+.compact .section {
+  margin-top: 1.25rem;
+}
+.section > ul a {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--primary-ink);
+}

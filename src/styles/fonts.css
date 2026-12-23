@@ -1,0 +1,4 @@
+/* 書体。dist/um-love-ui.css には入れず、別に配る（書体のファイルは、利用側のバンドラが @fontsource から運ぶ） */
+@import "@fontsource/line-seed-jp/400.css";
+@import "@fontsource/line-seed-jp/700.css";
+@import "@fontsource/line-seed-jp/800.css";

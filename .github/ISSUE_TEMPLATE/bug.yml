@@ -1,0 +1,29 @@
+name: 不具合の報告
+description: 動かない、表示が崩れる、読み上げられないなど
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: um-love-ui の版
+      placeholder: 0.9.2
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きること
+      description: 期待した動きと、実際の動き。画像があると分かりやすくなります
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: 再現するコードか手順
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: ブラウザと OS
+      placeholder: Firefox、Android

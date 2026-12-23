@@ -1,0 +1,49 @@
+.page {
+  container-type: inline-size;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+.cell {
+  min-width: 0;
+}
+.cell > * {
+  height: 100%;
+}
+/* 写真と名前を 1 つの列にする。横に送っても、何の行かが残る */
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+/* 列が詰まっても、名前は 1 文字ずつ縦に折れない（表を横に送る） */
+.name b {
+  min-width: 7em;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.thumb {
+  width: 4rem;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 6px);
+}
+.owner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+/* 狭い幅では、名前を読めることを優先して、写真を省く */
+@container (max-width: 40rem) {
+  .thumb {
+    display: none;
+  }
+}

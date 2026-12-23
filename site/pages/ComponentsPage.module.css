@@ -1,0 +1,68 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--card);
+  box-shadow:
+    inset 0 1px 0 0 var(--edge-light),
+    inset 0 0 0 1px var(--border),
+    var(--card-shadow);
+}
+.item:hover {
+  box-shadow: inset 0 0 0 1px var(--control-line);
+  background: color-mix(in oklab, var(--foreground) 4%, var(--card));
+}
+.item:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.figure {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--head);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.625rem 0.75rem 0.75rem;
+  overflow-wrap: anywhere;
+}
+.text small,
+.text > span {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.text > span {
+  padding-top: 0.25rem;
+  font-size: 0.8125rem;
+}
+.grid[data-lone] > .item:last-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: stretch;
+}
+.grid[data-lone] > .item:last-child .figure {
+  flex: none;
+  width: 13rem;
+  align-content: center;
+}
+/* 狭い幅では、図を左に置いて 1 列にする。縦に並べると、一覧が長くなりすぎる */
+@media (max-width: 30rem) {
+  .item {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .figure {
+    flex: none;
+    width: 7.5rem;
+    padding: 0.5rem;
+    align-content: center;
+  }
+}

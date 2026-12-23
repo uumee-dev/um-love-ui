@@ -1,0 +1,29 @@
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+}
+.swatch span {
+  height: 3.5rem;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* 背景の見え方。SceneBackground は、position と isolation のある要素の後ろに広がる */
+.scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 14rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--muted-foreground);
+}

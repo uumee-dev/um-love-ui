@@ -1,0 +1,595 @@
+/*
+ * 形。同じ役割のものは、どのコンポーネントもここの 1 か所で決める。
+ * 手本は、夜の街の灯り。暗い所に、色の付いた光がにじむ。光の強さは 3 段で、役目を分ける:
+ *   照り返し … 面の縁と区切りの線に当たる、弱い光（--edge-light）。どこまでが 1 つかを示す。にじまない
+ *   点きかけ … ポインターを乗せた所の縁が明るくなる。押すと強く光り、離すとゆっくり消える
+ *   灯り     … 選んでいるもの・オンのもの・進んでいるもの。色と、まわりににじむ光。ともるときに 2 度またたく
+ *
+ *   面    haze … 奥の地  surface … 一覧・まとまり  surface-raised … 一覧の上に乗る、選んだ 1 件  surface-beside … 一覧の横に並ぶ 1 件
+ *         surface-float … 浮く面  surface-glass … 画像の上に置く面
+ *   操作  control … 選ぶ所（少し浮く）  control-well … 書き込む所（くぼむ）  row … 一覧の 1 行（メニュー・候補・検索結果）
+ *   灯り  tone-picked … 離れて並ぶ選択肢の、選んだ 1 つ（ボタン・カード・日付）  tone-chosen … 一覧の、選んだ 1 行
+ *         tone-beam … ナビの、いまいる 1 つ（左から薄れる光）
+ *         tone-lit … 塗りが中身で隠れるものの縁（画像の枠）と、短い間だけ出る受け取る場所。いちばん強いので、ほかには使わない
+ *         lamp … オン / オフの印  gauge … 量と進み具合
+ *   字    title-glow … 画面のタイトル  group-head … 一覧のグループの見出し（色の字、線、右の端に件数）
+ *         count-chip … 名前に添える件数（字のまま並べると、名前と見分けにくい）
+ *   色    tone-tile … 誰か・何の機能か・どんな状態か
+ */
+@utility surface {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    inset 0 1px 0 0 var(--edge-light),
+    inset 0 0 0 1px var(--border),
+    var(--card-shadow);
+}
+/* 手前に重なる面。後ろの一覧に影を落として、どちらが手前かを示す */
+@utility surface-raised {
+  /* 中に置くまとまりは、この面よりさらに 1 段明るくする */
+  --card: var(--nested);
+  --head: var(--nested-head);
+  --card-shadow: 0 0 transparent;
+  background: var(--raised);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    inset 0 1px 0 0 var(--edge-light),
+    inset 0 0 0 1px var(--border),
+    var(--raised-shadow);
+}
+/* 一覧の右に並べる 1 件。重なっていないので、影は落とさない */
+@utility surface-beside {
+  --card: var(--nested);
+  --head: var(--nested-head);
+  --card-shadow: 0 0 transparent;
+  background: var(--raised);
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+  box-shadow:
+    inset 0 1px 0 0 var(--edge-light),
+    inset 0 0 0 1px var(--border);
+}
+/* 画面の奥。タイトルの後ろに色の付いた光がにじみ、その範囲だけに点の模様が見える */
+@utility haze {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--background);
+  background-image: radial-gradient(
+    56rem 22rem at 34% 4rem,
+    color-mix(in oklab, var(--primary) var(--haze), transparent),
+    transparent 74%
+  );
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(color-mix(in oklab, var(--foreground) var(--dots), transparent) 1px, transparent 1.4px)
+      0 0 / 18px 18px;
+    mask-image: radial-gradient(62rem 28rem at 36% 2rem, black, transparent);
+  }
+}
+/*
+ * 遠くの灯り（SceneBackground の lights）の色。描く側が、この要素の color と --scene-face を読む。
+ * ライトでは、地を暗くすると補足の字が読みにくくなるので、地と同じくらい明るい淡い色にする
+ */
+@utility scene-lights {
+  --scene-face: white;
+  color: oklch(from var(--scene-color) 0.89 calc(c * 0.65) h);
+  .dark & {
+    --scene-face: var(--foreground);
+    color: var(--scene-color);
+  }
+}
+/* 区切りの線。左の端に光が当たり、右へ落ち着く */
+@utility beam {
+  height: 1px;
+  background: linear-gradient(to right, var(--edge-light), var(--border) 45%);
+}
+@utility surface-float {
+  /* 中に置くまとまりは、この面よりさらに 1 段明るくする */
+  --card: var(--nested);
+  --head: var(--nested-head);
+  --card-shadow: 0 0 transparent;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 1px 0 0 var(--edge-light),
+    var(--float-shadow),
+    0 0 40px -16px color-mix(in oklab, var(--primary) var(--glow), transparent);
+}
+/* 操作の結果の通知。後ろに何があっても見つかるように、面も縁も状態の色で染める。透かさない */
+@utility surface-toast {
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--tone) 34%, var(--popover)),
+    color-mix(in oklab, var(--tone) 14%, var(--popover))
+  );
+  color: var(--popover-foreground);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in oklab, var(--tone) 80%, transparent),
+    var(--float-shadow),
+    0 0 44px -8px color-mix(in oklab, var(--tone) var(--glow), transparent);
+}
+@utility surface-glass {
+  background: var(--glass);
+  color: var(--foreground);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+@utility tone-tile {
+  color: var(--tone-ink);
+  background: color-mix(in oklab, var(--tone) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone) 32%, transparent);
+}
+/* 並んだ選択肢のうち、選んでいる 1 つ。1 つずつ離れたボタンに使う。印（lamp かアイコン）と一緒に使う */
+@utility tone-picked {
+  background-color: transparent;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--tone) 36%, transparent),
+    color-mix(in oklab, var(--tone) 10%, transparent)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone) 70%, transparent);
+  /* ともるときだけ、縁がまたたく */
+  && {
+    transition-property: background-color, box-shadow, color;
+    transition-duration: var(--duration-slow);
+    transition-timing-function: var(--ease-ignite);
+  }
+}
+/* 一覧で選んでいる 1 行。上下の線と、右（手前の面の側）へ強くなる塗り。枠で囲まないので、右の中身とつながって見える */
+@utility tone-chosen {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--tone) 16%, transparent),
+    color-mix(in oklab, var(--tone) 40%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in oklab, var(--tone) 70%, transparent),
+    inset 0 -1px 0 0 color-mix(in oklab, var(--tone) 70%, transparent);
+}
+/* 並びの中の、いまいる 1 つ（ナビ・縦に並ぶ見出し）。左から光が差して、右へ薄れる。枠は付けない */
+@utility tone-beam {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--tone) 34%, transparent),
+    color-mix(in oklab, var(--tone) 3%, transparent)
+  );
+}
+/* 画面のタイトル。--tone の色から、文字の色へ移る。文字を選んだときと、色を使えない表示では、ふつうの字に戻る */
+@utility title-glow {
+  background: linear-gradient(
+    to right,
+    var(--title-tone, var(--title)),
+    color-mix(in oklab, var(--title-tone, var(--title)) 38%, var(--foreground)) max(70%, 6em)
+  );
+  background-clip: text;
+  color: transparent;
+  &::selection {
+    color: var(--foreground);
+  }
+  @media (forced-colors: active) {
+    color: CanvasText;
+  }
+}
+/* 一覧のグループの見出し。名前は色の字、件数は線の先の右の端 */
+@utility group-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2rem;
+  color: var(--tone-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  &::after {
+    content: "";
+    order: 1;
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, color-mix(in oklab, var(--tone) 50%, transparent), var(--border));
+  }
+  & > [data-count] {
+    order: 2;
+    color: var(--muted-foreground);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+}
+@utility count-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.375rem;
+  height: 1.125rem;
+  padding-inline: 0.375rem;
+  border-radius: 0.3125rem;
+  background: color-mix(in oklab, var(--foreground) 11%, transparent);
+  color: color-mix(in oklab, var(--foreground) 86%, transparent);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+@utility tone-lit {
+  background-color: color-mix(in oklab, var(--tone) 20%, transparent);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in oklab, var(--tone) 85%, transparent),
+    0 0 14px -5px color-mix(in oklab, var(--tone) var(--glow), transparent);
+  /*
+   * ともるときだけまたたく。消えるときは、元の要素の速さで消える。
+   * またたくのは色と光だけ。property を決めないと all になり、位置や大きさまで行き来して揺れて見える
+   */
+  && {
+    transition-property: background-color, box-shadow, color;
+    transition-duration: var(--duration-slow);
+    transition-timing-function: var(--ease-ignite);
+  }
+}
+/*
+ * 画像に重ねる見出しの幕。文字のすぐ後ろだけを暗くして、画像は隠さない。濃さは文字の位置（上の余白 1.25rem より下）で
+ * 決まり、白い画像の上でも白い文字が 4.5:1 を超える
+ */
+@utility veil-caption {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--veil) 70%, transparent) 1.25rem,
+    color-mix(in oklab, var(--veil) 86%, transparent)
+  );
+}
+/* ポインターの位置から広がる光（MediaCard）。--x・--y は JS が書く */
+@utility tone-spot {
+  background: radial-gradient(
+    14rem circle at var(--x, 50%) var(--y, 0%),
+    color-mix(in oklab, var(--tone) 55%, transparent),
+    transparent 70%
+  );
+}
+/* タッチでは title を読めないので、切らずに全文を折り返して出す（truncate・line-clamp より優先する） */
+@utility touch-full {
+  @media (pointer: coarse) {
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    -webkit-line-clamp: unset !important;
+  }
+}
+
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+/* 縦にスクロールする一覧の、続きのある端を薄れさせる（data-above・data-below） */
+@utility scroll-fade-y {
+  --above: 0px;
+  --below: 0px;
+  mask-image: linear-gradient(to bottom, transparent, black var(--above), black calc(100% - var(--below)), transparent);
+  &[data-above] {
+    --above: 2rem;
+  }
+  &[data-below] {
+    --below: 3rem;
+  }
+}
+
+/* 選ぶ所と書き込む所で同じ、縁と反応。書き込む所は、control-well を重ねてくぼませる */
+@utility control {
+  background: var(--control-fill, var(--field));
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--control-line);
+  outline: none;
+  /* 下の縁の光。入力を始めると、中央から左右へ広がる */
+  background-image: linear-gradient(var(--ring), var(--ring));
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 0 2px;
+  transition:
+    box-shadow var(--duration-base) var(--ease-out-strong),
+    background-size var(--duration-slow) var(--ease-standard);
+  &:hover {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ring) 70%, transparent);
+  }
+  /* 中のボタンにキーで移ったときは、そのボタンの輪郭だけを出す（2 つ選ばれて見えないように） */
+  &:focus-visible,
+  &:has(
+    input:focus,
+    textarea:focus,
+    [data-control-main]:focus-visible,
+    [data-control-main][data-popup-open],
+    [data-control-open][data-popup-open]
+  ),
+  &[data-popup-open] {
+    background-size: 100% 2px;
+    box-shadow:
+      inset 0 0 0 1.5px var(--ring),
+      0 0 22px -6px color-mix(in oklab, var(--ring) var(--glow), transparent);
+  }
+  /* 押したままになるもの（Toggle）は、オンの間、縁まで灯る */
+  &[data-pressed] {
+    background-color: color-mix(in oklab, var(--tone) 14%, transparent);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--tone) 65%, transparent),
+      0 0 18px -6px color-mix(in oklab, var(--tone) var(--glow), transparent);
+  }
+  &[data-invalid],
+  &:has([data-invalid]),
+  &:has([aria-invalid="true"]),
+  [data-field-error] & {
+    box-shadow: inset 0 0 0 1.5px var(--danger-ink);
+  }
+  /* 読み取り専用は、字はそのまま読めて、入れる所の塗りだけが消える */
+  &[data-readonly],
+  &:has([data-readonly], input[readonly]:not([aria-hidden]), textarea[readonly]) {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--border);
+    &:has(input:focus, textarea:focus, [data-control-main]:focus-visible),
+    &:focus-visible {
+      box-shadow: inset 0 0 0 1.5px var(--ring);
+    }
+  }
+  /* 中のボタンが無効なだけ（NumberInput の上限など）では、薄くしない */
+  &[data-disabled],
+  &:has(input:disabled:not([aria-hidden]), textarea:disabled) {
+    opacity: 0.5;
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+}
+@utility control-well {
+  --control-fill: var(--well);
+}
+/* 一覧の 1 行。ポインターとキーのどちらで選んでも同じ塗り */
+@utility row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: left;
+  &[data-highlighted],
+  &[data-popup-open] {
+    background: linear-gradient(to right, color-mix(in oklab, var(--primary) 26%, transparent), var(--hover) 70%);
+    box-shadow: inset 2px 0 0 0 var(--primary-ink);
+  }
+  &[data-disabled] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  & svg {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+  }
+}
+/* ポインターを乗せた行。左の縁に光が当たり、右へ薄れる */
+@utility row-glow {
+  transition:
+    background-color var(--duration-base) var(--ease-out-strong),
+    box-shadow var(--duration-base) var(--ease-out-strong);
+  &:hover {
+    background-color: var(--hover);
+    box-shadow:
+      inset 2px 0 0 0 var(--row-light, var(--primary-ink)),
+      inset 3rem 0 2.5rem -2.5rem color-mix(in oklab, var(--row-light, var(--primary)) var(--edge), transparent);
+  }
+}
+/* オン / オフの印。オンで灯る */
+@utility lamp {
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--foreground) 38%, transparent);
+  transition:
+    background-color var(--duration-base),
+    box-shadow var(--duration-base);
+}
+/* 点いた印。色で分かるので、光はふちにうっすら残すだけ（小さい物を強く光らせると、そこばかり目立つ） */
+@utility lamp-on {
+  background-color: var(--tone);
+  box-shadow:
+    inset 0 0 0 1.5px var(--tone),
+    0 0 6px 0 color-mix(in oklab, var(--tone) 45%, transparent);
+  && {
+    transition-duration: var(--duration-slow);
+    transition-timing-function: var(--ease-ignite);
+  }
+}
+/* 量の溝と、その中の塗り。塗りの先が光る */
+@utility gauge {
+  position: relative;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+@utility gauge-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--tone) 50%, transparent),
+    var(--tone) calc(100% - 1rem),
+    color-mix(in oklab, var(--tone) 60%, white)
+  );
+  box-shadow: 0 0 14px -2px color-mix(in oklab, var(--tone) var(--glow), transparent);
+  transition: width var(--duration-slow) var(--ease-standard);
+}
+/* 開く元の方向から出て、同じ所へ戻る（メニュー・候補・ポップオーバー・ツールチップ） */
+@utility float-motion {
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration-base) var(--ease-out-strong),
+    scale var(--duration-base) var(--ease-out-strong);
+  &[data-starting-style] {
+    opacity: 0;
+    scale: 0.96;
+  }
+  &[data-ending-style] {
+    opacity: 0;
+    transition-duration: var(--duration-fast);
+  }
+}
+/* 画面を覆うものの後ろの幕 */
+@utility scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in oklab, var(--veil) 72%, transparent);
+  backdrop-filter: blur(3px);
+  transition: opacity var(--duration-base) var(--ease-out-strong);
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+}
+/* 灯りがともった印。輪が 1 度だけ広がって消える */
+@keyframes light-ring {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--tone) 60%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 0.625rem transparent;
+  }
+}
+/* 通知が出た・替わった瞬間に、面が 1 度だけ光って静まる */
+@keyframes toast-flash {
+  from {
+    opacity: 0.75;
+  }
+}
+/*
+ * 読み込み中の形（Skeleton）。色・光・枠を付けず、並んだ形がそろって、ゆっくり薄くなって戻る。
+ * 光を横切らせない: 形ごとに幅が違うので、別々の速さで走って、うごめいて見える。色の光は、選んだもの・進んでいるものの印に使う。
+ * 出るのは少し待ってから。すぐに終わる読み込みで、一瞬だけ出て消えるとちらつく
+ */
+@utility skeleton {
+  background: color-mix(in oklab, var(--foreground) 11%, transparent);
+  animation:
+    skeleton-in var(--duration-base) var(--ease-out-strong) var(--duration-base) backwards,
+    skeleton-rest calc(var(--duration-loop) * 1.5) ease-in-out calc(var(--duration-base) * 2) infinite;
+}
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes skeleton-rest {
+  50% {
+    opacity: 0.5;
+  }
+}
+/* 終わりの分からない処理。溝の中を光が流れる */
+@keyframes gauge-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* DragMove でつかめるもの。長押しで、画像の保存や文字の選択が出ないようにする */
+[data-drag-id] {
+  -webkit-touch-callout: none;
+}
+[data-drag-id] img {
+  -webkit-user-drag: none;
+}
+@media (pointer: coarse) {
+  [data-drag-id] {
+    user-select: none;
+  }
+}
+[data-drag-armed] {
+  opacity: 0.7;
+}
+/*
+ * 落とす先は、四隅の印。選んでいる 1 件の灯り（塗りと光る枠）と形を変えて、選択が 2 つに見えないようにする。
+ * 中身の上に重ねるので、要素の塗りや影は変えない
+ */
+[data-drop-over] {
+  position: relative;
+}
+[data-drop-over]:not(tr)::after,
+tr[data-drop-over] > td:first-child::after,
+tr[data-drop-over] > td:last-child::after {
+  --mark: linear-gradient(var(--foreground) 0 0);
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    var(--mark) top left,
+    var(--mark) top left,
+    var(--mark) top right,
+    var(--mark) top right,
+    var(--mark) bottom left,
+    var(--mark) bottom left,
+    var(--mark) bottom right,
+    var(--mark) bottom right;
+  background-repeat: no-repeat;
+  background-size:
+    0.75rem 2px,
+    2px 0.75rem;
+}
+/* 表の行は、左端の 2 隅と右端の 2 隅 */
+tr[data-drop-over] > td:first-child::after {
+  background-position:
+    top left,
+    top left,
+    top left,
+    top left,
+    bottom left,
+    bottom left,
+    bottom left,
+    bottom left;
+}
+tr[data-drop-over] > td:last-child::after {
+  background-position:
+    top right,
+    top right,
+    top right,
+    top right,
+    bottom right,
+    bottom right,
+    bottom right,
+    bottom right;
+}
+
+@keyframes busy-blink {
+  50% {
+    opacity: 0.25;
+  }
+}

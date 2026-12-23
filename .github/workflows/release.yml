@@ -1,0 +1,50 @@
+# v1.2.3 のタグで、npm の公開待ちに置き、GitHub のリリースの下書きを作る。
+# npm の鍵は持たない（trusted publishing）。表に出るのは、npm の画面で承認した後
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: タグが、main の中にあり、package.json の版と同じかを確かめる
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(jq -r .version package.json)"
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      # リリースでは、ほかの実行が残したキャッシュを使わない
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+      - run: bun install --frozen-lockfile
+      - run: mise run check
+      - run: mise run package
+      - run: npm stage publish
+
+  notes:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}

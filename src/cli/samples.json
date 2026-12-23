@@ -1,0 +1,37 @@
+[
+  {
+    "name": "夜の店をさがす",
+    "parts": ["CardGrid", "MediaCard"]
+  },
+  {
+    "name": "問い合わせの一覧と 1 件",
+    "parts": [
+      "SidePanel",
+      "ListDetail",
+      "DataTable",
+      "MessageList",
+      "DetailPane",
+      "ListToolbar",
+      "SavedViews",
+      "ListItem",
+      "Composer",
+      "ApprovalCard"
+    ]
+  },
+  {
+    "name": "会社ごとの問い合わせ",
+    "parts": ["ListDetail", "DataTable", "DetailPane"]
+  },
+  {
+    "name": "写真の一覧",
+    "parts": ["SidePanel", "AsidePanel", "DataTable", "ListToolbar", "TreeView", "CardGrid", "MediaCard", "Timeline"]
+  },
+  {
+    "name": "写真の概要",
+    "parts": ["CardGrid", "StatGroup", "BarList", "Timeline"]
+  },
+  {
+    "name": "手順書の編集",
+    "parts": ["ListDetail", "Splitter", "AsidePanel", "DetailPane", "ListItem", "Timeline", "SaveBar"]
+  }
+]

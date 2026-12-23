@@ -1,0 +1,63 @@
+.cases {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+/* 選び直しても、下の説明の位置が大きく動かないように、高さを先に取る */
+.screen {
+  container: compare / inline-size;
+  min-height: 31rem;
+  padding: clamp(1rem, 4%, 2rem);
+  border-radius: var(--radius-xl);
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.why {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem 2rem;
+}
+.why dt {
+  padding-bottom: 0.125rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.order {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 52rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+.order b {
+  display: block;
+}
+.why dd {
+  text-wrap: pretty;
+}
+/* 足りない例を先に薄く出し、その下に 2 つの根拠を並べる */
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.reasons > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.reasons > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.reasons p {
+  color: var(--muted-foreground);
+}
+.reasons p b {
+  padding-right: 0.5rem;
+  font-size: 0.75rem;
+}

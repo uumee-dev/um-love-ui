@@ -1,0 +1,98 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // mise run lint は警告も失敗にし（--deny-warnings）、効いていない oxlint-disable も失敗にする。
+  // 意図して外れる箇所は oxlint-disable-next-line に理由を書く
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "vitest", "unicorn", "oxc"],
+  "jsPlugins": ["./tools/oxlint-ui-policy.js"],
+  "categories": { "correctness": "error" },
+  "env": { "browser": true, "node": true },
+  "ignorePatterns": ["dist/**", "dist-site/**"],
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+        "destructuredArrayIgnorePattern": "^_"
+      }
+    ],
+    "no-restricted-globals": [
+      "error",
+      { "name": "confirm", "message": "画面の中で聞く（ConfirmDialog）" },
+      { "name": "alert", "message": "画面の中の文で知らせる（Notice・toast）" }
+    ],
+    // コンポーネントの作り（ref を描画中に読む・effect の中で state を直すなど）に合わせる
+    "react/refs": "off",
+    "react/set-state-in-effect": "off",
+    "react/preserve-manual-memoization": "off",
+    "react/incompatible-library": "off",
+    "jsx-a11y/no-autofocus": "off",
+    "jsx-a11y/control-has-associated-label": "off",
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "prefer-const": "error",
+    "no-var": "error",
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "typescript/no-explicit-any": "error",
+    "react/exhaustive-deps": "error",
+    "react/no-array-index-key": "error",
+    "vitest/valid-expect": ["error", { "maxArgs": 2 }],
+    // 飛ばしたテスト（skip・todo）を残さない。通ったように見えて、何も確かめていないため
+    "vitest/no-disabled-tests": "error",
+    "vitest/warn-todo": "error",
+    "vitest/require-to-throw-message": "error",
+    "vitest/no-conditional-expect": "error",
+    "vitest/expect-expect": "error"
+  },
+  "overrides": [
+    {
+      // UI の決まり（CLAUDE.md「UI の決まり」）。Tailwind・cn・Base UI・素の要素は src/components/ui の中でだけ使う。
+      // site/ は利用側のデモなので、同じ決まりで書く
+      "files": ["src/**", "site/**"],
+      "rules": {
+        "ui-policy/no-utility-classname": "error",
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "cn",
+                "message": "cn は components/ui の中でだけ使う。外は CSS Modules"
+              }
+            ],
+            "patterns": [{ "group": ["@base-ui/*"], "message": "Base UI は components/ui のコンポーネントから使う" }]
+          }
+        ],
+        "react/forbid-elements": [
+          "error",
+          {
+            "forbid": [
+              { "element": "button", "message": "Button を使う" },
+              { "element": "input", "message": "Input・Switch などを使う" },
+              { "element": "select", "message": "Select・Combobox を使う" },
+              { "element": "textarea", "message": "Textarea を使う" },
+              { "element": "table", "message": "DataTable を使う" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "ui-policy/motion-tokens": "error",
+        "ui-policy/no-utility-classname": "off",
+        "no-restricted-imports": "off",
+        "react/forbid-elements": "off"
+      }
+    },
+    {
+      // コンポーネントの文は辞書に置く。CLI は開発者向けの道具で、日本語だけで出す。
+      // scene-patterns は、シェーダーの文字列の中のコメントだけが日本語で、画面には出ない
+      "files": ["src/**"],
+      "excludeFiles": ["src/locale/**", "src/cli/**", "src/lib/scene-patterns.ts"],
+      "rules": { "ui-policy/no-japanese-text": "error" }
+    }
+  ]
+}
