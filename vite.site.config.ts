@@ -2,13 +2,14 @@ import { resolve } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { preloadTitleFont } from "./tools/preload-title-font";
 
 const at = (path: string) => resolve(import.meta.dirname, path);
 
 // 紹介とドキュメントのサイト（site/）。利用側と同じ書き方（@uumee/um-love-ui から import）で書き、中身は src/ を直に読む（直すとすぐ映る）
 export default defineConfig({
   root: "site",
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), preloadTitleFont()],
   resolve: {
     alias: [
       { find: /^@uumee\/um-love-ui\/styles\.css$/, replacement: at("src/styles/global.css") },
