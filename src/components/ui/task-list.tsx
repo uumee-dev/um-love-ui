@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { Check, ChevronDown, CircleSlash, Clock, RotateCw, X } from "lucide-react";
+import { Check, ChevronRight, CircleSlash, Clock, RotateCw, X } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import type { StatusTone, Tone } from "../../lib/tone";
 import { useMessages } from "../../locale/use-messages";
@@ -220,9 +220,9 @@ function TaskRow({
                   {words.taskList.failures(failed)}
                 </span>
               )}
-              <ChevronDown
+              <ChevronRight
                 aria-hidden
-                className={cn("size-4 transition-[rotate] duration-(--duration-base)", isOpen && "rotate-180")}
+                className={cn("size-4 transition-[rotate] duration-(--duration-base)", isOpen && "rotate-90")}
               />
             </button>
           )}
@@ -293,11 +293,11 @@ export function TaskTrace({ label, status, steps = [], defaultOpen = false }: Ta
         className={cn(row, "focus-ring -mx-1.5 rounded-md px-1.5 hover:bg-hover pointer-coarse:min-h-11")}
       >
         {head}
-        <ChevronDown
+        <ChevronRight
           aria-hidden
           className={cn(
             "my-0.5 size-4 shrink-0 text-muted-foreground transition-[rotate] duration-(--duration-base)",
-            isOpen && "rotate-180",
+            isOpen && "rotate-90",
           )}
         />
       </button>
