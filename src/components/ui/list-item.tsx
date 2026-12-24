@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { ChevronDown } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import type { Tone } from "../../lib/tone";
 import { type Unit, unitFor } from "../../locale/unit";
@@ -42,7 +42,7 @@ interface ListItemProps extends Omit<
   /** いま開いている項目か */
   current?: boolean;
   /**
-   * すぐ下に中身を開く行で、いま開いているか。渡すと、右に開く印を出し、読み上げでも分かります。
+   * すぐ下に中身を開く行で、いま開いているか。渡すと、左に開く印を出し、読み上げでも分かります。
    * 開いた中身は、行のすぐ後に自分で置きます
    */
   expanded?: boolean;
@@ -92,6 +92,12 @@ export function ListItem({
   const opens = (onOpen ?? render ?? onTrigger) !== undefined && unavailable === undefined;
   const body = (
     <>
+      {expanded !== undefined && (
+        <ChevronRight
+          aria-hidden
+          className={cn("transition-[rotate] duration-(--duration-base) ease-standard", expanded && "rotate-90")}
+        />
+      )}
       {icon}
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
@@ -140,15 +146,6 @@ export function ListItem({
         )}
         {tags && <span className="flex flex-wrap gap-1 pt-1">{tags}</span>}
       </span>
-      {expanded !== undefined && (
-        <ChevronDown
-          aria-hidden
-          className={cn(
-            "transition-[rotate,opacity] duration-(--duration-base) ease-standard",
-            expanded ? "rotate-180" : "opacity-60",
-          )}
-        />
-      )}
     </>
   );
   const row = cn(
