@@ -57,7 +57,7 @@ export function Disclosure({
       data-slot="disclosure"
       data-tone="primary"
       className={cn(
-        "w-full overflow-clip rounded-lg transition-[background-color,box-shadow] duration-(--duration-base) [[data-slot=disclosure]+&]:mt-2",
+        "@container w-full overflow-clip rounded-lg transition-[background-color,box-shadow] duration-(--duration-base) [[data-slot=disclosure]+&]:mt-2",
         isOpen
           ? "bg-[color-mix(in_oklab,var(--tone)_8%,var(--field))] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--tone)_55%,transparent)]"
           : "bg-field shadow-[inset_0_0_0_1px_var(--border)] hover:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--tone)_55%,transparent)]",
