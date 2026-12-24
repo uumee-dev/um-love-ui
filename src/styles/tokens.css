@@ -24,7 +24,8 @@
   /* アプリの枠。利用側で替えてよい */
   --app-header-height: 3.5rem;
   --app-nav-width: 14rem;
-  --app-nav-rail-width: 5rem;
+  /* 「コンポーネント」のような 7 文字の名前が、アイコンの下に 1 行で入る幅 */
+  --app-nav-rail-width: 5.75rem;
   --app-aside-width: 20rem;
 }
 :root[data-theme="kon"] {

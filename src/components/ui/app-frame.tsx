@@ -40,7 +40,8 @@ const NavContext = createContext<{ look: NavLook; close: () => void }>({ look: "
 /** 下の並びの 1 つ分。項目の数で等分する */
 const NAV_BAR_ITEM =
   "focus-ring -outline-offset-2! relative flex h-15 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 px-0.5 transition-[background-color,color] duration-(--duration-fast) [&_svg]:size-5";
-const NAV_BAR_NAME = "w-full text-balance break-words text-center text-2xs leading-tight [line-break:strict]";
+const NAV_BAR_NAME =
+  "w-full text-balance break-words text-center text-2xs leading-tight [line-break:strict] [word-break:auto-phrase]";
 const navLight = (isCurrent: boolean) =>
   isCurrent ? "tone-beam font-bold" : "text-muted-foreground hover:bg-hover hover:text-foreground";
 
@@ -506,6 +507,8 @@ export function AppFrame({
                     className={cn(
                       "flex w-full min-w-0 flex-col gap-1 overflow-y-auto overflow-x-hidden border-r bg-frame p-2 [border-image:linear-gradient(to_bottom,var(--edge-light),var(--border)_50%)_1] [scrollbar-width:none]",
                       navButton && "pr-3",
+                      // 細い帯では、名前に幅を渡す。右は、境界線の上のボタンが重ならない分だけ空ける
+                      view === "rail" && (navButton ? "pr-2 pl-1" : "px-1"),
                     )}
                   >
                     {nav}
@@ -770,7 +773,7 @@ export function NavItem({
               current ? "tone-beam font-bold" : "text-muted-foreground hover:bg-hover hover:text-foreground",
               // 幅を狭めても名前は省略せず、折り返して全部読めるようにする。
               // 細い帯でも、アイコンの下に名前を小さく出す（指で使う画面には、ポインターを乗せて出る説明がない）
-              isCollapsed && "min-h-14 flex-col justify-center gap-1 px-0.5",
+              isCollapsed && "min-h-14 flex-col justify-center gap-1 px-0",
             ),
         children: body,
       },
@@ -882,7 +885,7 @@ export function NavSection({
             className={cn(
               look === "bar"
                 ? NAV_BAR_ITEM
-                : "focus-ring -outline-offset-2! flex min-h-14 w-full shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-1.5 transition-[background-color,color] duration-(--duration-fast) [&_svg]:size-4.5",
+                : "focus-ring -outline-offset-2! flex min-h-14 w-full shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-0 py-1.5 transition-[background-color,color] duration-(--duration-fast) [&_svg]:size-4.5",
               navLight(current),
             )}
           >

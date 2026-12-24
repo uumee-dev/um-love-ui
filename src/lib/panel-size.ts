@@ -9,7 +9,7 @@ export type NavState = "open" | "rail";
  * ナビの幅。min と collapse の間は min のまま（少し縮めすぎただけで畳まないように）。
  * collapse より細くすると細い帯になる
  */
-export const NAV_SIZE = { min: 192, max: 384, collapse: 144, rail: 80 } as const;
+export const NAV_SIZE = { min: 192, max: 384, collapse: 144, rail: 92 } as const;
 
 /** ナビの境界線を、左端から x の所へ動かしたときの状態と幅。畳むときは幅を返さない（開き直すと元の幅） */
 export function dragNav(x: number): { state: NavState; width?: number } {
