@@ -1,0 +1,3 @@
+{
+  "// ── 以下は、このデモの中だけで使っているコンポーネントと値 ──\\n\\n${rest.join(\"\\n\\n\")}": "// ── Components and values used only in this demo ──\\n\\n${rest.join(\"\\n\\n\")}"
+}

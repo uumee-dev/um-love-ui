@@ -1,0 +1,19 @@
+{
+  "会社": "Companies",
+  "期限超過": "Overdue",
+  "途中": "Open",
+  "これまで": "All time",
+  "次の期限": "Next due",
+  "なし": "None",
+  "次に対応する件名": "Next to handle",
+  "途中の問い合わせ": "Open tickets",
+  "状態": "Status",
+  "期限": "Due",
+  "会社ごとの、途中と期限超過の件数です。": "Open and overdue tickets for each company.",
+  "会社はまだありません": "No companies yet",
+  "会社の一覧": "List of companies",
+  "担当者": "Contact",
+  "${rest.length} 件": "${rest.length}",
+  "${own.length} 件": "${own.length}",
+  "途中の問い合わせはありません": "No open tickets"
+}

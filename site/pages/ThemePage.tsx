@@ -4,12 +4,13 @@ import {
   RadioGroup,
   ToggleGroup,
   CodeBlock,
-  THEMES,
+  themesIn,
   TONES,
   useColumns,
   useTheme,
 } from "@uumee/um-love-ui";
 import { Palette } from "lucide-react";
+import { LOCALE } from "../locale";
 import { BackgroundPanel } from "./BackgroundPanel";
 import { Doc, DocSection } from "./Doc";
 import styles from "./ThemePage.module.css";
@@ -40,7 +41,7 @@ export function ThemePage() {
           label="カラーテーマ"
           value={theme}
           onValueChange={(value) => setTheme({ theme: value })}
-          options={THEMES.map((item) => ({ value: item.id, label: item.label, description: item.note }))}
+          options={themesIn(LOCALE).map((item) => ({ value: item.id, label: item.label, description: item.note }))}
         />
       </Panel>
       <Panel>

@@ -1,0 +1,23 @@
+{
+  "写真を追加": "Add photos",
+  "概要": "Overview",
+  "枚数と容量、最近の変更です。": "Number of photos, storage and recent changes.",
+  "写真がまだありません": "No photos yet",
+  "写真を追加すると、容量と履歴がここに出ます。": "Add photos to see storage and history here.",
+  "${task.label}に失敗しました": "${task.label} failed",
+  "処理を見る": "View tasks",
+  "あと ${daysLeft} 日ほどで、容量がいっぱいになります": "Storage will be full in about ${daysLeft} ${daysLeft === 1 ? \"day\" : \"days\"}",
+  "容量がいっぱいです": "Storage is full",
+  "大きい写真を見る": "View large photos",
+  "今月の増え方が続くと、${shortDate(addDays(TODAY, daysLeft))}ごろに写真を追加できなくなります。": "At this month’s pace, you won’t be able to add photos after about ${shortDate(addDays(TODAY, daysLeft))}.",
+  "写真を削除すると、また追加できます。": "Delete some photos to add more.",
+  "今月の追加": "Added this month",
+  "枚": "photos",
+  "11 月": "November",
+  "使っている容量": "Storage used",
+  "タグごとの容量": "Storage by tag",
+  "${tagged.length} 枚": "${tagged.length} ${tagged.length === 1 ? \"photo\" : \"photos\"}",
+  "タグの付いた写真はありません": "No photos have tags",
+  "複数のタグが付いた写真は、それぞれのタグに数えます。タグのない写真は含みません。": "A photo with several tags counts toward each of them. Photos without tags aren’t included.",
+  "最近の履歴": "Recent history"
+}

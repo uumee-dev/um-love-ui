@@ -1,29 +1,29 @@
-name: 不具合の報告
-description: 動かない、表示が崩れる、読み上げられないなど
+name: 不具合の報告 / Bug report
+description: 動かない、表示が崩れる、読み上げられないなど / Something doesn’t work, looks broken or isn’t read aloud
 labels: [bug]
 body:
   - type: input
     id: version
     attributes:
-      label: um-love-ui の版
+      label: um-love-ui の版 / Version of um-love-ui
       placeholder: 0.9.2
     validations:
       required: true
   - type: textarea
     id: what
     attributes:
-      label: 起きること
-      description: 期待した動きと、実際の動き。画像があると分かりやすくなります
+      label: 起きること / What happens
+      description: 期待した動きと、実際の動き。画像があると分かりやすくなります / What you expected and what actually happens. A screenshot helps
     validations:
       required: true
   - type: textarea
     id: how
     attributes:
-      label: 再現するコードか手順
+      label: 再現するコードか手順 / Code or steps to reproduce it
     validations:
       required: true
   - type: input
     id: env
     attributes:
-      label: ブラウザと OS
-      placeholder: Firefox、Android
+      label: ブラウザと OS / Browser and OS
+      placeholder: Firefox, Android

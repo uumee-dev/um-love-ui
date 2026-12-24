@@ -58,8 +58,12 @@ description = "Run unit tests (vitest)"
 run = "bun run test"
 
 [tasks.check]
-description = "Run all checks (lint, typecheck, unit tests, showcase coverage and motion tokens in CSS)"
-depends = ["lint", "typecheck", "test", "showcase", "motion", "samples"]
+description = "Run all checks (lint, typecheck, unit tests, showcase coverage, English site and motion tokens in CSS)"
+depends = ["lint", "typecheck", "test", "showcase", "english", "motion", "samples"]
+
+[tasks.english]
+description = "Check that the English site (site/english/) covers every Japanese text, and that the translated source compiles"
+run = "bun run tools/check-english.ts"
 
 [tasks.samples]
 description = "Check that src/cli/samples.json (used to spot copied samples) matches the samples"

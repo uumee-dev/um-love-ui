@@ -1,0 +1,19 @@
+{
+  "夜の店をさがす": "Find a place tonight",
+  "入る時刻を動かすと、閉まった店の灯りが消えます。灯りの残った店から 1 軒を選び、出る時刻を見て席を取ります。": "Move the arrival time, and the lights of closed places go out. Pick one that is still lit, check when you’d leave, and book a seat.",
+  "雰囲気と、間に合うかどうかで、これから行く 1 軒を決める人。": "People choosing where to go right now, by mood and by whether they can make it in time.",
+  "名前の決まっている店を呼び出すなら、絵を並べず、検索を主役にします。何日も先の予約なら、日付から選びます。": "If they already know the name, drop the pictures and lead with search. If they’re booking days ahead, start from the date.",
+  "問い合わせと案件の管理": "Tickets and cases",
+  "左で絞り込み、一覧から 1 件を開いて、やり取りを読みながら返信します。変更の申請は、違いを見て承認します。": "Filter on the left, open one from the list, and reply while reading the conversation. Approve change requests after checking the diff.",
+  "条件をいくつか組み合わせて 1 件を探し、開いた後も次の候補を見続ける人。": "People who combine several filters to find one ticket, then keep looking at the next candidates.",
+  "順に片付けるだけなら、一覧をやめて次の 1 件を出します。遅れや偏りを直す人なら、担当ごとの量を主役にします。": "If they just clear a queue, drop the list and show the next ticket. If they fix delays and uneven load, lead with how much each person has.",
+  "写真と素材の管理": "Photo and asset library",
+  "フォルダと絞り込み、カードと表の切り替え、まとめての操作、詳細の編集、処理の進み具合、設定。": "Folders and filters, cards or table, bulk actions, editing details, task progress and settings.",
+  "名前ではなく、見た目で 1 枚を決める人。": "People who choose a picture by how it looks, not by its name.",
+  "書類や型番のように文字で決めるものなら、画像を並べず表にします。候補が数枚なら、同じ大きさで横に見比べます。": "If text decides, as with documents or part numbers, use a table instead of images. With only a few candidates, compare them side by side at the same size.",
+  "手順書の編集": "Writing a manual",
+  "幅を変えられる 3 つの欄で、一覧、本文、仕上がりを並べます。右の補助は、閉じられます。": "Three resizable panes show the list, the text and the preview. The helper panel on the right can be closed.",
+  "書いた文が、別の見た目になって読まれるもの。長い時間をかけて書く人。": "Writing that readers see in a different form, by people who spend hours on it.",
+  "文を書くだけなら、仕上がりの欄は要りません。短い項目を直すだけなら、一覧の行の中で直します。": "For plain writing, you don’t need the preview pane. For fixing short fields, edit them right in the list.",
+  "/samples/${id}-${mode}.webp": "/samples/en/${id}-${mode}.webp"
+}

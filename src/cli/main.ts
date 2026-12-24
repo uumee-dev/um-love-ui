@@ -4,68 +4,79 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkDesign } from "./check";
-import { TEMPLATE } from "./record";
+import { en } from "./en";
+import { ja, type Words } from "./ja";
 import samples from "./samples.json";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
-const HELP = `使い方:
-  um-love-ui design                 画面の決め方を出す（画面を書く前に読む）
-  um-love-ui design parts           コンポーネントの使い分けを出す
-  um-love-ui design new <画面.tsx>  設計の記録を作る
-  um-love-ui design check [フォルダ] 設計の記録と、サンプルの写しを確かめる（省くと src）`;
+const LANGUAGES = { ja, en };
 
-function run([topic, command, target]: string[]): number {
+/** --lang ja / --lang=en を取り出す。端末の言語は見ない（CI と手元で、出る言語が変わらないように） */
+function readLanguage(args: readonly string[]): { words: Words | undefined; rest: string[] } {
+  const at = args.findIndex((arg) => /^--lang(?:=|$)/.test(arg));
+  if (at === -1) return { words: ja, rest: [...args] };
+  const hasEqual = args[at].includes("=");
+  const value = hasEqual ? args[at].slice("--lang=".length) : args[at + 1];
+  const words = value === "ja" || value === "en" ? LANGUAGES[value] : undefined;
+  return { words, rest: args.filter((_, index) => index !== at && (hasEqual || index !== at + 1)) };
+}
+
+function run(args: readonly string[]): number {
+  const { words, rest } = readLanguage(args);
+  if (!words) {
+    console.error("--lang は ja か en です / --lang must be ja or en");
+    return 1;
+  }
+  const [topic, command, target] = rest;
   if (topic !== "design") {
-    console.log(HELP);
+    console.log(words.help);
     return topic === undefined || topic === "help" || topic === "--help" ? 0 : 1;
   }
   if (command === undefined) {
-    console.log(readFileSync(join(ROOT, "docs/design.md"), "utf8"));
+    console.log(readFileSync(join(ROOT, words.guide), "utf8"));
     return 0;
   }
   if (command === "parts") {
-    console.log(readFileSync(join(ROOT, "dist/parts.md"), "utf8"));
+    console.log(readFileSync(join(ROOT, words.parts), "utf8"));
     return 0;
   }
   if (command === "new" && target) {
     const path = target.replace(/(?:\.design\.md|\.[jt]sx?)?$/, ".design.md");
     if (!existsSync(dirname(path))) {
-      console.error(`${dirname(path)} がありません`);
+      console.error(words.notFound(dirname(path)));
       return 1;
     }
     try {
       // wx: すでにあれば失敗する。先に有無を調べると、その間に作られた記録を上書きしうる
-      writeFileSync(path, TEMPLATE(basename(path).replace(/\.design\.md$/, ".tsx")), { flag: "wx" });
+      writeFileSync(path, words.record.template(basename(path).replace(/\.design\.md$/, ".tsx")), { flag: "wx" });
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
-      console.error(`${path} は、すでにあります`);
+      console.error(words.exists(path));
       return 1;
     }
-    console.log(`${path} を作りました。先に書いてから、画面を書きます`);
+    console.log(words.created(path));
     return 0;
   }
   if (command === "check") {
     const root = target ?? "src";
     if (!existsSync(root)) {
-      console.error(`${root} がありません`);
+      console.error(words.notFound(root));
       return 1;
     }
-    const { problems, open, records, screens } = checkDesign(root, samples);
+    const { problems, open, records, screens } = checkDesign(root, samples, words);
     for (const { path, message } of problems) console.error(`${path}\n  ${message}`);
     if (open.length > 0) {
-      console.log("まだ確かめていないこと（失敗にはしません。確かめるか、頼んだ人に聞いて、報告にも書きます）");
+      console.log(words.openTitle);
       for (const { path, message } of open) console.log(`  ${path} ${message}`);
     }
     if (problems.length > 0) {
-      console.error(`\n${problems.length} 件の問題があります。決め方は npx um-love-ui design で読めます`);
+      console.error(`\n${words.failed(problems.length)}`);
       return 1;
     }
-    console.log(
-      `画面のファイル ${screens} 個に、設計の記録 ${records} 件がそろっています（良いデザインかどうかは、画面を見て決めます）`,
-    );
+    console.log(words.passed(screens, records));
     return 0;
   }
-  console.error(HELP);
+  console.error(words.help);
   return 1;
 }
 

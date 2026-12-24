@@ -1,10 +1,12 @@
 [
   {
     "name": "夜の店をさがす",
+    "nameEn": "Find a place tonight",
     "parts": ["CardGrid", "MediaCard"]
   },
   {
     "name": "問い合わせの一覧と 1 件",
+    "nameEn": "The ticket list and one ticket",
     "parts": [
       "SidePanel",
       "ListDetail",
@@ -20,18 +22,22 @@
   },
   {
     "name": "会社ごとの問い合わせ",
+    "nameEn": "Tickets by company",
     "parts": ["ListDetail", "DataTable", "DetailPane"]
   },
   {
     "name": "写真の一覧",
+    "nameEn": "The photo list",
     "parts": ["SidePanel", "AsidePanel", "DataTable", "ListToolbar", "TreeView", "CardGrid", "MediaCard", "Timeline"]
   },
   {
     "name": "写真の概要",
+    "nameEn": "The photo overview",
     "parts": ["CardGrid", "StatGroup", "BarList", "Timeline"]
   },
   {
     "name": "手順書の編集",
+    "nameEn": "Writing a manual",
     "parts": ["ListDetail", "Splitter", "AsidePanel", "DetailPane", "ListItem", "Timeline", "SaveBar"]
   }
 ]

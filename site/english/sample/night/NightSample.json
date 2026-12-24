@@ -1,0 +1,11 @@
+{
+  "${nameOf(seat.place)} の席を取りました": "Booked a seat at ${nameOf(seat.place)}",
+  "${clock(seat.time)}、${seat.people} 人": "${clock(seat.time)}, ${seat.people} ${seat.people === 1 ? \"person\" : \"people\"}",
+  "取った席を見る": "View my seats",
+  "${nameOf(seat.place)} の席を取り消しました": "Canceled the seat at ${nameOf(seat.place)}",
+  "元に戻す": "Undo",
+  "夜の街": "City at night",
+  "今夜の店": "Tonight",
+  "取った席": "My seats",
+  "サンプルを終える": "Leave the sample"
+}

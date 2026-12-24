@@ -1,0 +1,17 @@
+{
+  ":root {\n  --hue: 200;        /* 地の色相 */\n  --tint: 1;         /* 地の色の濃さ（0 で無彩色） */\n  --primary-h: 180;  /* プライマリカラーの色相 */\n  --primary-c: 0.12; /* プライマリカラーの鮮やかさ */\n}": ":root {\n  --hue: 200;        /* Hue of the base colors */\n  --tint: 1;         /* How tinted the base colors are (0 for neutral) */\n  --primary-h: 180;  /* Hue of the primary color */\n  --primary-c: 0.12; /* Vividness of the primary color */\n}",
+  "テーマと背景": "Theme and background",
+  "色と、画面の奥で動く背景を決めます。選んだ設定は、この端末に保存します。": "Pick the colors and the background that moves behind the screen. Your choices are saved on this device.",
+  "カラーテーマ": "Color theme",
+  "外観モード": "Appearance",
+  "ダーク": "Dark",
+  "ライト": "Light",
+  "OS に合わせる": "Match system",
+  "背景": "Background",
+  "変えると、このサイト全体の背景もすぐに変わります。下のコードを、アプリの枠に貼って使えます。": "Changes apply to this whole site right away. Paste the code below into your app’s frame to use it.",
+  "いまの色": "Current colors",
+  "分類の色": "Category colors",
+  "どのテーマでも同じ 6 色です。コンポーネントの tone に渡します。": "The same six colors in every theme. Pass one to a component’s tone.",
+  "アプリの色にする": "Use your own colors",
+  "4 つの値を替えると、ほかの色はすべてそこから作り直されます。明るさは変わらないので、読みやすさも変わりません。": "Change these four values, and every other color is rebuilt from them. Lightness stays the same, so the text stays just as readable."
+}

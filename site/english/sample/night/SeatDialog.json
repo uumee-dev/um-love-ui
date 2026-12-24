@@ -1,0 +1,16 @@
+{
+  "${place.name} の席を取る": "Book a seat at ${place.name}",
+  "キャンセル": "Cancel",
+  "席を取る": "Book a seat",
+  "着く時刻": "Arrival",
+  "人数": "Party size",
+  "空いているのは 1 席です。": "Only one seat is left.",
+  "${max} 人まで取れます。": "You can book for up to ${max}.",
+  "人": "people",
+  "出る時刻": "Leave at",
+  "${clock(arrival - place.walk)}（歩いて ${place.walk} 分）": "${clock(arrival - place.walk)} (${place.walk} min walk)",
+  "席を空けて待つのは": "Seat held until",
+  "${clock(arrival + HOLD)} まで": "${clock(arrival + HOLD)}",
+  "いられる時間": "Time to stay",
+  "${span(place.close - arrival)}（${clock(place.close)} まで）": "${span(place.close - arrival)} (until ${clock(place.close)})"
+}

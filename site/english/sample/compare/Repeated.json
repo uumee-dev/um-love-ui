@@ -1,0 +1,8 @@
+{
+  "150 件のうち、同じ質問が {QUESTIONS.length} 種類あります。": "These 150 tickets contain {QUESTIONS.length} questions that keep coming up.",
+  "{added.length} 種類を案内に載せると、150 件のうち <b>{covered} 件</b>は、読めば分かるようになります。": "Publish {added.length} of them in the guide, and <b>{covered}</b> of the 150 tickets answer themselves.",
+  "<b>{question.count}</b>件": "<b>{question.count}</b> {question.count === 1 ? \"ticket\" : \"tickets\"}",
+  "{question.companies} 社から": "From {question.companies} {question.companies === 1 ? \"company\" : \"companies\"}",
+  "載せるのをやめる": "Remove from guide",
+  "案内に載せる": "Add to guide"
+}

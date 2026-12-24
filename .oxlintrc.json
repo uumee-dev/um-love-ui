@@ -88,7 +88,7 @@
       }
     },
     {
-      // コンポーネントの文は辞書に置く。CLI は開発者向けの道具で、日本語だけで出す。
+      // コンポーネントの文は辞書に置く。CLI の文は src/cli/ の ja.ts と en.ts に置く。
       // scene-patterns は、シェーダーの文字列の中のコメントだけが日本語で、画面には出ない
       "files": ["src/**"],
       "excludeFiles": ["src/locale/**", "src/cli/**", "src/lib/scene-patterns.ts"],

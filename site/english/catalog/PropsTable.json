@@ -1,0 +1,20 @@
+{
+  "中身": "The content",
+  "大きさ": "The size",
+  "true を指定すると無効になります": "Disables the component when true",
+  "分類や機能の色": "The color of a category or feature",
+  "いまの値": "The current value",
+  "最初の値（値を自分で持たないとき）": "The initial value, when you don’t control the value yourself",
+  "値が変わったときに呼びます": "Called when the value changes",
+  "オンかどうか": "Whether it is on",
+  "最初にオンにするか": "Whether it starts on",
+  "オンとオフが変わったときに呼びます": "Called when it turns on or off",
+  "開いているか": "Whether it is open",
+  "最初に開いておくか": "Whether it starts open",
+  "開閉が変わったときに呼びます": "Called when it opens or closes",
+  "読み上げ用の名前。label を出さないときに渡します": "The name for screen readers. Pass it when you don’t show a label",
+  "外側の要素に足すクラス": "Classes to add to the outer element",
+  "必須": "Required",
+  "デフォルト <code>{row.fallback}</code>": "Default <code>{row.fallback}</code>",
+  "そのほかの props は、{props.passthrough} に渡されます。": "Any other props are passed to {props.passthrough}."
+}

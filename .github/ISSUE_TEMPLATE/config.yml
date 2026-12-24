@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: 脆弱性の報告
+  - name: 脆弱性の報告 / Report a vulnerability
     url: https://github.com/uumee-dev/um-love-ui/security/advisories/new
-    about: 公開の Issue には書かず、ここから送ってください
+    about: 公開の Issue には書かず、ここから送ってください / Don’t open a public issue. Send it from here

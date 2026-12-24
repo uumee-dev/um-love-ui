@@ -67,6 +67,10 @@ try {
   run(app, "npx", "vite", "build", "--logLevel", "error");
   if (!run(app, "npx", "um-love-ui", "design").startsWith("# 画面の決め方"))
     throw new Error("um-love-ui design が動きません");
+  if (!run(app, "npx", "um-love-ui", "design", "--lang", "en").startsWith("# Designing a screen"))
+    throw new Error("um-love-ui design --lang en が動きません");
+  if (!run(app, "npx", "um-love-ui", "design", "parts", "--lang", "en").startsWith("# When to use each component"))
+    throw new Error("um-love-ui design parts --lang en が動きません");
   console.log(`${name}@${version} を空のアプリに入れて、型・ビルド・コマンドが通りました`);
 } finally {
   rmSync(folder, { recursive: true, force: true });

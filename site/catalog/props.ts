@@ -8,7 +8,9 @@
  * 表が欠けていないことは、test/props.test.ts が型検査で確かめる
  */
 
-import { ja } from "../../src/locale/ja";
+import { DICTIONARIES } from "../../src/locale/dictionaries";
+import { LOCALE } from "../locale";
+import { cleanComment } from "./comment";
 
 const SOURCES = import.meta.glob<string>(
   ["../../src/components/ui/*.tsx", "../../src/lib/*.ts", "../../src/locale/dictionaries.ts"],
@@ -102,15 +104,6 @@ function statementEnd(code: string, from: number): number {
   return code.length;
 }
 
-const cleanComment = (comment: string) =>
-  comment
-    .replace(/^\/\*\*|\*\/$/g, "")
-    .split("\n")
-    .map((line) => line.replace(/^\s*\*\s?/, "").trim())
-    .filter(Boolean)
-    // 行の継ぎ目は、英数字どうしのときだけ空白を入れる（日本語の文の途中に空白を入れない）
-    .reduce((text, line) => (/[\w.,)]$/.test(text) && /^[\w(]/.test(line) ? `${text} ${line}` : text + line), "");
-
 /** `{ … }` の中身（型のメンバー）を、名前・型・説明に分ける */
 function parseMembers(body: string): Member[] {
   const members: Member[] = [];
@@ -175,11 +168,19 @@ function expandConstants(text: string, code: string): string {
     .replace(/\(typeof (\w+)\)\[number\]/g, (whole, constant: string) => literal(constant, "[")?.join(" | ") ?? whole);
 }
 
-/** 日本語の辞書の、`.copyButton.label` や `["form"]` で指している所 */
+/** サイトの言語の辞書の、`.copyButton.label` や `["form"]` で指している所 */
 const wordAt = (path: string): unknown =>
-  [...path.matchAll(/\w+/g)].reduce<unknown>((at, [key]) => (at as Record<string, unknown>)[key], ja);
+  [...path.matchAll(/\w+/g)].reduce<unknown>((at, [key]) => (at as Record<string, unknown>)[key], DICTIONARIES[LOCALE]);
 
-/** 辞書や言語から決まる既定値を、日本語のときの値にして読めるようにする */
+/** 値を、コードに書く形にする（単位の { one: "item", other: "items" } のキーに引用符を付けない） */
+const literal = (value: unknown) =>
+  typeof value === "object" && value !== null
+    ? `{ ${Object.entries(value)
+        .map(([key, item]) => `${key}: ${JSON.stringify(item)}`)
+        .join(", ")} }`
+    : JSON.stringify(value);
+
+/** 辞書や言語から決まる既定値を、サイトの言語のときの値にして読めるようにする */
 function expandMessages(fallback: string): string {
   return fallback
     .replace("useNumberFormat()", '(value) => value.toLocaleString("ja-JP")')
@@ -188,7 +189,7 @@ function expandMessages(fallback: string): string {
       /(=\{)?useMessages\(\)((?:\.\w+)+)(?:\((\w+)\))?(?:(?<=\{.*)\})?/g,
       (_, attribute, path: string, argument?: string) => {
         const word = wordAt(path);
-        const text = typeof word === "function" ? `\`${word(`\${${argument}}`)}\`` : JSON.stringify(word);
+        const text = typeof word === "function" ? `\`${word(`\${${argument}}`)}\`` : literal(word);
         return attribute ? `=${text}` : text;
       },
     );

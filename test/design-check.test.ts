@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { checkDesign } from "../src/cli/check";
-import { TEMPLATE } from "../src/cli/record";
+import { en } from "../src/cli/en";
+import { ja } from "../src/cli/ja";
 import samples from "../src/cli/samples.json";
 import { nearest, usedParts } from "../src/cli/shape";
 
@@ -88,7 +89,7 @@ describe("設計の検査", () => {
   it("記録のない画面を見つける", () => expect(messages(SCREEN).join()).toContain("設計の記録がありません"));
 
   it("ひな形のままでは通らない", () =>
-    expect(messages(SCREEN, TEMPLATE("Loan.tsx")).join()).toContain("書き換えていない"));
+    expect(messages(SCREEN, ja.record.template("Loan.tsx")).join()).toContain("書き換えていない"));
 
   it("どの画面にも言える根拠を断る", () => {
     const record = RECORD.replace(/機能の根拠: 職員は.*/, "機能の根拠: 一般的な並びで、とても見やすく使いやすいから");
@@ -137,4 +138,114 @@ describe("組み立ての読み取り", () => {
 
   it("部品が 2 つ重なるだけでは、写しとしない", () =>
     expect(nearest(["DataTable", "ListToolbar"], samples)).toBeNull());
+});
+
+const ENGLISH = `# Handing over books
+
+Screen: Loan.tsx
+
+## Who uses it, and when
+
+Desk staff use it 80 times a day while people wait in line.
+
+## What they decide here
+
+Which book to hand over and from which shelf. Then they move on to the next person.
+
+## How many
+
+- None: say that there is no reservation
+- Typical: 2 books per person
+- Most: 10 books per person
+
+## Ideas compared
+
+### Type a number and show one person
+
+- Layout: the focus is the input and that person’s books
+- Good: typing the number is enough
+- Bad: people who forgot their number are looked up by name
+- Verdict: Chosen
+
+### List everyone and pick
+
+- Layout: the focus is a table of 180 rows
+- Good: everything is visible
+- Bad: staff search again for each person
+- Verdict: Dropped
+
+## Decisions
+
+### Focus
+
+- Shape: the shelf number, large
+- Functional reason: staff memorize the number and walk to the shelf, so a misread number
+  means a second trip
+- Visual reason: only the number is bold and large, and the title is small, so the eye lands on the number first
+- When to change it: once a machine carries the books, the shelf number is no longer needed
+
+### After handing over
+
+- Shape: back to the input
+- Functional reason: the next person is already at the desk, so the number of clicks in between is 0
+- Visual reason: the input stays where it was, and the result is left below it as a single line
+- When to change it: with only a few people a day, the result can be shown large
+
+## Only for this subject
+
+Books appear in shelf order, so staff walk a single route.
+
+## Looked at and fixed
+
+Took screenshots at 1280 and 390 with 2 and 10 books. The number wrapped, so it got more room.
+`;
+
+describe("英語の設計の記録", () => {
+  it("英語で書いた記録も、同じように検査する", () => {
+    expect(messages(SCREEN, ENGLISH)).toEqual([]);
+    expect(messages(SCREEN, en.record.template("Loan.tsx")).join()).toContain("書き換えていない");
+    expect(messages(COPIED, ENGLISH).join()).toContain("「Decisions」に、開き方と閉じ方がありません");
+    const vague = ENGLISH.replace(
+      /Functional reason: the next.*/,
+      "Functional reason: it is intuitive and easy to use for everyone who comes here",
+    );
+    expect(messages(SCREEN, vague).join()).toContain("どの画面にも言えます");
+    const unseen = ENGLISH.replace(/Took screenshots.*/, "Not looked at yet");
+    expect(messages(SCREEN, unseen)).toEqual([]);
+    expect(checkDesign(folder, samples).open).toHaveLength(1);
+  });
+
+  it("--lang en では、日本語の記録についても英語で知らせる", () => {
+    messages(COPIED, RECORD.replace(/- デザインの根拠: 番号だけ.*\n/, ""));
+    const found = checkDesign(folder, samples, en).problems.map(({ message }) => message);
+    expect(found).toContain("“主役” has no “デザインの根拠”");
+    expect(found.join()).toContain("The ticket list and one ticket");
+  });
+
+  it("ひな形の見出しと項目が、日本語版と同じ数だけあり、検査が探す名前がすべてある", () => {
+    const heads = (text: string) =>
+      text
+        .split("\n")
+        .map((line) => /^(#+|- )/.exec(line)?.[1])
+        .filter(Boolean);
+    expect(heads(en.record.template(""))).toEqual(heads(ja.record.template("")));
+    for (const { record } of [ja, en]) {
+      const text = record.template("");
+      const { counts, plans, decisions, looked, relation, focus, reasons } = record;
+      for (const name of [counts, plans, decisions, looked, relation]) expect(text).toContain(`\n## ${name}\n`);
+      for (const name of [
+        record.zero,
+        record.typical,
+        record.most,
+        record.layout,
+        record.good,
+        record.bad,
+        record.verdict,
+        record.shape,
+        ...reasons,
+      ])
+        expect(text).toContain(`\n- ${name}: `);
+      expect(text).toContain(`### ${focus}\n`);
+    }
+  });
 });

@@ -15,6 +15,11 @@
   line-height: 1.35;
   letter-spacing: -0.01em;
 }
+/* 英語は字の幅が半分ほどなので、いちばん長い行（24 字）で決める */
+.lead h1:lang(en) {
+  font-size: min(1rem + 4.4vw, (100vw - 2rem) / 13.5, 4.5rem);
+  line-height: 1.2;
+}
 .lead h1 span {
   display: block;
 }
@@ -29,6 +34,10 @@
   color: var(--muted-foreground);
   font-size: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);
   line-height: 1.8;
+}
+/* 英語は文の間に空白が要るので、1 文ずつ行を分ける */
+.lead p:lang(en) span {
+  display: block;
 }
 .actions {
   display: flex;

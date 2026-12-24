@@ -1,0 +1,21 @@
+{
+  "書き出す": "Export",
+  "削除": "Delete",
+  "前の写真": "Previous photo",
+  "次の写真": "Next photo",
+  "写真の名前": "Photo name",
+  "${shortDate(photo.date)}に追加、${size(photo.size)}": "Added ${shortDate(photo.date)}, ${size(photo.size)}",
+  "タグ": "Tags",
+  "詳しい情報": "More details",
+  "場所": "Place",
+  "容量": "Storage",
+  "カメラ": "Camera",
+  "追加した人": "Added by",
+  "追加した日": "Date added",
+  "2026 年 ${shortDate(photo.date)}": "${shortDate(photo.date)}, 2026",
+  "撮影日": "Date taken",
+  "メモ": "Notes",
+  "使う予定など": "Plans for this photo, and so on",
+  "変更の履歴": "Change history",
+  "${history.length} 件": "${history.length} ${history.length === 1 ? \"entry\" : \"entries\"}"
+}

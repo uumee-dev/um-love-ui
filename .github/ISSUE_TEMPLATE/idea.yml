@@ -1,17 +1,17 @@
-name: 提案
-description: 足してほしいコンポーネントや、変えてほしい動き
+name: 提案 / Idea
+description: 足してほしいコンポーネントや、変えてほしい動き / A component to add, or a behavior to change
 labels: [enhancement]
 body:
   - type: textarea
     id: scene
     attributes:
-      label: 使う場面
-      description: だれが、どの画面で、何をするときに要るか
+      label: 使う場面 / When you would use it
+      description: だれが、どの画面で、何をするときに要るか / Who needs it, on which screen, and to do what
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: ほしい動き
+      label: ほしい動き / What it should do
     validations:
       required: true

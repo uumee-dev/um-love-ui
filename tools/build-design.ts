@@ -1,7 +1,7 @@
 /*
  * AI と利用者に配る、設計の材料を作る。
  * - src/cli/samples.json: サンプルの画面で使っている部品（um-love-ui design check が、写しを見つけるのに使う。リポジトリに入れる）
- * - dist/parts.md: コンポーネントの使い分け（um-love-ui design parts が出す。ビルドのときだけ作る）
+ * - dist/parts.md・parts.en.md: コンポーネントの使い分け（um-love-ui design parts が出す。ビルドのときだけ作る）
  * samples.json は、--write のときだけ書き、--check で古くないかを確かめる（ビルドで追跡中のファイルを変えない）
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -9,21 +9,34 @@ import { join } from "node:path";
 import { CATEGORIES } from "../site/catalog/entries";
 import { GUIDES } from "../site/catalog/guides";
 import { partsOf, usedParts } from "../src/cli/shape";
+import { JAPANESE, readDictionary } from "./english";
 
 const ROOT = join(import.meta.dir, "..");
 /** 1 つの画面として見えるまとまり。サンプルに画面を足したら、ここにも足す */
-const SAMPLES: Record<string, string[]> = {
-  夜の店をさがす: ["night/NightSample", "night/TonightView", "night/PlaceStage", "night/SeatDialog"],
-  "問い合わせの一覧と 1 件": ["support/SupportSample", "support/TicketList", "support/TicketDetail"],
-  会社ごとの問い合わせ: ["support/CompanyList"],
-  写真の一覧: ["library/LibrarySample", "library/PhotosView", "library/PhotoDetail"],
-  写真の概要: ["library/OverviewView"],
-  手順書の編集: ["document/DocumentSample"],
-};
+const SAMPLES = [
+  {
+    name: "夜の店をさがす",
+    nameEn: "Find a place tonight",
+    files: ["night/NightSample", "night/TonightView", "night/PlaceStage", "night/SeatDialog"],
+  },
+  {
+    name: "問い合わせの一覧と 1 件",
+    nameEn: "The ticket list and one ticket",
+    files: ["support/SupportSample", "support/TicketList", "support/TicketDetail"],
+  },
+  { name: "会社ごとの問い合わせ", nameEn: "Tickets by company", files: ["support/CompanyList"] },
+  {
+    name: "写真の一覧",
+    nameEn: "The photo list",
+    files: ["library/LibrarySample", "library/PhotosView", "library/PhotoDetail"],
+  },
+  { name: "写真の概要", nameEn: "The photo overview", files: ["library/OverviewView"] },
+  { name: "手順書の編集", nameEn: "Writing a manual", files: ["document/DocumentSample"] },
+];
 
-const shapes = Object.entries(SAMPLES).map(([name, files]) => {
+const shapes = SAMPLES.map(({ name, nameEn, files }) => {
   const used = files.map((file) => usedParts(readFileSync(join(ROOT, `site/sample/${file}.tsx`), "utf8")));
-  return { name, parts: partsOf(new Set(used.flatMap((set) => [...set]))) };
+  return { name, nameEn, parts: partsOf(new Set(used.flatMap((set) => [...set]))) };
 });
 const json = `${JSON.stringify(shapes, null, 2)}\n`;
 const target = join(ROOT, "src/cli/samples.json");
@@ -35,26 +48,56 @@ if (process.argv.includes("--check")) {
   }
 } else if (process.argv.includes("--write")) writeFileSync(target, json);
 
-if (existsSync(join(ROOT, "dist"))) {
+/** 使い分けの文書。translate は、日本語の文を、その言語の文にする */
+function partsGuide(title: string, lead: string, translate: (text: string) => string): string {
   const names = new Map(CATEGORIES.flatMap((category) => category.entries).map((entry) => [entry.id, entry.name]));
   const link = (text: string) =>
     text.replace(/\[\[([\w-]+)\]\]/g, (_, id: string) => (names.get(id) ?? id).split("・")[0]);
-  const lines = [
-    "# コンポーネントの使い分け",
-    "",
-    "名前から選ばず、画面の主役と、使う人がすることから選びます。決め方は `npx um-love-ui design` で読めます。",
-  ];
+  const lines = [`# ${title}`, "", lead];
   for (const category of CATEGORIES) {
-    lines.push("", `## ${category.label}`);
+    lines.push("", `## ${translate(category.label)}`);
     for (const entry of category.entries)
       lines.push(
         "",
-        `### ${entry.name}`,
+        `### ${translate(entry.name)}`,
         "",
-        entry.summary,
+        translate(entry.summary),
         "",
-        ...[...(GUIDES[entry.id] ?? []), ...(entry.points ?? [])].map((text) => `- ${link(text)}`),
+        ...[...(GUIDES[entry.id] ?? []), ...(entry.points ?? [])].map((text) => `- ${link(translate(text))}`),
       );
   }
-  writeFileSync(join(ROOT, "dist/parts.md"), `${lines.join("\n").replace(/\n{3,}/g, "\n\n")}\n`);
+  return `${lines.join("\n").replace(/\n{3,}/g, "\n\n")}\n`;
+}
+
+/** サイトの英語版と同じ辞書で訳す */
+const dictionary = {
+  ...readDictionary(join(ROOT, "site/catalog/entries.ts")),
+  ...readDictionary(join(ROOT, "site/catalog/guides.ts")),
+};
+function toEnglish(text: string): string {
+  const english = dictionary[text];
+  if (typeof english === "string") return english;
+  const names = text.replaceAll("・", ", ");
+  if (JAPANESE.test(names)) throw new Error(`site/english/catalog/ に英語がありません: ${text}`);
+  return names;
+}
+
+if (existsSync(join(ROOT, "dist"))) {
+  const write = (file: string, text: string) => writeFileSync(join(ROOT, "dist", file), text);
+  write(
+    "parts.md",
+    partsGuide(
+      "コンポーネントの使い分け",
+      "名前から選ばず、画面の主役と、使う人がすることから選びます。決め方は `npx um-love-ui design` で読めます。",
+      (text) => text,
+    ),
+  );
+  write(
+    "parts.en.md",
+    partsGuide(
+      "When to use each component",
+      "Don’t choose by name. Choose from the focus of the screen and what people do there. To learn how to decide, run `npx um-love-ui design --lang en`.",
+      toEnglish,
+    ),
+  );
 }

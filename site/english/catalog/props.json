@@ -1,0 +1,7 @@
+{
+  "(count) => (nights ? `${count - 1} 泊` : `${count} 日間`)": "(count) => (nights ? `${count - 1} nights` : `${count} days`)",
+  "<${(element[1] ?? element[2]).toLowerCase()}> 要素": "the <${(element[1] ?? element[2]).toLowerCase()}> element",
+  "Base UI の ${primitive[1]}": "Base UI’s ${primitive[1]}",
+  "、": ", ",
+  "(value) => value.toLocaleString(\"ja-JP\")": "(value) => value.toLocaleString(\"en-US\")"
+}

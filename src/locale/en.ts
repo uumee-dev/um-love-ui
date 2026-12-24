@@ -265,7 +265,7 @@ export const en: Messages = {
   },
   listDetail: { back: "Back to list", width: "List width" },
   listToolbar: {
-    labels: { filters: "Filters", sort: "Sort", view: "View", clear: "Clear filters" },
+    labels: { filters: "Filters", sort: "Sort", view: "Display", clear: "Clear filters" },
     all: "All",
     ascending: "Ascending. Click for descending",
     descending: "Descending. Click for ascending",
@@ -412,8 +412,9 @@ export const en: Messages = {
     add: "Added",
     remove: "Removed",
     empty: "No differences",
-    added: (count) => `${n(count, "line")} added`,
-    removed: (count) => `${n(count, "line")} removed`,
+    // 差分の見出しの横に並ぶ。「lines」まで書くと、狭い所で見出しがつぶれる
+    added: (count) => `${count} added`,
+    removed: (count) => `${count} removed`,
     showSame: (count) => `Show ${n(count, "unchanged line")}`,
   },
   timeInput: {

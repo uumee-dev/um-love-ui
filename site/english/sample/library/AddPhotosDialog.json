@@ -1,0 +1,10 @@
+{
+  "写真を追加": "Add photos",
+  "キャンセル": "Cancel",
+  "${files.length} 枚を追加": "Add ${files.length} ${files.length === 1 ? \"photo\" : \"photos\"}",
+  "追加": "Add",
+  "写真のファイル": "Photo files",
+  "容量が ${size(over)} 足りません。枚数を減らすか、写真を削除してください。": "You need ${size(over)} more storage. Choose fewer photos or delete some.",
+  "追加先のフォルダ": "Add to folder",
+  "使っている容量": "Storage used"
+}
