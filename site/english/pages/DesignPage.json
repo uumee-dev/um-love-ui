@@ -21,8 +21,8 @@
   "サンプルが横に開くので、横に開く": "“It opens at the side because the sample does”",
   "候補を続けて見比べるので、開いたまま次を選べるようにする": "People keep comparing candidates, so the next one can be picked with the panel still open",
   "並びの形を変えずに右を空ける。見ていた行の位置が動かず、どこまで見たかを失わない": "Space opens on the right without changing the list. The row you were reading stays put, so you never lose your place",
-  "npx um-love-ui design                   # 画面の決め方を読む\nnpx um-love-ui design parts             # コンポーネントの使い分けを読む\nnpx um-love-ui design new src/Loan.tsx  # 設計の記録を作り、根拠を書いてから画面を書く\nnpx um-love-ui design check src         # 記録の抜け、根拠のない決めごと、サンプルの写しを見つける": "npx um-love-ui design                   # Read how to design a screen\nnpx um-love-ui design parts             # Read when to use each component\nnpx um-love-ui design new src/Loan.tsx  # Create a design record, and write your reasons before the screen\nnpx um-love-ui design check src         # Find gaps in the record, choices without reasons, and copied samples",
-  "画面を作る・直すときは、先に `npx um-love-ui design` を読み、設計の記録を書いてから始める。": "Before creating or changing a screen, read `npx um-love-ui design` and write a design record first.",
+  "npx um-love-ui design                   # 画面の決め方を読む\nnpx um-love-ui design parts             # コンポーネントの使い分けを読む\nnpx um-love-ui design new src/Loan.tsx  # 設計の記録を作り、根拠を書いてから画面を書く\nnpx um-love-ui design check src         # 記録の抜け、根拠のない決めごと、サンプルの写しを見つける": "npx um-love-ui design --lang en                   # Read how to design a screen\nnpx um-love-ui design parts --lang en             # Read when to use each component\nnpx um-love-ui design new src/Loan.tsx --lang en  # Create a design record, and write your reasons before the screen\nnpx um-love-ui design check src --lang en         # Find gaps in the record, choices without reasons, and copied samples",
+  "画面を作る・直すときは、先に `npx um-love-ui design` を読み、設計の記録を書いてから始める。": "Before creating or changing a screen, read `npx um-love-ui design --lang en` and write a design record first.",
   "画面の決め方": "Designing a screen",
   "組み立ては、サンプルからではなく、使う人とすることから決めます。": "Start from who uses the screen and what they do, not from a sample.",
   "同じデータでも、画面は変わる": "Same data, different screens",
@@ -47,7 +47,7 @@
   "光と色は、選んだもの、進んでいるもの、急ぐものだけ。": "Save light and color for what is selected, in progress or urgent.",
   "題材の名前を入れ替えても成り立つなら、まだ題材から作っていない。": "If the design still works after swapping the subject for another one, it isn’t built from the subject yet.",
   "AI に画面を書かせるとき": "When AI writes the screen",
-  "決め方と検査は、パッケージに入っています。検査は、根拠が書いてあるかと、サンプルの写しでないかを確かめます。良いデザインかどうかは、画面を見て人が決めます。": "The guide and the checker come with the package (both are in Japanese). The checker makes sure that reasons are written down and that the screen isn’t a copy of a sample. Whether the design is good is for a person to judge by looking at it.",
+  "決め方と検査は、パッケージに入っています。検査は、根拠が書いてあるかと、サンプルの写しでないかを確かめます。良いデザインかどうかは、画面を見て人が決めます。": "The guide and the checker come with the package. The checker makes sure that reasons are written down and that the screen isn’t a copy of a sample. Whether the design is good is for a person to judge by looking at it.",
   "アプリの CLAUDE.md や AGENTS.md に加える 1 行": "A line to add to your app’s CLAUDE.md or AGENTS.md",
   "ターミナル": "Terminal"
 }

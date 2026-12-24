@@ -70,7 +70,7 @@
 
 ## 文言の決まり（日本語と英語）
 
-コンポーネントが自分で出す文は、`src/locale/ja.ts` と `en.ts` に置く。`src/` に日本語を直に書くと、lint（`ui-policy/no-japanese-text`）で失敗する。コメント・正規表現・`new Error()`・CLI（`src/cli/`）は対象外。
+コンポーネントが自分で出す文は、`src/locale/ja.ts` と `en.ts` に置く。`src/` に日本語を直に書くと、lint（`ui-policy/no-japanese-text`）で失敗する。コメント・正規表現・`new Error()`・CLI（`src/cli/`）は対象外（CLI の文は `src/cli/ja.ts` と `en.ts`）。
 
 - 辞書の節は、コンポーネントのファイルごとに分ける。形は `ja.ts` で決まり、`en.ts` に足りないキーがあると型検査で失敗する
 - 引数の既定値は `label = useMessages().copyButton.label` と書く（渡された文が優先され、Props の表にも日本語の既定値が出る）。中で使う文は、先頭で `const words = useMessages();` として読む。コールバックの中で `useMessages()` を呼ばない
@@ -79,7 +79,7 @@
 - `src/lib/` の、React の外の関数は、文言を引数で受け取る（既定は `ja`）
 - 日付と数の書き方は `useMessages().tag` と `useNumberFormat()` に従う
 
-## サイトの英語版
+## サイトと文書の英語版
 
 `/` が日本語、`/en/` が英語。ソースは日本語の 1 本だけで、ビルドのときに `tools/english.ts` が文を英語に置き換える。デモの「コードを表示」と Props の説明も英語になる。
 
@@ -89,6 +89,8 @@
 - 英語で違う値にしたい言語の指定（`"ja-JP"` など）も、辞書に書けば置き換わる。サイトの言語は `site/locale.ts` の `LOCALE` で読む
 - Props の説明の英語に `'` を使わない（`’` にする）。表を作るときに、引用符の始まりと読まれる
 - サンプルの画面の画像は、英語版の `site/public/samples/en/` も撮り直す
+- 文書も両方を直す: `README.md` と `README.en.md`、`docs/design.md` と `docs/design.en.md`（組み立てが違うと、テストが失敗する）。`AGENTS.md`・`CONTRIBUTING.md`・`SECURITY.md` は、1 つのファイルの下半分が英語
+- `um-love-ui design` の文と、設計の記録の見出しは `src/cli/ja.ts` と `en.ts`。`--lang en` で英語になる。指定がなければ日本語で、端末の言語は見ない
 - 夜の店の絵の看板は、街の絵の一部なので日本語のまま（`tools/english.ts` の `AS_IS`）
 
 ## 文言

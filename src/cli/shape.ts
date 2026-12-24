@@ -46,6 +46,7 @@ const CLOSABLE = ["ListDetail", "AsidePanel", "Dialog", "Sheet", "Popover", "Ima
 export interface Shape {
   /** サンプルの画面の名前 */
   name: string;
+  nameEn: string;
   parts: readonly string[];
 }
 
@@ -72,13 +73,13 @@ export const partsOf = (used: ReadonlySet<string>) => PARTS.filter((name) => use
  * （サンプルから機能を減らしただけのものも、写しとして見つける）
  */
 export function nearest(parts: readonly string[], samples: readonly Shape[]) {
-  let best: { name: string; shared: string[]; rate: number } | null = null;
+  let best: { name: string; nameEn: string; shared: string[]; rate: number } | null = null;
   for (const sample of samples) {
     const shared = sample.parts.filter((name) => parts.includes(name));
     const rate = shared.length / Math.max(1, Math.min(parts.length, sample.parts.length));
     if (shared.length < 3 || rate < 0.7) continue;
     if (!best || rate > best.rate || (rate === best.rate && shared.length > best.shared.length))
-      best = { name: sample.name, shared, rate };
+      best = { name: sample.name, nameEn: sample.nameEn, shared, rate };
   }
   return best;
 }

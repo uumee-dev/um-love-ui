@@ -86,3 +86,19 @@ describe("英語への置き換え", () => {
     });
   });
 });
+
+describe("英語の文書", () => {
+  /** 見出し・箇条書き・表・コードの並び。日本語だけを直して、英語を忘れたときに気づけるように */
+  const outline = (file: string) =>
+    readFileSync(file, "utf8")
+      .split("\n")
+      .map((line) => /^\s*(#+ |- |\d+\. |```|\|)/.exec(line)?.[1])
+      .filter(Boolean);
+  it.each([
+    ["docs/design.md", "docs/design.en.md"],
+    ["README.md", "README.en.md"],
+  ])("%s と %s の組み立てが同じ", (ja, en) => {
+    expect(outline(en)).toEqual(outline(ja));
+    expect(readFileSync(en, "utf8").replace("[日本語]", "")).not.toMatch(JAPANESE);
+  });
+});

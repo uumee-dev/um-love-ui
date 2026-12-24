@@ -1,5 +1,7 @@
 # um-love-ui
 
+日本語 | [English](https://github.com/uumee-dev/um-love-ui/blob/main/README.en.md)
+
 探す、比べる、入力する、確かめる。アプリの画面を組み立てる、React 19 向けの UI コンポーネントライブラリです。
 
 - 画面の枠とナビゲーション: ヘッダー、ナビ、補助のパネル、一覧と詳細、分割、タブ、パンくず、どこからでも開く検索。ナビは、小さい画面では細い帯、スマホでは下の並びになり、どの幅でも隠れません。本体の後ろに、図形がゆっくり動く背景（`SceneBackground`）を敷けます
@@ -89,6 +91,8 @@ npx um-love-ui design parts              # コンポーネントの使い分け�
 npx um-love-ui design new src/Loan.tsx   # 設計の記録を作る（使う人、件数、比べた案、決めたことの根拠）
 npx um-love-ui design check src          # 記録の抜け、根拠のない決めごと、サンプルの写しを見つける
 ```
+
+英語で出すときは、どのコマンドにも `--lang en` を付けます。設計の記録は、日本語と英語のどちらで書いても検査できます。
 
 `um-love-ui design check src` を、アプリの検査に加えてください。画面を AI に書かせるときは、アプリの `CLAUDE.md` や `AGENTS.md` に、次の 1 行も加えます。
 

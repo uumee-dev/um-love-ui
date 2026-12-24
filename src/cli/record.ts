@@ -2,6 +2,8 @@
  * 設計の記録（*.design.md）の読み取りと検査。良いデザインかどうかは機械では分からないので、
  * 「考えないと書けないことが、書いてあるか」だけを確かめる
  */
+import { en } from "./en";
+import { ja, type Words } from "./ja";
 
 export interface DesignRecord {
   /** 記録のファイル */
@@ -9,6 +11,7 @@ export interface DesignRecord {
   /** この記録が受け持つ画面のファイル（記録からの相対） */
   screens: string[];
   sections: Map<string, string>;
+  format: Format;
 }
 
 export interface Problem {
@@ -16,75 +19,19 @@ export interface Problem {
   message: string;
 }
 
-const REASONS = ["機能の根拠", "デザインの根拠", "変える条件"] as const;
+/** 記録の書き方。見出しと項目の名前で見分けるので、1 つのフォルダに両方があってよい */
+type Format = Words["record"];
+const FORMATS: Record<"ja" | "en", Format> = { ja: ja.record, en: en.record };
+const sectionsOf = (format: Format) => [...format.template("").matchAll(/^## (.+)$/gm)].map((match) => match[1]);
 
-export const TEMPLATE = (screen: string) => `# 〈画面の名前〉
-
-画面: ${screen}
-
-〈…〉 をすべて書き換える。書き方は npx um-love-ui design。
-確かめていないことを、事実のように書かない。分からないことは「未確認: 〈だれに何を聞くか〉」と書く。
-
-## 使う人と場面
-
-〈だれが、どんな状態で、1 日に何回使うか〉
-
-## ここで決めること
-
-〈画面を見て、何を決めるか。決めた後、次に何をするか〉
-
-## 件数
-
-- 0 件: 〈何を出すか〉
-- ふつう: 〈何件か。どう見えるか〉
-- 最大: 〈何件か。どう見えるか〉
-
-## 比べた案
-
-### 〈案の名前〉
-
-- 組み立て: 〈主役と、並び方〉
-- 良い所: 〈いちばん多い操作で、何が楽になるか〉
-- 困る所: 〈だれが、いつ困るか〉
-- 判定: 〈採用か見送り〉
-
-### 〈組み立ての違う、別の案の名前〉
-
-- 組み立て: 〈主役と、並び方〉
-- 良い所: 〈〉
-- 困る所: 〈〉
-- 判定: 〈採用か見送り〉
-
-## 決めたこと
-
-### 主役
-
-- 形: 〈何を、どこに、どの大きさで〉
-- 機能の根拠: 〈だれの、どの操作が、どれだけ減るか〉
-- デザインの根拠: 〈目がどこから入り、次にどこへ行くか。強弱、そろえ、間隔で説明する〉
-- 変える条件: 〈何がどうなったら、別の形にするか〉
-
-### 〈ほかの決めごと。並び順、詳しい中身の出し方、閉じ方、絞り込みの場所など〉
-
-- 形: 〈〉
-- 機能の根拠: 〈〉
-- デザインの根拠: 〈〉
-- 変える条件: 〈〉
-
-## この題材だけの工夫
-
-〈題材の名前を入れ替えると、成り立たなくなる所〉
-
-## サンプルとの関係
-
-〈サンプルと同じ所と、それがこの題材でも正しい理由。違う所〉
-
-## 見て直したこと
-
-〈実際に撮って見た幅と件数、気づいたこと、直したこと。まだなら「まだ見ていない」とだけ書く〉
-`;
-
-const SECTIONS = [...TEMPLATE("").matchAll(/^## (.+)$/gm)].map((match) => match[1]);
+/** 記録がどの言語で書かれているか。見出しが多く一致するほう。どちらでもなければ日本語 */
+function formatOf(text: string): Format {
+  const lines = new Set(text.split("\n").map((line) => line.trim()));
+  const hits = (format: Format) =>
+    sectionsOf(format).filter((name) => lines.has(`## ${name}`)).length + (screensOf(format, text) ? 1 : 0);
+  return hits(FORMATS.en) > hits(FORMATS.ja) ? FORMATS.en : FORMATS.ja;
+}
+const screensOf = (format: Format, text: string) => new RegExp(`^${format.screens}[:：](.+)$`, "m").exec(text)?.[1];
 
 /** 見出し（level の数の #）ごとに分ける */
 function split(text: string, level: number): Map<string, string> {
@@ -95,7 +42,7 @@ function split(text: string, level: number): Map<string, string> {
 }
 
 /** 「- 名前: 値」の行。値が次の行に続くときは、つなげる */
-function fields(text: string): Map<string, string> {
+function fields(text: string, joiner: string): Map<string, string> {
   const found = new Map<string, string>();
   let last = "";
   for (const line of text.split("\n")) {
@@ -103,15 +50,17 @@ function fields(text: string): Map<string, string> {
     if (match) {
       last = match[1].trim();
       found.set(last, match[2].trim());
-    } else if (last && line.trim()) found.set(last, `${found.get(last)}${line.trim()}`);
+    } else if (last && line.trim()) found.set(last, `${found.get(last)}${joiner}${line.trim()}`);
   }
   return found;
 }
 
 export function parseRecord(path: string, text: string): DesignRecord {
-  const line = /^画面[:：](.+)$/m.exec(text)?.[1] ?? "";
+  const format = formatOf(text);
+  const line = screensOf(format, text) ?? "";
   return {
     path,
+    format,
     screens: line
       .split(/[,、]/)
       .map((name) => name.trim())
@@ -120,111 +69,109 @@ export function parseRecord(path: string, text: string): DesignRecord {
   };
 }
 
-/** どの画面にも言えてしまう語。数や相手を書かずに、これだけで済ませた根拠を見つける */
-const VAGUE =
-  /一般的|よくある|定番|標準的|慣れ|使いやす|見やす|(?:分|わ)かりやす|モダン|シンプル|直感的|スッキリ|すっきり|きれい|おしゃれ|統一感|サンプル/;
-const isVague = (text: string) => VAGUE.test(text) && !/[0-9０-９]/.test(text);
-/** 考えずに書ける長さ。日本語の 1 文は、ふつうこれより長い */
-const SHORT = 14;
+/** どの画面にも言えてしまう語だけで済ませ、数や相手を書いていない根拠を見つける */
+const isVague = (format: Format, text: string) => format.vague.test(text) && !/[0-9０-９]/.test(text);
 const flat = (text: string) => text.replace(/[\s、。,.]/g, "");
 
 /** 正直に「まだ」と書いた所。失敗にはせず、残っていることとして知らせる（失敗にすると、作り話で埋められる） */
-const OPEN = /未確認|まだ見ていない/;
-export const findOpen = (record: DesignRecord): string[] =>
+export const findOpen = (record: DesignRecord, say: Words["problems"]): string[] =>
   [...record.sections].flatMap(([name, text]) =>
     text
       .split("\n")
-      .filter((line) => OPEN.test(line))
-      .map((line) => `「${name}」: ${line.replace(/^- /, "").trim()}`),
+      .filter((line) => record.format.open.test(line))
+      .map((line) => say.open(name, line.replace(/^- /, "").trim())),
   );
 
+/** 似たサンプルがあるときに、同じ組み立てが正しい理由を書いているか */
+export function explainsRelation({ sections, format }: DesignRecord): boolean {
+  const told = sections.get(format.relation) ?? "";
+  return !told.includes(format.hole) && told.replace(/\s/g, "").length >= format.relationLength;
+}
+
 /** 1 つの記録を確かめる。closes は、開いて閉じる面を使っているか */
-export function checkRecord(record: DesignRecord, { closes }: { closes: boolean }): string[] {
+export function checkRecord(
+  record: DesignRecord,
+  { closes, say }: { closes: boolean; say: Words["problems"] },
+): string[] {
   const problems: string[] = [];
-  const { sections } = record;
-  const isOpen = (text: string) => OPEN.test(text);
-  if (record.screens.length === 0) problems.push("「画面:」に、受け持つファイルが書かれていません");
-  for (const name of SECTIONS) {
+  const { sections, format } = record;
+  const isOpen = (text: string) => format.open.test(text);
+  if (record.screens.length === 0) problems.push(say.noScreens(format.screens));
+  for (const name of sectionsOf(format)) {
     // サンプルとの関係は、似ているときだけ必ず要る（呼ぶ側で確かめる）
-    if (name === "サンプルとの関係") continue;
+    if (name === format.relation) continue;
     const text = sections.get(name);
-    if (!text) problems.push(`「${name}」がありません`);
-    else if (text.includes("〈")) problems.push(`「${name}」に、書き換えていない 〈…〉 が残っています`);
-    else if (!text.includes("### ") && !isOpen(text) && flat(text).length < SHORT)
-      problems.push(`「${name}」が短すぎます`);
+    if (!text) problems.push(say.missing(name));
+    else if (text.includes(format.hole)) problems.push(say.holeLeft(name));
+    else if (!text.includes("### ") && !isOpen(text) && flat(text).length < format.short)
+      problems.push(say.tooShort(name));
   }
 
-  const counts = fields(sections.get("件数") ?? "");
-  for (const name of ["0 件", "ふつう", "最大"]) {
+  const counts = fields(sections.get(format.counts) ?? "", format.joiner);
+  for (const name of [format.zero, format.typical, format.most]) {
     const text = counts.get(name);
-    if (!text) problems.push(`「件数」に「${name}」がありません`);
-    else if (name !== "0 件" && !isOpen(text) && !/[0-9０-９]/.test(text))
-      problems.push(`「件数」の「${name}」に、数がありません`);
+    if (!text) problems.push(say.missingIn(format.counts, name));
+    else if (name !== format.zero && !isOpen(text) && !/[0-9０-９]/.test(text))
+      problems.push(say.noNumber(format.counts, name));
   }
 
-  const plans = [...split(sections.get("比べた案") ?? "", 3)].map(([name, text]) => ({
+  const plans = [...split(sections.get(format.plans) ?? "", 3)].map(([name, text]) => ({
     name,
-    ...asPlan(fields(text)),
+    ...asPlan(format, fields(text, format.joiner)),
   }));
-  if (plans.length < 2) problems.push("「比べた案」が 2 つ以上ありません");
+  if (plans.length < 2) problems.push(say.needTwo(format.plans));
   if (plans.length > 0 && plans.filter((plan) => plan.isChosen).length !== 1)
-    problems.push("「比べた案」の「判定: 採用」は、1 つだけにします");
+    problems.push(say.oneChosen(format.plans, format.verdict, format.chosen));
   for (const plan of plans) {
-    if (!plan.shape || !plan.good || !plan.bad)
-      problems.push(`案「${plan.name}」に、組み立て・良い所・困る所のどれかがありません`);
+    if (!plan.layout || !plan.good || !plan.bad)
+      problems.push(say.planGap(plan.name, [format.layout, format.good, format.bad]));
   }
-  if (plans.length > 1 && new Set(plans.map((plan) => flat(plan.shape))).size < plans.length)
-    problems.push("「比べた案」に、組み立てが同じものがあります。主役か、見せる数か、並びの軸を変えます");
+  if (plans.length > 1 && new Set(plans.map((plan) => flat(plan.layout))).size < plans.length)
+    problems.push(say.samePlans(format.plans));
 
-  const decisions = split(sections.get("決めたこと") ?? "", 3);
-  if (decisions.size < 2) problems.push("「決めたこと」が 2 つ以上ありません");
-  if (![...decisions.keys()].some((name) => name.includes("主役")))
-    problems.push("「決めたこと」に「主役」がありません");
-  if (closes && ![...decisions].some(([name, text]) => /閉じ|開き方|出し方/.test(name) || /閉じ/.test(text)))
-    problems.push("開いて閉じる面を使っていますが、「決めたこと」に、開き方と閉じ方がありません");
+  const decisions = split(sections.get(format.decisions) ?? "", 3);
+  if (decisions.size < 2) problems.push(say.needTwo(format.decisions));
+  if (![...decisions.keys()].some((name) => name.includes(format.focus)))
+    problems.push(say.missingIn(format.decisions, format.focus));
+  if (
+    closes &&
+    ![...decisions].some(([name, text]) => format.closing.name.test(name) || format.closing.text.test(text))
+  )
+    problems.push(say.noClosing(format.decisions));
   for (const [name, text] of decisions) {
-    const found = fields(text);
-    if (!found.get("形")) problems.push(`「${name}」に「形」がありません`);
-    for (const reason of REASONS) {
+    const found = fields(text, format.joiner);
+    if (!found.get(format.shape)) problems.push(say.missingIn(name, format.shape));
+    for (const reason of format.reasons) {
       const value = found.get(reason);
-      if (!value) problems.push(`「${name}」に「${reason}」がありません`);
-      else if (flat(value).length < SHORT) problems.push(`「${name}」の「${reason}」が短すぎます: ${value}`);
-      else if (isVague(value))
-        problems.push(
-          `「${name}」の「${reason}」は、どの画面にも言えます。だれが、何を、どれだけ、まで書きます: ${value}`,
-        );
+      if (!value) problems.push(say.missingIn(name, reason));
+      else if (flat(value).length < format.short) problems.push(say.shortReason(name, reason, value));
+      else if (isVague(format, value)) problems.push(say.vagueReason(name, reason, value));
     }
   }
 
-  const looked = sections.get("見て直したこと") ?? "";
-  if (looked && !isOpen(looked) && !/[0-9]{3,}/.test(looked))
-    problems.push("「見て直したこと」に、撮った幅（390 など）がありません");
+  const looked = sections.get(format.looked) ?? "";
+  if (looked && !isOpen(looked) && !/[0-9]{3,}/.test(looked)) problems.push(say.noWidth(format.looked));
   return problems;
 }
 
-const asPlan = (found: Map<string, string>) => ({
-  shape: found.get("組み立て") ?? "",
-  good: found.get("良い所") ?? "",
-  bad: found.get("困る所") ?? "",
-  isChosen: found.get("判定")?.startsWith("採用") ?? false,
+const asPlan = (format: Format, found: Map<string, string>) => ({
+  layout: found.get(format.layout) ?? "",
+  good: found.get(format.good) ?? "",
+  bad: found.get(format.bad) ?? "",
+  isChosen: found.get(format.verdict)?.toLowerCase().startsWith(format.chosen.toLowerCase()) ?? false,
 });
 
 /** 同じ文の根拠を、別の決めごとや別の画面に使い回していないか */
-export function findReused(records: readonly DesignRecord[]): Problem[] {
-  const seen = new Map<string, string>();
+export function findReused(records: readonly DesignRecord[], say: Words["problems"]): Problem[] {
+  const seen = new Map<string, { path: string; name: string }>();
   const problems: Problem[] = [];
-  for (const record of records)
-    for (const [name, text] of split(record.sections.get("決めたこと") ?? "", 3))
-      for (const [field, value] of fields(text)) {
-        if (!(REASONS as readonly string[]).includes(field) || flat(value).length < SHORT) continue;
-        const at = `${record.path} の「${name}」`;
+  for (const { path, sections, format } of records)
+    for (const [name, text] of split(sections.get(format.decisions) ?? "", 3))
+      for (const [field, value] of fields(text, format.joiner)) {
+        if (!format.reasons.includes(field) || flat(value).length < format.short) continue;
         const before = seen.get(flat(value));
-        if (before)
-          problems.push({
-            path: record.path,
-            message: `「${name}」の「${field}」が、${before}と同じ文です。この画面の理由を書きます`,
-          });
-        else seen.set(flat(value), at);
+        if (before) problems.push({ path, message: say.reused(name, field, before.path, before.name) });
+        else seen.set(flat(value), { path, name });
       }
   return problems;
 }

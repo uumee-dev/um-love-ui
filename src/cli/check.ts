@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
-import { checkRecord, findOpen, findReused, parseRecord, type Problem } from "./record";
+import { ja, type Words } from "./ja";
+import { checkRecord, explainsRelation, findOpen, findReused, parseRecord, type Problem } from "./record";
 import { nearest, needsRecord, partsOf, type Shape, usedParts, usesClosable } from "./shape";
 
 const SKIP = new Set(["node_modules", "dist", "build", "coverage"]);
@@ -14,8 +15,9 @@ function filesIn(root: string): string[] {
   });
 }
 
-/** 画面と、設計の記録の対応を確かめる。samples を渡すと、サンプルの写しも見つける */
-export function checkDesign(root: string, samples: readonly Shape[]) {
+/** 画面と、設計の記録の対応を確かめる。samples を渡すと、サンプルの写しも見つける。words は、見つけたことを知らせる言語 */
+export function checkDesign(root: string, samples: readonly Shape[], words: Words = ja) {
+  const say = words.problems;
   const base = resolve(root);
   const files = filesIn(base);
   const name = (path: string) => relative(process.cwd(), path) || path;
@@ -33,29 +35,29 @@ export function checkDesign(root: string, samples: readonly Shape[]) {
     const parts = new Set<string>();
     for (const screen of record.screens) {
       const path = resolve(record.folder, screen);
-      if (!existsSync(path)) problems.push({ path: record.path, message: `「画面:」の ${screen} がありません` });
+      if (!existsSync(path))
+        problems.push({ path: record.path, message: say.screenNotFound(record.format.screens, screen) });
       covered.add(path);
       for (const part of used.get(path) ?? []) parts.add(part);
     }
-    for (const message of checkRecord(record, { closes: usesClosable(parts) }))
+    for (const message of checkRecord(record, { closes: usesClosable(parts), say }))
       problems.push({ path: record.path, message });
     const like = nearest(partsOf(parts), samples);
-    const told = record.sections.get("サンプルとの関係") ?? "";
     // 似ていること自体は間違いではない。同じ条件だと言えるなら、その理由を書けば通す
-    if (like && (told.includes("〈") || told.replace(/\s/g, "").length < 40))
+    if (like && !explainsRelation(record))
       problems.push({
         path: record.path,
-        message: `組み立てが、サンプル「${like.name}」とほぼ同じです（${like.shared.join("・")}）。この題材から組み直すか、「サンプルとの関係」に、使う人・決めること・件数のどれが同じで、だからこの組み立てが正しいと言える理由を書きます`,
+        message: say.copied(words === ja ? like.name : like.nameEn, like.shared, record.format.relation),
       });
   }
   for (const [path, parts] of used)
     if (needsRecord(parts) && !covered.has(path))
       problems.push({
         path: name(path),
-        message: `設計の記録がありません。npx um-love-ui design new ${name(path)} で作るか、同じ画面の記録の「画面:」に足します`,
+        message: say.noRecord(name(path), words.record.screens),
       });
-  problems.push(...findReused(records));
-  const open = records.flatMap((record) => findOpen(record).map((message) => ({ path: record.path, message })));
+  problems.push(...findReused(records, say));
+  const open = records.flatMap((record) => findOpen(record, say).map((message) => ({ path: record.path, message })));
   return {
     problems,
     open,
