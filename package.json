@@ -1,6 +1,6 @@
 {
   "name": "@uumee/um-love-ui",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "description": "アプリの画面を組み立てる、React 19 向けの UI コンポーネントライブラリ / A React 19 component library for building app screens",
   "keywords": [
     "components",
