@@ -15,6 +15,7 @@ import { type PageId, RouteContext, useRoute } from "./route";
 import { HeaderActions } from "./shell/HeaderActions";
 import { Search } from "./shell/Search";
 import { Version } from "./shell/Version";
+import { useTitleFont } from "./title-font";
 
 const SAMPLES: Record<string, ComponentType<{ onExit: () => void }>> = {
   night: lazy(() => import("./sample/night/NightSample").then((module) => ({ default: module.NightSample }))),
@@ -50,6 +51,7 @@ export function App() {
   const route = useRoute();
   const { page, entry, open } = route;
   const [background, setBackground] = useStoredState("um-love-ui:site-background", DEFAULT_BACKGROUND);
+  useTitleFont(`${page}/${entry}`);
   const isPhone = useMediaQuery("(max-width: 39.99rem)");
   const scene = backgroundProps(background);
   const backgroundValue = useMemo(() => ({ background, setBackground }), [background, setBackground]);
@@ -88,6 +90,8 @@ export function App() {
         homeHref="?page=home"
         onHome={() => open("home")}
         page={`${page}/${entry}`}
+        // 項目は 7 つで、アイコンの下の短い名前で見分けられる。最初は、説明とデモに幅を渡す
+        defaultNavState="rail"
         background={scene ? <SceneBackground {...scene} /> : undefined}
         headerStart={<Version />}
         headerCenter={isPhone ? undefined : <Search look="field" />}
