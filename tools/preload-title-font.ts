@@ -14,11 +14,11 @@ export function fontFilesFor(text: string, css: string): string[] {
   return facesFor(text, faces).map(({ file }) => file);
 }
 
-/** トップページの見出しの字。タグと字下げを外す */
+/** トップページの見出しの字。タグの外の字だけを、空白を除いて取り出す */
 export function homeTitle(source: string): string {
   const title = /<h1>([\s\S]*?)<\/h1>/.exec(source)?.[1];
   if (!title) throw new Error("HomePage.tsx に <h1> がありません");
-  return title.replace(/<[^<>]+>|\s+/g, "");
+  return [...title.matchAll(/(?:^|>)([^<>]*)/g)].map(([, text]) => text.replace(/\s+/g, "")).join("");
 }
 
 /**

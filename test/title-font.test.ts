@@ -21,6 +21,10 @@ describe("見出しの書体の先読み", () => {
     expect(fontFilesFor("AB", sample)).toEqual(["b.woff2", "a.woff2"]);
   });
 
+  it("見出しから、タグの外の字だけを取り出す", () => {
+    expect(homeTitle('<h1>\n  <span className="a">夜の</span>\n  街の UI\n</h1>')).toBe("夜の街のUI");
+  });
+
   it("トップページの見出しの字が、どれも含まれ、数が増えすぎない", () => {
     const title = homeTitle(readFileSync("site/pages/HomePage.tsx", "utf8"));
     for (const char of title) expect(fontFilesFor(char, css), char).not.toEqual([]);
