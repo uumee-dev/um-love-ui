@@ -89,6 +89,7 @@
 - 英語で違う値にしたい言語の指定（`"ja-JP"` など）も、辞書に書けば置き換わる。サイトの言語は `site/locale.ts` の `LOCALE` で読む
 - Props の説明の英語に `'` を使わない（`’` にする）。表を作るときに、引用符の始まりと読まれる
 - サンプルの画面の画像は、英語版の `site/public/samples/en/` も撮り直す
+- SNS に貼ったときの画像（`site/public/og.png` と `en/og.png`）は、ダークのホーム画面を 1200 × 630 で撮ったもの。ホームの見出しや見た目を変えたら、両方を撮り直す（バージョン番号は隠す）
 - 文書も両方を直す: `README.md` と `README.en.md`、`docs/design.md` と `docs/design.en.md`（組み立てが違うと、テストが失敗する）。`AGENTS.md`・`CONTRIBUTING.md`・`SECURITY.md` は、1 つのファイルの下半分が英語
 - `um-love-ui design` の文と、設計の記録の見出しは `src/cli/ja.ts` と `en.ts`。`--lang en` で英語になる。指定がなければ日本語で、端末の言語は見ない
 - 夜の店の絵の看板は、街の絵の一部なので日本語のまま（`tools/english.ts` の `AS_IS`）
