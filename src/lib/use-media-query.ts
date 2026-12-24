@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-/** CSS のメディアクエリに当てはまるか。幅が変わると描き直す */
+/** CSS のメディアクエリに当てはまるか。幅が変わると描き直す。サーバーでは画面の幅が分からないので false */
 export function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
     (onChange) => {
@@ -9,5 +9,6 @@ export function useMediaQuery(query: string): boolean {
       return () => list.removeEventListener("change", onChange);
     },
     () => window.matchMedia(query).matches,
+    () => false,
   );
 }
