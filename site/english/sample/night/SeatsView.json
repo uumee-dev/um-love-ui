@@ -1,0 +1,12 @@
+{
+  "取った席": "My seats",
+  "早い順に並びます。": "Earliest first.",
+  "取った席はありません": "No seats booked",
+  "今夜の店で席を取ると、出る時刻がここに出ます。": "Book a seat for tonight, and the time to leave appears here.",
+  "今夜の店を見る": "See what’s open tonight",
+  "出る時刻": "Leave at",
+  "あと {span(leave - NOW)}": "in {span(leave - NOW)}",
+  "{clock(seat.time)} に {seat.people} 人。{clock(seat.time + HOLD)} まで席を空けて待っています。": "{clock(seat.time)}, {seat.people} {seat.people === 1 ? \"person\" : \"people\"}. Your seat is held until {clock(seat.time + HOLD)}.",
+  "店を見る": "View place",
+  "席を取り消す": "Cancel seat"
+}

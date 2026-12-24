@@ -1,0 +1,11 @@
+{
+  "import { Button, Input, Panel, Select, Stack, toast } from \"@uumee/um-love-ui\";\n\nexport function App() {\n  return (\n    <Panel title=\"フォルダを作る\">\n      <Stack>\n        <Input label=\"名前\" placeholder=\"例: 冬の写真\" />\n        <Select\n          label=\"見られる人\"\n          defaultValue=\"me\"\n          options={[\n            { value: \"me\", label: \"自分だけ\" },\n            { value: \"team\", label: \"メンバー全員\" },\n          ]}\n        />\n        <Button variant=\"solid\" onClick={() => toast.success(\"フォルダを作りました\")}>\n          作る\n        </Button>\n      </Stack>\n    </Panel>\n  );\n}": "import { Button, Input, Panel, Select, Stack, toast } from \"@uumee/um-love-ui\";\n\nexport function App() {\n  return (\n    <Panel title=\"New folder\">\n      <Stack>\n        <Input label=\"Name\" placeholder=\"e.g. Winter photos\" />\n        <Select\n          label=\"Who can see it\"\n          defaultValue=\"me\"\n          options={[\n            { value: \"me\", label: \"Only me\" },\n            { value: \"team\", label: \"Everyone on the team\" },\n          ]}\n        />\n        <Button variant=\"solid\" onClick={() => toast.success(\"Folder created\")}>\n          Create\n        </Button>\n      </Stack>\n    </Panel>\n  );\n}",
+  "インストール": "Install",
+  "React 19 が要ります。Tailwind CSS は要りません。": "You need React 19. You don’t need Tailwind CSS.",
+  "1. パッケージを追加する": "1. Add the package",
+  "ターミナル": "Terminal",
+  "2. スタイルとテーマを読み込む": "2. Load the styles and the theme",
+  "3. 最初の画面を出す": "3. Show your first screen",
+  "4. 画面を決めてから書く": "4. Design the screen before you write it",
+  "組み立ては、使う人とすることから決めます。決め方と検査は、パッケージに入っています。くわしくは <a {...linkTo(\"design\")}>画面の決め方</a>にあります。": "Build a layout from who uses the screen and what they do. The guide and the checker come with the package (both are in Japanese). For more, see <a {...linkTo(\"design\")}>Designing a screen</a>."
+}

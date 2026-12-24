@@ -1,0 +1,7 @@
+{
+  "サンプル": "Samples",
+  "画面いっぱいで開きます。どれも、その題材と使う人のための答えです。": "Each opens full screen. Every one is an answer for its own subject and its own users.",
+  "組み立てを写す前に、使う人とすることが同じかを確かめてください。違うときの決め方は、 <a {...linkTo(\"design\")}>画面の決め方</a>にあります。": "Before you copy a layout, check that your users and their tasks are the same. If they aren’t, see <a {...linkTo(\"design\")}>Designing a screen</a>.",
+  "合う条件": "Good for",
+  "違うとき": "Otherwise"
+}

@@ -200,7 +200,7 @@ function StatDemo() {
       <DemoRow label="前回との差" note="better で、増えると良いか減ると良いかを決めます。" column>
         <StatGroup>
           <Stat label="売上" value={1248} unit="万円" previous={980} previousLabel="先月" better="up" />
-          <Stat label="返品" value={3} unit="件" previous={12} previousLabel="先月" better="down" />
+          <Stat label="返品" value={3} unit="点" previous={12} previousLabel="先月" better="down" />
           <Stat label="出荷までの時間" value={48} unit="時間" previous={41} previousLabel="前回" better="down" />
           <Stat label="従業員" value={6} unit="人" previous={6} previousLabel="先月" />
         </StatGroup>
@@ -212,7 +212,7 @@ function StatDemo() {
       >
         <StatGroup min={13}>
           <Stat label="今月の予約" value={320} unit="件" goal={500} />
-          <Stat label="欠品" value={2} unit="件" goal={5} better="down" goalLabel="許容" />
+          <Stat label="欠品" value={2} unit="点" goal={5} better="down" goalLabel="許容" />
           <Stat label="経費" value={84} unit="万円" limit={100} limitLabel="予算" />
           <Stat label="残業" value={23} unit="時間" limit={20} />
         </StatGroup>

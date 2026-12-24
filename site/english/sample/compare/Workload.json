@@ -1,0 +1,17 @@
+{
+  "担当ごとの、終わっていない問い合わせ": "Open tickets by assignee",
+  "期限切れ ${lateOf(id).length} 件": "${lateOf(id).length} overdue",
+  "人": {
+    "one": "person",
+    "other": "people"
+  },
+  "${value} 件": "${value} ${value === 1 ? \"ticket\" : \"tickets\"}",
+  "{name}の期限切れ<span>{late.length} 件</span>": "{name}: overdue<span>{late.length} {late.length === 1 ? \"ticket\" : \"tickets\"}</span>",
+  "遅れているものはありません。": "Nothing is overdue.",
+  "${shortDate(ticket.due)} まで ${ticket.company}": "Due ${shortDate(ticket.due)} · ${ticket.company}",
+  "担当を替える": "Reassign",
+  "${nameOf(id)}（${of(id).length} 件が ${of(id).length + 1} 件になる）": "${nameOf(id)} (from ${of(id).length} to ${of(id).length + 1})",
+  "${nameOf(id)}に移しました": "Moved to ${nameOf(id)}",
+  "元に戻す": "Undo",
+  "期限の古い 4 件です。ほかに {late.length - 4} 件あります。": "The 4 most overdue. There {late.length - 4 === 1 ? \"is\" : \"are\"} {late.length - 4} more."
+}

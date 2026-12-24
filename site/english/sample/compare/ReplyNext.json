@@ -1,0 +1,13 @@
+{
+  "今日の分は、すべて返しました": "All of today’s replies are done",
+  "もう一度試す": "Try again",
+  "今日返す分": "To answer today",
+  "残り ${queue.length} 件": "${queue.length} left",
+  "期限から ${late} 日": "${late} ${late === 1 ? \"day\" : \"days\"} overdue",
+  "今日まで": "Due today",
+  "${shortDate(ticket.due)} まで": "Due ${shortDate(ticket.due)}",
+  "返事": "Reply",
+  "送って次へ": "Send and go to next",
+  "後に回す": "Later",
+  "<ArrowRight aria-hidden /> 次は「{next.title}」": "<ArrowRight aria-hidden /> Next: “{next.title}”"
+}

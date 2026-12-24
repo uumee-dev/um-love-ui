@@ -17,6 +17,7 @@ import {
   Text,
   toast,
   type TreeNode,
+  type Unit,
   TreeView,
   treePath,
 } from "@uumee/um-love-ui";
@@ -38,7 +39,7 @@ interface Domain {
   /** まとまりの呼び方 */
   noun: string;
   /** 中身の単位 */
-  unit: string;
+  unit: Unit;
   /** まとまりの削除の呼び方 */
   actionName: string;
   icon: ReactNode;

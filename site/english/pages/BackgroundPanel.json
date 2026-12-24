@@ -1,0 +1,19 @@
+{
+  "敷かない": "None",
+  "${value.toFixed(1)} 倍": "${value.toFixed(1)}×",
+  "<AppFrame brand=\"アプリの名前\">…</AppFrame>": "<AppFrame brand=\"Your app\">…</AppFrame>",
+  "<AppFrame\n  brand=\"アプリの名前\"\n  background={<SceneBackground ${texts.map((text) => `${text} `).join(\"\")}/>}\n>\n  …\n</AppFrame>": "<AppFrame\n  brand=\"Your app\"\n  background={<SceneBackground ${texts.map((text) => `${text} `).join(\"\")}/>}\n>\n  …\n</AppFrame>",
+  "背景を敷きません": "No background",
+  "図形の種類": "Pattern",
+  "図形の形": "Shape",
+  "光の色": "Light color",
+  "テーマの色": "Theme color",
+  "大きさ": "The size",
+  "速さ": "Speed",
+  "0 にすると止まります。": "Set it to 0 to stop the motion.",
+  "濃さ": "Strength",
+  "文章のある画面では、0.4 までにします。": "On screens with text, keep it at 0.4 or below.",
+  "ぼかし": "Blur",
+  "0 にすると、輪郭がくっきり出ます。": "At 0, the outlines are crisp.",
+  "はじめの背景に戻す": "Reset the background"
+}

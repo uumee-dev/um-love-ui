@@ -1,0 +1,11 @@
+{
+  "{clock(seat.time)} に {seat.people} 人で取りました": "Booked for {seat.people} at {clock(seat.time)}",
+  "今夜は満席です": "Fully booked tonight",
+  "{time === NOW ? \"いまから行くと\" : `${clock(time)} に入ると`} <b>{span(stay)}</b> いられます <small>{clock(place.close)} まで</small>": "{time === NOW ? \"Go now and stay for\" : `Arrive at ${clock(time)} and stay for`} <b>{span(stay)}</b> <small>until {clock(place.close)}</small>",
+  "${clock(place.close)} に閉まるので、もう入れません": "Too late to get in. It closes at ${clock(place.close)}",
+  "<Footprints /> 歩いて {place.walk} 分": "<Footprints /> {place.walk} min walk",
+  "予約なしで入れます": "Walk in without booking",
+  "空席 ${place.seats}": "${place.seats} ${place.seats === 1 ? \"seat\" : \"seats\"} left",
+  "席を取り消す": "Cancel seat",
+  "席を取る": "Book a seat"
+}

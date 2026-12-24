@@ -1,0 +1,13 @@
+{
+  "今夜の店": "Tonight",
+  "いま ${clock(NOW)}。中央通りから歩いて行ける ${PLACES.length} 軒です。": "It’s ${clock(NOW)}. ${PLACES.length} places are within walking distance of Central Street.",
+  "入る時刻": "Arrival time",
+  "いま（${clock(NOW)}）": "Now (${clock(NOW)})",
+  "したいこと": "I want to",
+  "すべて": "All",
+  "{time === NOW ? \"いま\" : `${clock(time)} に`}開いているのは {openCount} 軒": "{openCount} {openCount === 1 ? \"place\" : \"places\"} open {time === NOW ? \"now\" : `at ${clock(time)}`}",
+  "{clock(seat.time)} の席": "Seat at {clock(seat.time)}",
+  "満席": "Full",
+  "{clock(item.close)} まで": "until {clock(item.close)}",
+  "歩いて {item.walk} 分": "{item.walk} min walk"
+}
