@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useRef, useSyncExternalStore } from "react";
+import { type RefObject, useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { changeMarksAround, innermost, nextOf, subscribeChangeMarks } from "./change-marks";
 
 /** 枠を光らせておく時間 */
@@ -36,21 +36,41 @@ function reveal(mark: HTMLElement) {
   };
 }
 
+/** バーと同じ面にある印のうち、見えているもの。閉じた欄や、選んでいないタブの中の印は除く */
+const visibleMarks = (bar: HTMLElement | null) =>
+  bar ? changeMarksAround(bar).filter((mark) => mark.getClientRects().length > 0) : [];
+
 /** バーと同じ面にある、保存していない変更の印。showNext は、呼ぶたびに次の印を見せる */
 export function useChangeMarks(bar: RefObject<HTMLElement | null>) {
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      // タブの切り替えなどで印が隠れると、大きさがなくなる
+      const sizes = new ResizeObserver(onChange);
+      const watch = () => {
+        sizes.disconnect();
+        if (bar.current) for (const mark of changeMarksAround(bar.current)) sizes.observe(mark);
+        onChange();
+      };
+      watch();
+      const stopMarks = subscribeChangeMarks(watch);
+      return () => {
+        stopMarks();
+        sizes.disconnect();
+      };
+    },
+    [bar],
+  );
   const hasAny = useSyncExternalStore(
-    subscribeChangeMarks,
-    () => bar.current !== null && changeMarksAround(bar.current).length > 0,
+    subscribe,
+    () => visibleMarks(bar.current).length > 0,
     () => false,
   );
   const last = useRef<HTMLElement | null>(null);
   const stop = useRef<(() => void) | null>(null);
   useEffect(() => () => stop.current?.(), []);
   const showNext = () => {
-    if (!bar.current) return;
-    const visible = changeMarksAround(bar.current).filter((mark) => mark.getClientRects().length > 0);
     const next = nextOf(
-      innermost(visible, (outer, inner) => outer.contains(inner)),
+      innermost(visibleMarks(bar.current), (outer, inner) => outer.contains(inner)),
       last.current?.isConnected ? last.current : null,
       isBefore,
     );
