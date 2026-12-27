@@ -180,6 +180,12 @@ interface DataTableProps<Row> {
 const HEAD = "sticky top-0 z-2 h-10 whitespace-nowrap border-b bg-head px-3 font-normal @max-md:px-2";
 const CELL = "border-b bg-inherit px-3 py-2 @max-md:px-2";
 const SELECT = "sticky left-0 z-1 w-11 min-w-11 max-w-11 pr-0! pl-4!";
+/** 移す先の行の枠 */
+const DROP_EDGE = [
+  "*:shadow-[inset_0_2px_0_0_var(--tone),inset_0_-2px_0_0_var(--tone)]",
+  "*:first:shadow-[inset_0_2px_0_0_var(--tone),inset_0_-2px_0_0_var(--tone),inset_2px_0_0_0_var(--tone)]",
+  "*:last:shadow-[inset_0_2px_0_0_var(--tone),inset_0_-2px_0_0_var(--tone),inset_-2px_0_0_0_var(--tone)]",
+];
 /** 固定した列の先に、下を通る中身の影を落とす */
 const PINNED_EDGE =
   "after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-3 after:bg-linear-to-r after:from-[color-mix(in_oklab,var(--foreground)_12%,transparent)] after:to-transparent";
@@ -856,12 +862,13 @@ export function DataTable<Row>({
                     (onOpen || rowLink || props.onClick) && "cursor-pointer",
                     props.tabIndex !== undefined && "focus-ring -outline-offset-2!",
                     isDragging && "opacity-50",
-                    isDropTarget && "-outline-offset-2 outline-2 outline-tone",
                     isCurrent
                       ? "[--row:color-mix(in_oklab,var(--tone)_30%,var(--card))] *:shadow-[inset_0_1.5px_0_0_var(--tone),inset_0_-1.5px_0_0_var(--tone)]"
                       : isPicked || isMarked || isDropTarget
                         ? "[--row:color-mix(in_oklab,var(--tone)_12%,var(--card))]"
                         : "[--row:var(--card)] hover:[--row:color-mix(in_oklab,var(--foreground)_7%,var(--card))] hover:*:first:shadow-[inset_2px_0_0_0_var(--primary-ink)]",
+                    // 行に引くと固定した列の下に隠れるので、セルに引く
+                    isDropTarget && DROP_EDGE,
                   )}
                 >
                   {selected && (

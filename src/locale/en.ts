@@ -392,7 +392,7 @@ export const en: Messages = {
   },
   steps: { done: "Done", current: "Current", upcoming: "Upcoming", failed: "Failed" },
   suggestionList: { label: "Suggestions", refresh: "Show other suggestions" },
-  switchCard: { use: (title) => `Use ${title}` },
+  switchCard: { use: (title) => `Use ${title}`, waiting: (label, count) => `${count} ${label}` },
   tagInput: {
     noun: "tag",
     unit: "",

@@ -6,6 +6,14 @@ import { RevertSlotContext } from "../../lib/revert-slot";
 import { useMessages } from "../../locale/use-messages";
 import { IconButton } from "./icon-button";
 
+/** 欄の中で、最初に操作できるもの。「元に戻す」のボタンと、部品が隠して持つ input は除く */
+const firstControl = (mark: HTMLElement) =>
+  [
+    ...mark.querySelectorAll<HTMLElement>(
+      ":is(input,select,textarea,button,a[href],[tabindex='0']):not(:disabled,[tabindex='-1'],[aria-hidden=true])",
+    ),
+  ].find((control) => !control.closest("[data-slot=change-revert]"));
+
 interface ChangeMarkProps {
   /** 保存してある値から変えたか。変えている間、左に帯が付きます */
   changed: boolean;
@@ -43,15 +51,18 @@ export function ChangeMark({ changed, onRevert, label, inline = false, children 
       return (
         changed && (
           // 出ても行の高さが変わらないように、ボタンの分を上下に食い込ませる
-          <span className="-my-1 inline-flex shrink-0 opacity-0 transition-opacity group-focus-within/change:opacity-100 group-hover/change:opacity-100 pointer-coarse:-my-2 pointer-coarse:opacity-100">
+          <span
+            data-slot="change-revert"
+            className="-my-1 inline-flex shrink-0 opacity-0 transition-opacity group-focus-within/change:opacity-100 group-hover/change:opacity-100 pointer-coarse:-my-2 pointer-coarse:opacity-100"
+          >
             <IconButton
               size="xs"
               label={named ? words.changeMark.revertOf(named) : words.changeMark.revert}
               icon={<Undo2 />}
               onClick={() => {
                 revert.current?.();
-                // ボタンは消えるので、フォーカスを欄に残す
-                mark.current?.focus({ preventScroll: true });
+                // ボタンは消えるので、フォーカスを欄の入力に移す（読み上げでも、どの欄を戻したかが分かる）
+                if (mark.current) (firstControl(mark.current) ?? mark.current).focus({ preventScroll: true });
               }}
             />
           </span>

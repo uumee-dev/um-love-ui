@@ -411,7 +411,10 @@ export const ja = {
   },
   steps: { done: "完了", current: "いまここ", upcoming: "これから", failed: "失敗" },
   suggestionList: { label: "候補", refresh: "別の候補にする" },
-  switchCard: { use: (title: string) => `「${title}」を使う` },
+  switchCard: {
+    use: (title: string) => `「${title}」を使う`,
+    waiting: (label: string, count: number) => `${label} ${count}`,
+  },
   tagInput: {
     noun: "タグ",
     unit: "個" as Unit,

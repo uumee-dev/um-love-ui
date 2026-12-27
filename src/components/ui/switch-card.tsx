@@ -115,7 +115,9 @@ export function SwitchCard({
       <div id={statusId} className="flex min-h-9 flex-col gap-0.5">
         {count > 0 && (
           <span className="sr-only">
-            {countLabel ? `${unitFor(countLabel, count)} ${count}` : words.count(count, unitFor(words.unit, count))}
+            {countLabel
+              ? words.switchCard.waiting(unitFor(countLabel, count), count)
+              : words.count(count, unitFor(words.unit, count))}
           </span>
         )}
         <div
