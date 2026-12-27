@@ -1,5 +1,7 @@
 import { cn } from "cn";
-import type { ReactNode } from "react";
+import { LocateFixed } from "lucide-react";
+import { type ReactNode, useRef } from "react";
+import { useChangeMarks } from "../../lib/use-change-marks";
 import { useMessages } from "../../locale/use-messages";
 import { Button } from "./button";
 
@@ -61,6 +63,8 @@ interface SaveBarProps {
   resetLabel?: string;
   /** 左端に置く操作。削除のように、保存と離しておくものを置きます */
   start?: ReactNode;
+  /** 「変更を見る」を出します。押すたびに、ChangeMark の印が付いた次の欄を見せます。画面に印がないときは出しません */
+  showsChanges?: boolean;
   /** 変更がないときに出す状態（「保存済み」など）。渡すと、バーをいつも出します */
   status?: ReactNode;
 }
@@ -76,14 +80,18 @@ export function SaveBar({
   saveLabel = useMessages().saveBar.save,
   resetLabel = useMessages().saveBar.reset,
   start,
+  showsChanges = false,
   status,
 }: SaveBarProps) {
   const words = useMessages();
   const isDirty = changes === true || Number(changes) > 0;
   const counted = words.saveBar.changes(Number(changes));
   const isShown = isDirty || status !== undefined;
+  const bar = useRef<HTMLDivElement>(null);
+  const marks = useChangeMarks(bar);
   return (
     <div
+      ref={bar}
       role="region"
       aria-label={words.saveBar.label}
       inert={!isShown}
@@ -95,23 +103,30 @@ export function SaveBar({
       )}
     >
       {start}
-      <span aria-live="polite" className="min-w-0 flex-1 basis-40 text-sm">
-        {isDirty ? (
-          (message ??
-          (changes === true ? (
-            words.saveBar.dirty
+      <div className="flex min-w-0 flex-1 basis-40 flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        <span aria-live="polite" className="min-w-0">
+          {isDirty ? (
+            (message ??
+            (changes === true ? (
+              words.saveBar.dirty
+            ) : (
+              <>
+                {counted.before}
+                <b className="tabular-nums">{changes}</b>
+                {counted.after}
+              </>
+            )))
           ) : (
-            <>
-              {counted.before}
-              <b className="tabular-nums">{changes}</b>
-              {counted.after}
-            </>
-          )))
-        ) : (
-          <span className="text-muted-foreground">{status}</span>
+            <span className="text-muted-foreground">{status}</span>
+          )}
+          {blockedReason && <span className="block text-danger-ink">{blockedReason}</span>}
+        </span>
+        {showsChanges && isDirty && marks.hasAny && (
+          <Button variant="link" size="sm" icon={<LocateFixed />} onClick={marks.showNext}>
+            {words.saveBar.show}
+          </Button>
         )}
-        {blockedReason && <span className="block text-danger-ink">{blockedReason}</span>}
-      </span>
+      </div>
       <span className="ml-auto flex items-center gap-2">
         {isDirty && (
           <Button variant="ghost" disabled={saving} onClick={onReset}>

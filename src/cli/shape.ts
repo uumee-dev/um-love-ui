@@ -25,6 +25,7 @@ const PARTS = [
   "CardGrid",
   "MediaCard",
   "ListItem",
+  "SwitchCard",
   "Composer",
   "StatGroup",
   "BarList",

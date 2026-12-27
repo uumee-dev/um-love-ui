@@ -101,6 +101,17 @@ function ButtonDemo() {
           移れないリンク
         </Button>
       </DemoRow>
+      <DemoRow
+        label="押せない理由"
+        note="disabledReason を渡すと、押せない間も理由を読めます。ポインターを乗せるか、フォーカスすると出ます。"
+      >
+        <Button variant="solid" disabled disabledReason="招待する人を選んでください">
+          招待を送る
+        </Button>
+        <Button disabled disabledReason="書き出しが終わると押せます" icon={<Download />}>
+          まとめて保存
+        </Button>
+      </DemoRow>
       <DemoRow label="処理の間だけ" note="クリックした操作が終わるまで、loading を渡します。">
         <Button icon={<Pencil />} loading={isSaving} onClick={() => setIsSaving(true)}>
           予約を保存

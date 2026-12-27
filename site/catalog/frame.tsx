@@ -5,6 +5,7 @@ import {
   BarList,
   Button,
   CardGrid,
+  ChangeMark,
   ColorInput,
   DataTable,
   DescriptionList,
@@ -815,6 +816,98 @@ function SaveBarDemos() {
   );
 }
 
+const SHARING = { expires: true, download: false, scope: "team", message: "写真を共有します" };
+
+function SharingForm() {
+  const [saved, setSaved] = useState(SHARING);
+  const [draft, setDraft] = useState({ ...SHARING, download: true, message: "旅行の写真です" });
+  const change = (next: Partial<typeof SHARING>) => setDraft((now) => ({ ...now, ...next }));
+  const mark = (key: keyof typeof SHARING) => ({
+    changed: draft[key] !== saved[key],
+    onRevert: () => change({ [key]: saved[key] }),
+  });
+  const keys = Object.keys(SHARING) as (keyof typeof SHARING)[];
+  return (
+    <Stack>
+      <Panel title="共有リンク">
+        <ChangeMark {...mark("expires")}>
+          <PanelRow label="7 日で切れるリンクにする" description="切れた後は、もう一度送ります">
+            <Switch checked={draft.expires} onCheckedChange={(expires) => change({ expires })} />
+          </PanelRow>
+        </ChangeMark>
+        <ChangeMark {...mark("download")}>
+          <PanelRow label="ダウンロードを許可する">
+            <Switch checked={draft.download} onCheckedChange={(download) => change({ download })} />
+          </PanelRow>
+        </ChangeMark>
+        <ChangeMark {...mark("scope")}>
+          <PanelRow label="見られる人">
+            <Select
+              value={draft.scope}
+              onValueChange={(scope) => change({ scope })}
+              options={[
+                { value: "team", label: "メンバー全員" },
+                { value: "link", label: "リンクを知っている人" },
+              ]}
+            />
+          </PanelRow>
+        </ChangeMark>
+      </Panel>
+      <ChangeMark {...mark("message")}>
+        <Textarea label="リンクに添える文" value={draft.message} onValueChange={(message) => change({ message })} />
+      </ChangeMark>
+      <SaveBar
+        showsChanges
+        changes={keys.filter((key) => draft[key] !== saved[key]).length}
+        onSave={() => setSaved(draft)}
+        onReset={() => setDraft(saved)}
+      />
+    </Stack>
+  );
+}
+
+function BareMarkDemo() {
+  const [size, setSize] = useState("large");
+  const [note, setNote] = useState("朝の光で撮り直す");
+  return (
+    <DemoRow
+      label="名前の行がない欄"
+      note="「元に戻す」は右上の角に重なります。inline を渡すと、中身のすぐ右に出ます。label は読み上げに使います。"
+      column
+    >
+      <ChangeMark label="メモ" changed={note !== ""} onRevert={() => setNote("")}>
+        <Textarea aria-label="メモ" value={note} onValueChange={setNote} />
+      </ChangeMark>
+      <ChangeMark inline label="書き出す大きさ" changed={size !== "small"} onRevert={() => setSize("small")}>
+        <ToggleGroup
+          aria-label="書き出す大きさ"
+          value={size}
+          onValueChange={setSize}
+          options={[
+            { value: "small", label: "小" },
+            { value: "large", label: "大" },
+          ]}
+        />
+      </ChangeMark>
+    </DemoRow>
+  );
+}
+
+function ChangeMarkDemos() {
+  return (
+    <>
+      <DemoRow
+        label="設定の変更した欄"
+        note="変えた欄の左に帯が付き、ポインターを乗せると「元に戻す」が出ます。「変更を見る」は、押すたびに次の欄を見せます。"
+        column
+      >
+        <SharingForm />
+      </DemoRow>
+      <BareMarkDemo />
+    </>
+  );
+}
+
 const PAGES = ["プロフィール", "通知"] as const;
 
 function ProfileForm() {
@@ -1096,6 +1189,7 @@ export const demos: DemoMap = {
   "scene-background": SceneDemos,
   "icon-tile": IconTileDemo,
   "save-bar": SaveBarDemos,
+  "change-mark": ChangeMarkDemos,
   "leave-guard": LeaveGuardPage,
   "locale-provider": LocaleDemo,
 };

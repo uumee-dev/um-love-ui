@@ -6,6 +6,7 @@ import {
   BadgeList,
   BarList,
   Calendar,
+  ChangeMark,
   ClosableTabs,
   ColorInput,
   Combobox,
@@ -41,6 +42,7 @@ import {
   Spinner,
   Stat,
   Steps,
+  SwitchCard,
   SuggestionList,
   Tabs,
   TagInput,
@@ -189,6 +191,12 @@ const SCREENS: Record<string, ReactElement> = {
     onChange: none,
     onRemove: none,
   }),
+  ChangeMark: (
+    <ChangeMark changed onRevert={none} label="Note">
+      Hello
+    </ChangeMark>
+  ),
+  SwitchCard: createElement(SwitchCard, { title: "Backup", icon: "B", checked: true, count: 2, status: "Saved" }),
   SaveBar: createElement(SaveBar, { changes: 2, onSave: none, onReset: none }),
   SearchInput: createElement(SearchInput, { value: "a", onValueChange: none, placeholder: "Search" }),
   Select: createElement(Select, { label: "Pick", options }),

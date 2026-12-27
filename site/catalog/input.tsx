@@ -4,6 +4,7 @@ import {
   Avatar,
   Button,
   Calendar,
+  CardGrid,
   Checkbox,
   CheckboxGroup,
   ChipGroup,
@@ -39,14 +40,30 @@ import {
   Stack,
   SuggestInput,
   Switch,
+  SwitchCard,
   TagInput,
   CodeBlock,
   Textarea,
   TimeInput,
+  toast,
   todayDate,
   EditableText,
 } from "@uumee/um-love-ui";
-import { ImagePlus, LayoutGrid, Link2, List, MapPin, Store, Truck, X } from "lucide-react";
+import {
+  CloudUpload,
+  Copy,
+  HardDrive,
+  ImagePlus,
+  LayoutGrid,
+  Link2,
+  List,
+  MapPin,
+  RefreshCw,
+  Store,
+  Truck,
+  Users,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 import { PEOPLE, type PersonId } from "../art/people";
 import { DemoRow } from "./Demo";
@@ -948,6 +965,102 @@ function SwitchDemo() {
   );
 }
 
+function FeatureCards() {
+  const [on, setOn] = useState({ backup: true, share: true, duplicate: false, faces: true });
+  const bind = (key: keyof typeof on) => ({
+    checked: on[key],
+    onCheckedChange: (checked: boolean) => setOn((now) => ({ ...now, [key]: checked })),
+  });
+  return (
+    <CardGrid min={14} gap="sm">
+      <SwitchCard
+        title="自動バックアップ"
+        icon={<CloudUpload />}
+        tone="sky"
+        {...bind("backup")}
+        status={on.backup ? "1,284 枚を保存済み" : "オフ。新しい写真は保存されません"}
+        note={on.backup && "3 分前に確認"}
+        onOpen={() => toast.info("バックアップの詳細を開きます")}
+      />
+      <SwitchCard
+        title="共有リンク"
+        icon={<Link2 />}
+        tone="violet"
+        {...bind("share")}
+        count={on.share ? 3 : 0}
+        countLabel="答え待ち"
+        status={on.share ? "3 人が見る許可を待っています" : "オフ。リンクは開けません"}
+        onOpen={() => toast.info("共有の詳細を開きます")}
+      />
+      <SwitchCard
+        title="重複の整理"
+        icon={<Copy />}
+        tone="amber"
+        {...bind("duplicate")}
+        status={on.duplicate ? "似た写真を探しています" : "オフ。似た写真もそのまま残ります"}
+        onOpen={() => toast.info("重複の詳細を開きます")}
+      />
+      <SwitchCard
+        title="人ごとにまとめる"
+        icon={<Users />}
+        tone="emerald"
+        {...bind("faces")}
+        status={on.faces ? "12 枚を読み込めませんでした。形式を確かめてください" : "オフ"}
+        statusTone={on.faces ? "warning" : undefined}
+        onOpen={() => toast.info("人の詳細を開きます")}
+      />
+    </CardGrid>
+  );
+}
+
+function SwitchCardDemo() {
+  return (
+    <>
+      <DemoRow
+        label="機能の一覧"
+        note="カードをクリックすると詳しい画面へ移り、Switch は別に操作できます。状況は 2 行までにします。"
+        column
+      >
+        <FeatureCards />
+      </DemoRow>
+      <DemoRow
+        label="切り替えられない機能"
+        note="disabledReason は Switch だけを無効にします。checked を省くと、Switch のないカードになります。"
+        column
+      >
+        <CardGrid min={14} gap="sm">
+          <SwitchCard
+            title="撮影場所の記録"
+            icon={<MapPin />}
+            tone="orange"
+            checked={false}
+            disabledReason="管理者がオフにしています"
+            status="オフ。管理者だけが変えられます"
+            onOpen={() => toast.info("場所の詳細を開きます")}
+          />
+          <SwitchCard
+            title="同期"
+            icon={<RefreshCw />}
+            tone="pink"
+            checked
+            onCheckedChange={() => toast.info("この見本では切り替わりません")}
+            status="つながりません。5 分後にやり直します"
+            statusTone="danger"
+            onOpen={() => toast.info("同期の詳細を開きます")}
+          />
+          <SwitchCard
+            title="容量"
+            icon={<HardDrive />}
+            tone="sky"
+            status="100 GB のうち 64 GB を使用中"
+            render={<a href="?page=components&entry=progress" />}
+          />
+        </CardGrid>
+      </DemoRow>
+    </>
+  );
+}
+
 function ToggleGroupDemo() {
   const [mode, setMode] = useState<"week" | "month">("week");
   const [kinds, setKinds] = useState<string[]>(["room"]);
@@ -1145,6 +1258,7 @@ export const demos: DemoMap = {
   checkbox: CheckboxDemo,
   "radio-group": RadioGroupDemo,
   switch: SwitchDemo,
+  "switch-card": SwitchCardDemo,
   "toggle-group": ToggleGroupDemo,
   "color-input": ColorInputDemo,
   "inline-edit": InlineEditDemo,

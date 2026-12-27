@@ -66,6 +66,12 @@ export const ja = {
       `${date}${isToday ? "、今日" : ""}${mark ? `、${mark}` : ""}`,
     marked: "印あり",
   },
+  changeMark: {
+    changed: "保存していない変更",
+    changedOf: (name: string) => `${name}、保存していない変更`,
+    revert: "元に戻す",
+    revertOf: (name: string) => `「${name}」を元に戻す`,
+  },
   charCount: {
     over: (limit: number) => `${limit} 文字までです`,
     count: "文字",
@@ -345,6 +351,7 @@ export const ja = {
     reset: "元に戻す",
     label: "保存していない変更",
     dirty: "保存していない変更があります",
+    show: "変更を見る",
     /** 数を太字にするので、数の前と後ろに分ける */
     changes: (_count: number) => ({ before: "保存していない変更が ", after: " 件あります" }),
   },
@@ -404,6 +411,7 @@ export const ja = {
   },
   steps: { done: "完了", current: "いまここ", upcoming: "これから", failed: "失敗" },
   suggestionList: { label: "候補", refresh: "別の候補にする" },
+  switchCard: { use: (title: string) => `「${title}」を使う` },
   tagInput: {
     noun: "タグ",
     unit: "個" as Unit,

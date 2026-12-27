@@ -1,9 +1,10 @@
 import { Button as Base } from "@base-ui/react/button";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import { type ComponentProps, type ReactElement, type ReactNode, useId } from "react";
 import { withChildren } from "../../lib/with-children";
 import { Spinner } from "./spinner";
+import { Tooltip } from "./tooltip";
 
 const VARIANTS = {
   solid:
@@ -52,6 +53,9 @@ const WRAPS = {
 };
 const ALIGNS = { center: "", start: "justify-start", between: "justify-between" };
 
+/** 理由を読ませるためにポインターを受けるボタンは、乗せても押しても光らせない（押せるように見えるため） */
+const withoutReaction = (look: string) => look.replace(/(?:hover|active):\S+/g, "");
+
 export interface ButtonProps extends Omit<ComponentProps<typeof Base>, "className" | "render" | "nativeButton"> {
   /**
    * solid は、その画面でいちばん大事な操作 1 つだけに使います。
@@ -76,11 +80,13 @@ export interface ButtonProps extends Omit<ComponentProps<typeof Base>, "classNam
   align?: keyof typeof ALIGNS;
   /** 長い名前を、省略せずに折り返します */
   wrap?: boolean;
+  /** 押せない理由。disabled のときだけ、ツールチップと読み上げで伝えます。ときどき押せなくなるボタンでは、いつも渡しておきます */
+  disabledReason?: string;
 }
 
 /** 操作を実行するボタンです。リンクにするときは、render に a 要素を渡します */
 export function Button({ variant = "outline", size = "md", block = false, ...props }: ButtonProps) {
-  return (
+  const button = (
     <ButtonBase
       variant={variant}
       size={size}
@@ -88,13 +94,20 @@ export function Button({ variant = "outline", size = "md", block = false, ...pro
       {...props}
     />
   );
+  // 押せるかどうかが変わっても同じ組み立てにする（ボタンを作り直すと、フォーカスが外れる）
+  if (!("disabledReason" in props)) return button;
+  return (
+    <Tooltip text={props.disabledReason} disabled={!props.disabled || !props.disabledReason}>
+      {button}
+    </Tooltip>
+  );
 }
 
 interface ButtonBaseProps extends Omit<ButtonProps, "block"> {
   className?: string;
   /** アイコンだけの正方形にします */
   square?: boolean;
-  /** 押せない間も、理由を読めるようにフォーカスとポインターを受ける */
+  /** 押せない間も、理由を読めるようにフォーカスとポインターを受ける。disabledReason を渡したときは、自分で決まる */
   explainsDisabled?: boolean;
 }
 
@@ -109,22 +122,26 @@ export function ButtonBase({
   wrap = false,
   loading = false,
   square = false,
-  explainsDisabled = false,
   disabled,
+  disabledReason,
+  explainsDisabled = Boolean(disabled && disabledReason),
   className,
   render,
   children,
   ...props
 }: ButtonBaseProps) {
+  const reasonId = useId();
+  const reason = disabled ? disabledReason : undefined;
+  const reacts = explainsDisabled ? withoutReaction : (look: string) => look;
   const look = cn(
     "focus-ring relative inline-flex max-w-full shrink-0 select-none items-center justify-center whitespace-nowrap rounded-md font-bold transition-[background-color,box-shadow,color,translate] duration-(--duration-slow) active:translate-y-px active:transition-none [&_svg]:size-4 [&_svg]:shrink-0",
-    VARIANTS[variant],
-    danger && DANGERS[variant],
+    reacts(VARIANTS[variant]),
+    danger && reacts(DANGERS[variant]),
     variant === "link" ? LINK_SIZES[size] : SIZES[size],
     square && SQUARES[size],
     ALIGNS[align],
     wrap && ["h-auto! shrink whitespace-normal text-start", WRAPS[size]],
-    explainsDisabled ? "cursor-not-allowed!" : "data-disabled:pointer-events-none",
+    explainsDisabled ? "cursor-not-allowed! active:translate-y-0" : "data-disabled:pointer-events-none",
     disabled && !loading && "opacity-45",
     loading && "cursor-wait! active:translate-y-0",
     className,
@@ -143,6 +160,12 @@ export function ButtonBase({
         {typeof text === "string" ? <span className={wrap ? "wrap-anywhere" : "truncate"}>{text}</span> : text}
       </span>
       {iconEnd && <span className={cn("inline-flex shrink-0", loading && "invisible")}>{iconEnd}</span>}
+      {/* 名前には混ぜず、説明として読ませる */}
+      {reason && (
+        <span id={reasonId} hidden>
+          {reason}
+        </span>
+      )}
     </>
   );
   // Base UI の Button に a を渡すと role="button" が付き、読み上げでリンクだと分からなくなるので、分けて描く
@@ -158,6 +181,7 @@ export function ButtonBase({
       aria-busy={loading || undefined}
       className={look}
       {...props}
+      aria-describedby={cn(props["aria-describedby"], reason && reasonId) || undefined}
     >
       {content}
     </Base>

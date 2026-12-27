@@ -144,6 +144,17 @@ export const input = {
       <Switch x={114} y={60} />
     </Svg>
   ),
+  "switch-card": () => (
+    <Svg>
+      <Rect x={24} y={18} w={112} h={64} r={9} />
+      <Rect x={34} y={28} w={18} h={18} r={5} hue="sky" wash />
+      <Dot x={43} y={37} r={4} hue="sky" />
+      <Bar x={58} y={34} w={34} p="ink" h={5} />
+      <Switch x={102} y={30} on />
+      <Bar x={34} y={56} w={84} />
+      <Bar x={34} y={67} w={52} p="faint" />
+    </Svg>
+  ),
   "toggle-group": () => (
     <Svg>
       <Rect x={20} y={22} w={120} h={24} r={8} p="field" />

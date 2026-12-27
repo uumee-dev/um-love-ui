@@ -1,6 +1,7 @@
 import { Field } from "@base-ui/react/field";
 import { cn } from "cn";
 import { type ReactNode, useContext, useId, useLayoutEffect } from "react";
+import { useRevertSlot } from "../../lib/revert-slot";
 import { SideButtonContext } from "../../lib/side-button";
 import type { Tone } from "../../lib/tone";
 import { InField } from "./field";
@@ -175,12 +176,12 @@ export function Panel({ title, description, action, inset = false, children }: P
           {action}
         </div>
       )}
-      {/* PanelRow は自分で上下の余白を持つ。一緒に置いたほかの中身には、同じだけの余白をここで付ける */}
+      {/* PanelRow は自分で上下の余白を持つ（ChangeMark で包んだものも同じ）。一緒に置いたほかの中身には、同じだけの余白をここで付ける */}
       <div
         data-slot="panel-body"
         className={cn(
           inset ? "px-3 py-3" : "px-5 py-4",
-          "flex flex-col gap-3 has-[>[data-slot=panel-row]]:gap-0 has-[>[data-slot=panel-row]]:py-1 has-[>[data-slot=panel-row]]:*:not-data-[slot=panel-row]:my-3.5",
+          "flex flex-col gap-3 has-[>[data-slot=panel-row],>[data-slot=change-mark]>[data-slot=panel-row]]:gap-0 has-[>[data-slot=panel-row],>[data-slot=change-mark]>[data-slot=panel-row]]:py-1 has-[>[data-slot=panel-row],>[data-slot=change-mark]>[data-slot=panel-row]]:[&>*:not([data-slot=panel-row],:has(>[data-slot=panel-row]))]:my-3.5",
         )}
       >
         {children}
@@ -201,6 +202,7 @@ interface PanelRowProps {
 /** Panel の中の 1 行です。左に名前、右に入力や値を置きます */
 export function PanelRow({ label, description, children }: PanelRowProps) {
   const [problemRef, problem] = useFormProblem<HTMLDivElement>();
+  const revert = useRevertSlot(label);
   return (
     <InField value={true}>
       <Field.Root
@@ -210,7 +212,10 @@ export function PanelRow({ label, description, children }: PanelRowProps) {
         className="@container flex flex-wrap items-center gap-x-6 gap-y-2 border-b py-3.5 last:border-0"
       >
         <div className="min-w-0 flex-1 basis-52">
-          <Field.Label className="block w-fit text-sm">{label}</Field.Label>
+          <div className="flex min-w-0 items-center gap-2">
+            <Field.Label className="block w-fit min-w-0 text-sm">{label}</Field.Label>
+            {revert?.place}
+          </div>
           {description && (
             <Field.Description className="pt-0.5 text-muted-foreground text-xs">{description}</Field.Description>
           )}

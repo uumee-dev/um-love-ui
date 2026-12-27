@@ -18,6 +18,7 @@ export { type BarItem, BarList } from "./components/ui/bar-list";
 export { Breadcrumbs } from "./components/ui/breadcrumbs";
 export { Button, type ButtonProps } from "./components/ui/button";
 export { Calendar } from "./components/ui/calendar";
+export { ChangeMark } from "./components/ui/change-mark";
 export { Checkbox, CheckboxGroup } from "./components/ui/checkbox";
 export { type ChoiceOption } from "./components/ui/choice-parts";
 export { type ClosableTab, ClosableTabs } from "./components/ui/closable-tabs";
@@ -102,6 +103,7 @@ export { type Suggestion, SuggestionList } from "./components/ui/suggestion-list
 export { Stat, StatGroup } from "./components/ui/stat";
 export { type Step, Steps } from "./components/ui/steps";
 export { Switch } from "./components/ui/switch";
+export { SwitchCard } from "./components/ui/switch-card";
 export { Tabs } from "./components/ui/tabs";
 export { TagInput } from "./components/ui/tag-input";
 export { type Task, TaskList, type TaskStep, TaskTrace } from "./components/ui/task-list";
