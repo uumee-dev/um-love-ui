@@ -3,6 +3,7 @@ import { Popover } from "@base-ui/react/popover";
 import { cn } from "cn";
 import { CircleHelp } from "lucide-react";
 import { createContext, type ReactNode, use, useId, useRef } from "react";
+import { useRevertSlot } from "../../lib/revert-slot";
 import { useMessages } from "../../locale/use-messages";
 import { useFormProblem } from "./form-problem";
 
@@ -172,13 +173,24 @@ function Help({ children }: { children: ReactNode }) {
   );
 }
 
+interface LabelRowProps {
+  /** 名前の要素 */
+  name: ReactNode;
+  /** 名前の文 */
+  label: ReactNode;
+  help?: ReactNode;
+  action?: ReactNode;
+}
+
 /** 名前の行。「?」は名前の Label の外に置く（中に置くと、クリックが入力へのフォーカスになる） */
-function LabelRow({ name, help, action }: { name: ReactNode; help?: ReactNode; action?: ReactNode }) {
-  if (!help && !action) return name;
+function LabelRow({ name, label, help, action }: LabelRowProps) {
+  const revert = useRevertSlot(label);
+  if (!help && !action && !revert) return name;
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
       {name}
       {help && <Help>{help}</Help>}
+      {revert?.place}
       {action && <div className="ml-auto flex shrink-0 items-center gap-2 text-xs">{action}</div>}
     </div>
   );
@@ -254,6 +266,7 @@ export function Field({
           name={
             label && (
               <LabelRow
+                label={label}
                 help={help}
                 action={action}
                 name={
@@ -318,6 +331,7 @@ export function Field({
           name={
             label && (
               <LabelRow
+                label={label}
                 help={help}
                 action={action}
                 name={

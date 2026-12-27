@@ -152,6 +152,21 @@ export const frame = {
       <Button x={112} y={63} w={32} kind="solid" />
     </Svg>
   ),
+  "change-mark": () => (
+    <Svg>
+      <Rect x={16} y={10} w={128} h={80} r={8} />
+      <Bar x={30} y={22} w={44} />
+      <Rect x={98} y={17} w={34} h={14} p="field" />
+      <Path d="M16 37h128" />
+      <Rect x={21} y={42} w={3} h={18} r={1.5} hue="amber" />
+      <Bar x={30} y={49} w={34} p="ink" />
+      <Path d="M76 47l-4 4 4 4m-4-4h6a3 3 0 010 6" p="mark" />
+      <Rect x={98} y={44} w={34} h={14} p="field" />
+      <Path d="M16 64h128" />
+      <Bar x={30} y={75} w={50} />
+      <Rect x={98} y={70} w={34} h={14} p="field" />
+    </Svg>
+  ),
   button: () => (
     <Svg>
       <Button x={14} y={40} w={52} h={22} kind="solid" />

@@ -55,6 +55,11 @@ export const GUIDES: Record<string, string[]> = {
     "まとめて保存する設定に使います。すぐ反映する設定は [[switch]] で、保存の操作は置きません。",
     "名前 1 つの変更は、[[inline-edit]] でその場で決めます。",
     "選んだものをまとめて操作するときは [[selection-bar]] を使います。",
+    "変えた欄が画面に収まらないときは、欄を [[change-mark]] で包み、showsChanges を渡します。",
+  ],
+  "change-mark": [
+    "まとめて保存する設定で、どこを変えたかを示すときに使います。保存の操作は [[save-bar]] です。",
+    "変わる前と後の文を見比べるときは [[text-diff]] を使います。",
   ],
 
   button: [
@@ -119,6 +124,11 @@ export const GUIDES: Record<string, string[]> = {
   switch: [
     "切り替えた瞬間に反映する設定に使います。",
     "送信してから反映するときは [[checkbox]]、ツールバーの表示の切り替えは [[toggle]] を使います。",
+    "機能ごとの状況も一緒に見せるときは [[switch-card]] を使います。",
+  ],
+  "switch-card": [
+    "いくつもの機能のオンとオフを、状況と一緒に見渡すときに使います。[[layout]] の CardGrid に並べます。",
+    "1 つの画面の中の設定は、[[switch]] を PanelRow に置きます。",
   ],
   "toggle-group": [
     "短い 2〜4 個の見せ方や並びを、その場で切り替えます。ChipGroup は、いくつでもオンにできる絞り込みです。",

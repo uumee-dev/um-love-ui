@@ -65,6 +65,12 @@ export const en: Messages = {
     day: (date, isToday, mark) => `${date}${isToday ? ", today" : ""}${mark ? `, ${mark}` : ""}`,
     marked: "marked",
   },
+  changeMark: {
+    changed: "Unsaved change",
+    changedOf: (name) => `${name}, unsaved change`,
+    revert: "Undo change",
+    revertOf: (name) => `Undo change to ${name}`,
+  },
   charCount: {
     over: (limit) => `Use ${n(limit, "character")} or fewer`,
     count: " characters",
@@ -327,6 +333,7 @@ export const en: Messages = {
     reset: "Discard",
     label: "Unsaved changes",
     dirty: "You have unsaved changes",
+    show: "Show changes",
     changes: (count) => ({ before: "", after: count === 1 ? " unsaved change" : " unsaved changes" }),
   },
   savedViews: {
@@ -385,6 +392,7 @@ export const en: Messages = {
   },
   steps: { done: "Done", current: "Current", upcoming: "Upcoming", failed: "Failed" },
   suggestionList: { label: "Suggestions", refresh: "Show other suggestions" },
+  switchCard: { use: (title) => `Use ${title}`, waiting: (label, count) => `${count} ${label}` },
   tagInput: {
     noun: "tag",
     unit: "",

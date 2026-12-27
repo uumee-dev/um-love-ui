@@ -180,6 +180,15 @@ export const CATEGORIES: Category[] = [
         ["checkbox", "Checkbox・CheckboxGroup", "いくつでも選べます。"],
         ["radio-group", "RadioGroup", "説明を読み比べて、1 つを選びます。"],
         ["switch", "Switch", "設定をすぐ切り替えます。"],
+        [
+          "switch-card",
+          "SwitchCard",
+          "機能のオンとオフ、いまの状況を 1 枚で見せます。",
+          [
+            "同じ機能には、詳しい画面でも同じ tone を使います。",
+            "状況には、設定の説明ではなく、いま起きていることを書きます。",
+          ],
+        ],
         ["toggle-group", "ToggleGroup・ChipGroup", "短い選択肢から、見せ方や絞り込みを選びます。"],
         ["color-input", "ColorInput", "色を、すぐ選べる色か好きな色から選びます。"],
         ["inline-edit", "InlineEdit", "1 行の値を、その場で変えます。"],
@@ -187,7 +196,15 @@ export const CATEGORIES: Category[] = [
         ["field", "Field・FieldLayout", "入力を 2 つ並べるときなどに、名前を付けます。"],
         ["form", "Form・FormSection", "値をまとめて送り、足りない入力の下に理由を出します。"],
       ]),
-      ...group("frame", [["save-bar", "SaveBar・ActionBar", "画面の下に、保存などの操作をいつも出します。"]]),
+      ...group("frame", [
+        ["save-bar", "SaveBar・ActionBar", "画面の下に、保存などの操作をいつも出します。"],
+        [
+          "change-mark",
+          "ChangeMark",
+          "保存していない変更のある欄に、印を付けます。",
+          ["欄を 1 つずつ包みます。帯は、欄の左の余白に出ます。"],
+        ],
+      ]),
       ...group("records", [
         [
           "suggestion-list",
