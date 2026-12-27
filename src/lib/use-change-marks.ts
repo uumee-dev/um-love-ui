@@ -14,6 +14,8 @@ function reveal(mark: HTMLElement) {
   const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // 端に空ける幅は、ChangeMark の scroll-margin。もう見えていれば動かない
   mark.scrollIntoView({ block: "nearest", behavior: isReduced ? "auto" : "smooth" });
+  // 印は名前のある group なので、フォーカスを移すと、読み上げで欄が分かり、Tab でそのまま直せる
+  mark.focus({ preventScroll: true });
   let ending: ReturnType<typeof setTimeout>;
   const flash = () => {
     observer.disconnect();
