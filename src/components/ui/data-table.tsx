@@ -353,7 +353,7 @@ function ResizeHandle({ label, width, onResize }: ResizeHandleProps) {
 const isRowClick = (event: MouseEvent<HTMLElement>) =>
   event.target instanceof Element &&
   event.currentTarget.contains(event.target) &&
-  !event.target.closest("a,button,input,label,select,textarea,[role=checkbox]");
+  !event.target.closest("a,button,input,label,select,textarea,[role=checkbox],[role=switch]");
 
 /** 行の入れ物。items を渡すと、右クリックでも行の操作を開く */
 function Body({ items, children }: { items?: (key: string) => readonly MenuEntry[] | undefined; children: ReactNode }) {
