@@ -1097,7 +1097,7 @@
   "card は枠のある面です。plain は枠を付けず、文の行のまま開きます（本文や記録の途中に挟むとき）": "card is a framed surface. plain has no frame and opens as a line of text, for use in the middle of text or a record",
   "本文の字の大きさ。lg は、1 件ずつじっくり読む長い文に使います": "The text size. Use lg for long text that is read carefully, one at a time",
   "本文をこの行数までで切り、「全文を表示」で開けるようにします。本文が文字だけのときに使います": "Cuts the text at this many lines and adds “Show full text” to open it. Use it when the content is only text",
-  "Markdown の文。見出し・箇条書き・チェックの付いた項目・表・引用・コードを出します。HTML は解釈しません": "The Markdown text. Shows headings, lists, checklists, tables, quotes and code. HTML is not interpreted",
+  "Markdown の文。見出し・箇条書き・チェックの付いた項目・表・引用・コードを出します。HTML は解釈せず、画像は読み込まずにリンクで出します": "The Markdown text. Shows headings, lists, checklists, tables, quotes and code. HTML is not interpreted, and images are shown as links without loading them",
   "sm は、記録の途中に挟む短い文に使います": "Use sm for short text in the middle of a record",
   "ActivityItem・ActivityLog を、古いものから並べます": "ActivityItem and ActivityLog, oldest first",
   "何の記録か（読み上げ用）": "What the record is of, for screen readers",

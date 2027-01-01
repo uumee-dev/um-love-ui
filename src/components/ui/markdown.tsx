@@ -26,10 +26,25 @@ const components: Components = {
       </CodeBlock>
     );
   },
-  // 読んでいる画面を離れないように、別のタブで開く
+  // 読んでいる画面を離れないように、別のタブで開く。脚注のような、同じ文の中への移動は、その場で移る
   a: ({ href, children }) => (
-    <a href={href} target="_blank" rel="noreferrer" className="focus-ring rounded-sm">
+    <a
+      href={href}
+      {...(href?.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" })}
+      className="focus-ring rounded-sm"
+    >
       {children}
+    </a>
+  ),
+  // 開いただけで外のサーバーに読み込みが伝わるので、画像は読み込まず、リンクにする
+  img: ({ src, alt }) => (
+    <a
+      href={typeof src === "string" ? src : undefined}
+      target="_blank"
+      rel="noreferrer"
+      className="focus-ring rounded-sm"
+    >
+      {alt || (typeof src === "string" ? src : "")}
     </a>
   ),
   // 広い表は、表だけを横に送る
@@ -43,7 +58,7 @@ const components: Components = {
 };
 
 interface MarkdownProps {
-  /** Markdown の文。見出し・箇条書き・チェックの付いた項目・表・引用・コードを出します。HTML は解釈しません */
+  /** Markdown の文。見出し・箇条書き・チェックの付いた項目・表・引用・コードを出します。HTML は解釈せず、画像は読み込まずにリンクで出します */
   children: string;
   /** sm は、記録の途中に挟む短い文に使います */
   size?: "sm" | "md";
