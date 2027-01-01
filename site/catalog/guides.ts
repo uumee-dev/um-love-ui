@@ -267,6 +267,11 @@ export const GUIDES: Record<string, string[]> = {
   ],
   "annotated-text": ["検索した語を強調するだけなら [[highlight]] を使います。"],
   "flow-diagram": ["1 本の順番だけなら [[steps]]、いまの進み具合の一覧は [[task-list]] を使います。"],
+  markdown: ["コードや設定だけを見せるときは [[code-block]]、その場で直す文は [[editable-text]] を使います。"],
+  "activity-feed": [
+    "1 つの結果に至るまでの作業を、読み返せるように残すときに使います。待っている間の進み具合だけなら [[task-list]] です。",
+    "人の操作の履歴は [[timeline]]、やり取りに 1 行だけ挟む記録は [[message]] の event を使います。",
+  ],
   message: ["値の変化だけを日付ごとに並べるときは [[timeline]] を使います。"],
   "message-list": [
     "中に [[message]] を並べ、下に [[composer]] を置きます。",

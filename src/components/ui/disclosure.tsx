@@ -5,13 +5,15 @@ import type { ReactNode } from "react";
 import { useValue } from "../../lib/use-value";
 
 interface DisclosureProps {
+  /** card は枠のある面です。plain は枠を付けず、文の行のまま開きます（本文や記録の途中に挟むとき） */
+  variant?: "card" | "plain";
   /** 開くための見出し */
   title: ReactNode;
   /** 見出しの下に出す説明 */
   description?: ReactNode;
   /**
    * 見出しの代わりに置くもの（その場で名前を変える InlineEdit など）。中を操作できるように、開閉は左の印だけで行います。
-   * title には、読み上げ用の名前を文字で渡します
+   * title には、読み上げ用の名前を文字で渡します。plain では使えません
    */
   heading?: ReactNode;
   /** 見出しの右に続ける操作（IconButton など）。クリックしても開閉しません */
@@ -28,8 +30,9 @@ interface DisclosureProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-/** 見出しをクリックすると、続きが開きます。開いている間は、左の縁に灯りがともります */
+/** 見出しをクリックすると、続きが開きます。枠のある形では、開いている間、左の縁に灯りがともります */
 export function Disclosure({
+  variant = "card",
   title,
   description,
   heading,
@@ -44,6 +47,38 @@ export function Disclosure({
 }: DisclosureProps) {
   const [isOpen, setIsOpen] = useValue(open, defaultOpen, onOpenChange);
   const isSmall = size === "sm";
+  if (variant === "plain")
+    return (
+      <Base.Root open={isOpen} onOpenChange={setIsOpen} className="w-full min-w-0">
+        <div className="flex items-center gap-1">
+          <Base.Trigger
+            className={cn(
+              "focus-ring relative -mx-1.5 flex min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-md px-1.5 text-left text-muted-foreground transition-[background-color,color] duration-(--duration-fast) hover:bg-hover hover:text-foreground pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2 [&_svg]:size-4 [&_svg]:shrink-0",
+              isSmall ? "min-h-7 text-xs" : "min-h-8 text-sm",
+              // 指で押すときは、見た目の高さを変えずに、押せる範囲だけを広げる（並びの印との位置がずれないように）
+              isOpen && "text-foreground",
+            )}
+          >
+            {icon}
+            <span className="min-w-0 wrap-anywhere">
+              {title}
+              {description && (
+                <span className="block text-muted-foreground text-xs leading-relaxed">{description}</span>
+              )}
+            </span>
+            {note && <span className="shrink-0 text-muted-foreground text-xs tabular-nums">{note}</span>}
+            <ChevronRight
+              aria-hidden
+              className={cn("transition-[rotate] duration-(--duration-base) ease-standard", isOpen && "rotate-90")}
+            />
+          </Base.Trigger>
+          {actions}
+        </div>
+        <Base.Panel className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-(--duration-base) ease-standard data-ending-style:h-0 data-starting-style:h-0">
+          <div className={cn("pt-2 leading-relaxed", isSmall ? "text-xs" : "text-sm")}>{children}</div>
+        </Base.Panel>
+      </Base.Root>
+    );
   const noteText = (
     <span className={cn("truncate text-muted-foreground text-xs tabular-nums", !heading && "max-w-[45%]")}>{note}</span>
   );

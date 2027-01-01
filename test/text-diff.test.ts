@@ -1,4 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { TextDiff } from "../src";
 import { countTextDiff, diffText } from "../src/lib/text-diff";
 
 const shape = (before: string, after: string) =>
@@ -47,4 +50,13 @@ describe("diffText の長い文", () => {
     expect(diffText("あ、".repeat(4000), "い。".repeat(4000)).map((line) => line.kind)).toEqual(["remove", "add"]));
   it("改行の書き方の違いは、変わったことにしない", () =>
     expect(countTextDiff("a\r\nb\r\nc", "a\nb\nd")).toEqual({ added: 1, removed: 1 }));
+});
+
+describe("TextDiff の startLine", () => {
+  it("前と後の行番号を、渡した行から数える", () => {
+    const html = renderToStaticMarkup(
+      createElement(TextDiff, { before: "a\nb", after: "a\nc", startLine: { before: 10, after: 20 } }),
+    );
+    expect([...html.matchAll(/tabular-nums">(\d+)</g)].map((match) => match[1])).toEqual(["20", "11", "21"]);
+  });
 });

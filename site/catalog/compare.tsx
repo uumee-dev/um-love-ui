@@ -7,6 +7,7 @@ import {
   Disclosure,
   FlowDiagram,
   type FlowStages,
+  Markdown,
   TextDiff,
 } from "@uumee/um-love-ui";
 import { useState } from "react";
@@ -242,11 +243,50 @@ function TextDiffDemo() {
   );
 }
 
+const REPORT = `## 調べた結果
+
+\`settings.json\` の**上限が低い**ため、書き出しが途中で止まっていました。
+
+- 上限を 200 から 500 に上げる
+- 止まった分は[書き出しの画面](https://example.com)からやり直す
+
+| 書き出し | 前 | 後 |
+| --- | --- | --- |
+| 写真 | 200 枚で停止 | 428 枚 |
+| 文書 | 35 件 | 35 件 |
+
+### 残っていること
+
+- [x] 設定の変更
+- [ ] 利用者への連絡
+
+\`\`\`json
+{ "limit": 500 }
+\`\`\`
+
+> 次の書き出しから反映します。`;
+
+function MarkdownDemo() {
+  return (
+    <>
+      <DemoRow label="長い文" onPanel column>
+        <Markdown>{REPORT}</Markdown>
+      </DemoRow>
+      <DemoRow label="短い文" note="sm は、記録の途中に挟みます。" onPanel column>
+        <Markdown size="sm">{"確かめたのは `photos/` の中だけです。"}</Markdown>
+      </DemoRow>
+    </>
+  );
+}
+
 function CodeBlockDemo() {
   return (
     <>
       <DemoRow label="コマンド" column>
         <CodeBlock title="ターミナル">{"mise run build\nmise run check"}</CodeBlock>
+      </DemoRow>
+      <DemoRow label="見出しなし" note="title と note を省くと、コピーのボタンだけを重ねます。" column>
+        <CodeBlock lineNumbers={false}>mise run start</CodeBlock>
       </DemoRow>
       <DemoRow label="長い行を折り返す" note="行番号は lineNumbers で消せます。" column>
         <CodeBlock title="webhook の本文" note="送る前" wrap lineNumbers={false}>
@@ -262,4 +302,5 @@ export const demos: DemoMap = {
   "annotated-text": AnnotatedPage,
   "text-diff": TextDiffDemo,
   "code-block": CodeBlockDemo,
+  markdown: MarkdownDemo,
 };

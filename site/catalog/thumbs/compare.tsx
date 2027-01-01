@@ -1,6 +1,19 @@
-import { Bar, Path, Rect, Svg } from "./kit";
+import { Bar, Dot, Path, Rect, Svg } from "./kit";
 
 export const compare = {
+  markdown: () => (
+    <Svg>
+      <Bar x={24} y={12} w={56} p="ink" h={7} />
+      <Bar x={24} y={28} w={112} />
+      <Bar x={24} y={38} w={88} />
+      <Dot x={28} y={54} r={2} p="ink" />
+      <Bar x={36} y={52} w={70} />
+      <Dot x={28} y={64} r={2} p="ink" />
+      <Bar x={36} y={62} w={52} />
+      <Rect x={24} y={74} w={112} h={18} r={5} p="field" />
+      <Bar x={32} y={81} w={48} />
+    </Svg>
+  ),
   "flow-diagram": () => (
     <Svg>
       <Path d="M44 22c16 0 14 28 26 28M44 50h26M44 78c16 0 14-28 26-28M110 50c14 0 8-18 22-18M110 50c14 0 8 18 22 18" />

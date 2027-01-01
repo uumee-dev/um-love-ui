@@ -406,5 +406,10 @@
   "規約の変更": "Changes to these terms",
   "第 {index + 1} 条（{name}）。この条では、{name}の扱いを定めます。": "Article {index + 1} ({name}). This article covers {name.toLowerCase()}.",
   "oxlint-disable-next-line jsx-a11y/anchor-has-content -- 中身は、表と BarList が入れる": "oxlint-disable-next-line jsx-a11y/anchor-has-content -- The table and BarList provide the content",
-  "点": "items"
+  "点": "items",
+  "枠のない形": "Without a frame",
+  "plain は、文や記録の途中に挟みます。": "Use plain in the middle of text or a record.",
+  "取り込めなかった写真": "Photos that failed to import",
+  "3 枚": "3 photos",
+  "元の画像が壊れていました。": "The original images were damaged."
 }

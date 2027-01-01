@@ -148,5 +148,11 @@
   "ポインターを乗せたときに、短い名前を出します。": "Shows a short name on hover.",
   "変わることを見せて、承認や差し戻しを決めます。": "Shows what will change, then asks to approve or send back.",
   "変わる内容は、TextDiff などで必ず添えます。": "Always show what will change, for example with TextDiff.",
-  "決めた後も消さず、decision で結果を残します。": "Keep it after the decision, and record the result with decision."
+  "決めた後も消さず、decision で結果を残します。": "Keep it after the decision, and record the result with decision.",
+  "Markdown で書かれた文を、見出し・表・コードの形で出します。": "Shows Markdown text with headings, tables and code.",
+  "HTML は解釈しません。リンクは別のタブで開きます。": "HTML is not interpreted. Links open in a new tab.",
+  "画面の下に置いたままにする欄は layout=\"inline\" にします。書く前は 1 行で、読む所を狭めません。": "For a box that stays at the bottom of the screen, use layout=\"inline\". It starts at one line, so it leaves room for reading.",
+  "自動の処理がした事を 1 本の線でつなぎ、細かい作業を 1 行にたたみます。": "Connects what an automated job did with one line, and folds small steps into a single row.",
+  "読んでほしい段だけを emphasis にします。全部に付けると、見分けられません。": "Use emphasis only for steps worth reading. If every step has it, none stands out.",
+  "結果の本文は線の外に置きます。": "Place the text of the result outside the line."
 }

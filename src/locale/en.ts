@@ -290,6 +290,8 @@ export const en: Messages = {
     left: (count) => ` (${count} more allowed)`,
   },
   menu: { empty: "No actions available" },
+  markdown: { done: "Done", todo: "Not done" },
+  message: { more: "Show full text", less: "Show less" },
   messageList: { label: "Messages" },
   moveDialog: {
     labels: { submit: "Move here", current: "Current location", create: "Create", cancel: "Cancel" },
