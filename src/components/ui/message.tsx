@@ -1,6 +1,8 @@
 import { cn } from "cn";
-import type { ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import type { StatusTone, Tone } from "../../lib/tone";
+import { useMessages } from "../../locale/use-messages";
+import { Button } from "./button";
 
 /**
  * 顔を渡さない行が混ざる並びで、本文の左端をそろえる。同じ親に顔のある行があれば顔の幅を、
@@ -34,12 +36,61 @@ interface MessageProps {
   continued?: boolean;
   /** 本文。event では、何が変わったかの 1 文です */
   children?: ReactNode;
+  /** 本文の字の大きさ。lg は、1 件ずつじっくり読む長い文に使います */
+  size?: "md" | "lg";
+  /** 本文をこの行数までで切り、「全文を表示」で開けるようにします。本文が文字だけのときに使います */
+  maxLines?: number;
   /** 本文の下に付けるもの（添付の一覧・画像・差分） */
   attachments?: ReactNode;
   /** 下に置く操作（返信・編集・メニュー） */
   actions?: ReactNode;
   /** 操作の対象として選んでいるか */
   selected?: boolean;
+}
+
+/** 本文。maxLines があれば、収まらないときだけ、全文を開くボタンを出す */
+function Body({
+  size,
+  maxLines,
+  children,
+}: Required<Pick<MessageProps, "size">> & Pick<MessageProps, "maxLines" | "children">) {
+  const words = useMessages().message;
+  const ref = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isLong, setIsLong] = useState(false);
+  const isCut = maxLines !== undefined && !isOpen;
+  // 何行になるかは幅で変わるので、切った高さと中身の高さを比べる。開いた後は比べられないので、前の結果を残す
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element || !isCut) return;
+    const measure = () => setIsLong(element.scrollHeight > element.clientHeight + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [isCut, children]);
+  return (
+    <>
+      <div
+        ref={ref}
+        className={cn(
+          "whitespace-pre-line wrap-anywhere",
+          size === "lg" ? "text-base leading-[1.75]" : "text-sm leading-relaxed",
+          isCut && "line-clamp-(--lines)",
+        )}
+        style={isCut ? ({ "--lines": maxLines } as CSSProperties) : undefined}
+      >
+        {children}
+      </div>
+      {maxLines !== undefined && isLong && (
+        <div className="-mx-2 pt-1">
+          <Button variant="ghost" size="sm" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+            {isOpen ? words.less : words.more}
+          </Button>
+        </div>
+      )}
+    </>
+  );
 }
 
 /** 人や仕組みが残した 1 件です。問い合わせ・コメント・社内メモ・変更の記録を、同じ並びに混ぜて読めます */
@@ -54,6 +105,8 @@ export function Message({
   align = "start",
   continued = false,
   children,
+  size = "md",
+  maxLines,
   attachments,
   actions,
   selected = false,
@@ -101,7 +154,11 @@ export function Message({
       )}
     </span>
   );
-  const body = children && <div className="whitespace-pre-line text-sm leading-relaxed wrap-anywhere">{children}</div>;
+  const body = children && (
+    <Body size={size} maxLines={maxLines}>
+      {children}
+    </Body>
+  );
   const extra = attachments && <div className="min-w-0 max-w-full">{attachments}</div>;
   const tint = tone !== "neutral" && "bg-[color-mix(in_oklab,var(--tone)_12%,var(--card))]";
   const tools = actions && (

@@ -63,7 +63,12 @@ interface ComposerProps {
   tools?: ReactNode;
   /** 入力欄に敷く色。社内だけのメモなど、送り先の違いを取り違えないようにします */
   tone?: Tone | StatusTone;
-  /** 何行分の高さから始めるか */
+  /**
+   * stacked は、操作を本文の下の段に置きます。inline は、送るボタンと tools を本文の右に置き、1 行の高さから始めます。
+   * 幅が足りないときは、操作が下の段に移ります
+   */
+  layout?: "stacked" | "inline";
+  /** 何行分の高さから始めるか。省くと、stacked は 2 行、inline は 1 行です */
   rows?: number;
   /** 伸びる高さの上限（行数）。超えた分は、中でスクロールします */
   maxRows?: number;
@@ -141,7 +146,8 @@ export function Composer({
   attachments,
   tools,
   tone,
-  rows = 2,
+  layout = "stacked",
+  rows = layout === "inline" ? 1 : 2,
   maxRows = 10,
   marks,
   menu,
@@ -182,10 +188,14 @@ export function Composer({
     event.preventDefault();
     submit();
   };
+  const isInline = layout === "inline";
   const textStyle = cn(
-    "block w-full break-words px-3 pt-2.5 pb-1 text-sm leading-relaxed pointer-coarse:text-base",
+    "block w-full break-words px-3 text-sm leading-relaxed pointer-coarse:text-base",
+    // 1 行のとき、右のボタンと高さの中央がそろう余白にする
+    isInline ? "py-3" : "pt-2.5 pb-1",
     marks && "[scrollbar-gutter:stable]",
   );
+  const padding = isInline ? "1.5rem" : "0.875rem";
   const hasOptions = menu !== undefined && menu.options.length > 0;
   return (
     <div
@@ -198,49 +208,56 @@ export function Composer({
     >
       {menu && <Suggestions id={menuId} menu={menu} active={active} onActive={setActive} />}
       {header && <div className="flex flex-wrap items-center gap-2 px-2 pt-2">{header}</div>}
-      <span className="relative block overflow-hidden">
-        {marks && <TextMarks area={area} text={value} marks={marks} className={textStyle} />}
-        <textarea
-          ref={area}
-          aria-label={label}
-          aria-autocomplete={menu && "list"}
-          aria-controls={hasOptions ? menuId : undefined}
-          aria-activedescendant={hasOptions ? `${menuId}-${active}` : undefined}
-          rows={rows}
-          value={value}
-          placeholder={placeholder}
-          onChange={(event) => onValueChange(event.target.value)}
-          onKeyDown={onKeyDown}
-          className={cn(
-            "field-sizing-content relative resize-none bg-transparent outline-none placeholder:text-muted-foreground",
-            textStyle,
-          )}
-          // 中身に合わせて伸びる欄には rows が効かないので、高さを行数から出す
-          style={{ minHeight: `calc(${rows} * 1lh + 0.875rem)`, maxHeight: `calc(${maxRows} * 1lh + 0.875rem)` }}
-        />
-      </span>
-      {attachments && <div className="flex flex-col gap-1 px-2 pb-1">{attachments}</div>}
-      <div className="flex items-end gap-1 px-2 pb-2">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
-          {tools}
-          {disabledReason && <span className="px-1 text-muted-foreground text-xs">{disabledReason}</span>}
-        </div>
-        {pending && onStop ? (
-          <Button size="sm" icon={<Square className="fill-current" />} onClick={onStop}>
-            {stopLabel}
-          </Button>
-        ) : (
-          // 送れない間は塗らない（塗りのまま薄くすると、濁った色に見える）
-          <Button
-            size="sm"
-            variant={canSubmit ? "solid" : "ghost"}
-            disabled={!canSubmit}
-            loading={pending}
-            onClick={submit}
-          >
-            {submitLabel}
-          </Button>
+      <div className={isInline ? "flex flex-wrap items-end" : "contents"}>
+        {/* 1 段に収まる間は、本文が余りの幅をほとんど取る。収まらなければ、操作だけが次の段に移る */}
+        <span className={cn("relative block overflow-hidden", isInline && "min-w-0 grow-999 basis-48")}>
+          {marks && <TextMarks area={area} text={value} marks={marks} className={textStyle} />}
+          <textarea
+            ref={area}
+            aria-label={label}
+            aria-autocomplete={menu && "list"}
+            aria-controls={hasOptions ? menuId : undefined}
+            aria-activedescendant={hasOptions ? `${menuId}-${active}` : undefined}
+            rows={rows}
+            value={value}
+            placeholder={placeholder}
+            onChange={(event) => onValueChange(event.target.value)}
+            onKeyDown={onKeyDown}
+            className={cn(
+              "field-sizing-content relative resize-none bg-transparent outline-none placeholder:text-muted-foreground",
+              textStyle,
+            )}
+            // 中身に合わせて伸びる欄には rows が効かないので、高さを行数から出す
+            style={{ minHeight: `calc(${rows} * 1lh + ${padding})`, maxHeight: `calc(${maxRows} * 1lh + ${padding})` }}
+          />
+        </span>
+        {attachments && (
+          <div className={cn("flex flex-col gap-1 px-2 pb-1", isInline && "order-first w-full pt-2")}>
+            {attachments}
+          </div>
         )}
+        <div className={cn("flex items-end gap-1 px-2 pb-2", isInline && "max-w-full grow pointer-coarse:pb-1.25")}>
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+            {tools}
+            {disabledReason && <span className="px-1 text-muted-foreground text-xs">{disabledReason}</span>}
+          </div>
+          {pending && onStop ? (
+            <Button size="sm" icon={<Square className="fill-current" />} onClick={onStop}>
+              {stopLabel}
+            </Button>
+          ) : (
+            // 送れない間は塗らない（塗りのまま薄くすると、濁った色に見える）
+            <Button
+              size="sm"
+              variant={canSubmit ? "solid" : "ghost"}
+              disabled={!canSubmit}
+              loading={pending}
+              onClick={submit}
+            >
+              {submitLabel}
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   );

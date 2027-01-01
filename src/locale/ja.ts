@@ -308,6 +308,8 @@ export const ja = {
     left: (count: number, unit: string) => `（あと ${count} ${unit}）`,
   },
   menu: { empty: "できる操作はありません" },
+  markdown: { done: "完了", todo: "未完了" },
+  message: { more: "全文を表示", less: "折りたたむ" },
   messageList: { label: "メッセージ" },
   moveDialog: {
     labels: { submit: "ここへ移動", current: "現在の場所", create: "作成", cancel: "キャンセル" },

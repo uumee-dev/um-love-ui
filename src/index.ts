@@ -8,6 +8,7 @@
  */
 import "./styles/global.css";
 
+export { type ActivityEntry, ActivityFeed, ActivityItem, ActivityLog } from "./components/ui/activity-feed";
 export { AnnotatedText, type Annotation, type AnnotationCategory } from "./components/ui/annotated-text";
 export { AppFrame, AsidePanel, NavGroup, NavItem, NavSection, NavSubItem } from "./components/ui/app-frame";
 export type { NavState } from "./lib/panel-size";
@@ -74,6 +75,7 @@ export {
 export { LoadState } from "./components/ui/load-state";
 export { LogList, type LogListHandle } from "./components/ui/log-list";
 export { ContextMenu, Menu, type MenuEntry } from "./components/ui/menu";
+export { Markdown } from "./components/ui/markdown";
 export { Notice } from "./components/ui/notice";
 export { MoveDialog } from "./components/ui/move-dialog";
 export { NumberInput } from "./components/ui/number-input";

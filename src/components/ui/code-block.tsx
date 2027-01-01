@@ -2,7 +2,7 @@ import { cn } from "cn";
 import { CopyButton } from "./copy-button";
 
 interface CodeBlockProps {
-  /** 何の内容か（ファイル名・項目の名前） */
+  /** 何の内容か（ファイル名・項目の名前）。note と両方を省くと、見出しの段を出さず、コピーのボタンを右上に重ねます */
   title?: string;
   /** 見出しに添える補足（「変更前」「消える内容」など） */
   note?: string;
@@ -24,15 +24,28 @@ export function CodeBlock({
   wrap = false,
   maxHeight = "24rem",
 }: CodeBlockProps) {
+  const hasHead = title !== undefined || note !== undefined;
   const lines = children.split("\n").map((text, index) => ({ text, number: index + 1 }));
   return (
-    <figure className="surface w-full min-w-0 overflow-hidden">
-      <figcaption className="flex min-h-11 items-center gap-3 border-b bg-head py-1 pr-1.5 pl-4">
-        <span className="min-w-0 flex-1 truncate font-bold text-sm">{title}</span>
-        {note && <span className="shrink-0 text-muted-foreground text-xs">{note}</span>}
-        <CopyButton text={children} />
-      </figcaption>
-      <div className="overflow-auto py-2.5 font-mono text-[0.8125rem] leading-6" style={{ maxHeight }}>
+    <figure className="surface relative w-full min-w-0 overflow-hidden">
+      {hasHead ? (
+        <figcaption className="flex min-h-11 items-center gap-3 border-b bg-head py-1 pr-1.5 pl-4">
+          <span className="min-w-0 flex-1 truncate font-bold text-sm">{title}</span>
+          {note && <span className="shrink-0 text-muted-foreground text-xs">{note}</span>}
+          <CopyButton text={children} />
+        </figcaption>
+      ) : (
+        <span className="absolute top-1 right-1.5 z-1 rounded-md bg-card">
+          <CopyButton text={children} />
+        </span>
+      )}
+      <div
+        className={cn(
+          "overflow-auto py-2.5 font-mono text-[0.8125rem] leading-6",
+          !hasHead && "pr-10 pointer-coarse:pr-12",
+        )}
+        style={{ maxHeight }}
+      >
         {lines.map(({ text, number }) => (
           <div key={number} className={cn("flex min-w-full pr-4", !wrap && "w-max", !lineNumbers && "pl-4")}>
             {lineNumbers && (

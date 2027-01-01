@@ -1,4 +1,8 @@
 import {
+  type ActivityEntry,
+  ActivityFeed,
+  ActivityItem,
+  ActivityLog,
   Avatar,
   Badge,
   Button,
@@ -16,7 +20,7 @@ import {
   SuggestionList,
   Text,
 } from "@uumee/um-love-ui";
-import { ArrowRightLeft, Paperclip, UserRound } from "lucide-react";
+import { ArrowRightLeft, CircleCheck, FilePen, Lightbulb, Paperclip, Search, UserRound, Wrench } from "lucide-react";
 import { useState } from "react";
 import { PEOPLE, type PersonId } from "../art/people";
 import { DemoRow } from "./Demo";
@@ -85,12 +89,30 @@ function BubbleDemo() {
   );
 }
 
+function LongMessageDemo() {
+  return (
+    <DemoRow
+      label="長い本文を切る"
+      onPanel
+      note="maxLines を超えた分は、開いて読みます。size の lg は字が大きくなります。"
+      column
+    >
+      <Message author="中村様" time="11:30" size="lg" maxLines={3}>
+        {
+          "請求書の件で、社内で確かめたことをお知らせします。\n1. 注文書は第 2 版を使っています。\n2. 第 1 版は 12 月 10 日に取り消しました。\n3. 差額は 4,000 円です。\n4. 再発行は月末までにお願いします。"
+        }
+      </Message>
+    </DemoRow>
+  );
+}
+
 function MessagePage() {
   return (
     <>
       <InquiryDemo />
       <RecordDemo />
       <BubbleDemo />
+      <LongMessageDemo />
     </>
   );
 }
@@ -211,6 +233,21 @@ function CommentDemo() {
   );
 }
 
+function InlineDemo() {
+  const [text, setText] = useState("");
+  return (
+    <DemoRow label="1 行から書く" note="画面の下に置いたままにする欄に使います。" column>
+      <Composer
+        layout="inline"
+        value={text}
+        onValueChange={setText}
+        tools={<IconButton label="ファイルを添付" icon={<Paperclip />} size="sm" />}
+        onSubmit={() => setText("")}
+      />
+    </DemoRow>
+  );
+}
+
 const MENTIONS: Option[] = [
   { value: "佐藤", label: "佐藤", description: "営業" },
   { value: "鈴木", label: "鈴木", description: "総務" },
@@ -288,6 +325,7 @@ function ComposerPage() {
     <>
       <ReplyDemo />
       <CommentDemo />
+      <InlineDemo />
       <MentionDemo />
       <InstructionDemo />
     </>
@@ -338,9 +376,67 @@ function SuggestionListDemo() {
   );
 }
 
+const CHECKS: ActivityEntry[] = [
+  { id: 1, icon: <Search />, label: "検索", target: "書き出し 上限" },
+  { id: 2, text: "上限の値が 2 か所にあります。" },
+  { id: 3, icon: <FilePen />, label: "編集", target: "config/settings.json", added: 4, removed: 2 },
+  { id: 4, icon: <FilePen />, label: "編集", target: "docs/export.md", note: "新規作成", added: 18 },
+];
+
+function ActivityDemo() {
+  return (
+    <DemoRow label="した事と判断" note="細かい作業は 1 行にたたみ、読んでほしい段だけを目立たせます。" onPanel column>
+      <ActivityFeed label="書き出しの修正">
+        <ActivityLog icon={<Wrench />} entries={CHECKS} summary={(entries) => `作業 ${entries.length} 件`} />
+        <ActivityItem
+          icon={<Lightbulb />}
+          tone="info"
+          emphasis
+          category="判断"
+          title="上限は 500 にする"
+          time="14:15"
+          actions={<Button size="sm">変更を依頼</Button>}
+        >
+          <Text size="sm">いちばん多い利用者で 428 枚のため</Text>
+        </ActivityItem>
+        <ActivityItem
+          icon={<CircleCheck />}
+          tone="success"
+          emphasis
+          category="途中経過"
+          title="設定を 1 か所にまとめた"
+          time="14:18"
+        />
+        <ActivityItem icon={<UserRound />} title="鈴木さんに確認を依頼" time="14:19" />
+      </ActivityFeed>
+    </DemoRow>
+  );
+}
+
+function LiveActivityDemo() {
+  return (
+    <DemoRow label="動いている間" note="live を渡すと、最後の 3 件がいつも見えます。" onPanel column>
+      <ActivityFeed label="実行中の作業">
+        <ActivityLog live icon={<Wrench />} entries={CHECKS} summary={(entries) => `作業 ${entries.length} 件`} />
+        <ActivityItem running tone="primary" title="実行中…" />
+      </ActivityFeed>
+    </DemoRow>
+  );
+}
+
+function ActivityPage() {
+  return (
+    <>
+      <ActivityDemo />
+      <LiveActivityDemo />
+    </>
+  );
+}
+
 export const demos: DemoMap = {
   message: MessagePage,
   "message-list": MessageListPage,
   composer: ComposerPage,
+  "activity-feed": ActivityPage,
   "suggestion-list": SuggestionListDemo,
 };

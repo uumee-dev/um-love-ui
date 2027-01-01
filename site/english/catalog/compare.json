@@ -104,5 +104,12 @@
   "行番号は lineNumbers で消せます。": "Hide line numbers with lineNumbers.",
   "webhook の本文": "Webhook body",
   "送る前": "Before sending",
-  "ほかの指摘と範囲が重なる指摘": "A note whose range overlaps the others"
+  "ほかの指摘と範囲が重なる指摘": "A note whose range overlaps the others",
+  "## 調べた結果\n\n\\`settings.json\\` の**上限が低い**ため、書き出しが途中で止まっていました。\n\n- 上限を 200 から 500 に上げる\n- 止まった分は[書き出しの画面](https://example.com)からやり直す\n\n| 書き出し | 前 | 後 |\n| --- | --- | --- |\n| 写真 | 200 枚で停止 | 428 枚 |\n| 文書 | 35 件 | 35 件 |\n\n### 残っていること\n\n- [x] 設定の変更\n- [ ] 利用者への連絡\n\n\\`\\`\\`json\n{ \"limit\": 500 }\n\\`\\`\\`\n\n> 次の書き出しから反映します。": "## Findings\n\nExports stopped halfway because the **limit was too low** in \\`settings.json\\`.\n\n- Raise the limit from 200 to 500\n- Restart the stopped ones from the [export screen](https://example.com)\n\n| Export | Before | After |\n| --- | --- | --- |\n| Photos | Stopped at 200 | 428 |\n| Documents | 35 | 35 |\n\n### Remaining\n\n- [x] Change the setting\n- [ ] Tell the users\n\n\\`\\`\\`json\n{ \"limit\": 500 }\n\\`\\`\\`\n\n> Applies from the next export.",
+  "長い文": "Long text",
+  "短い文": "Short text",
+  "sm は、記録の途中に挟みます。": "Use sm in the middle of a record.",
+  "確かめたのは `photos/` の中だけです。": "I only checked inside `photos/`.",
+  "見出しなし": "Without a header",
+  "title と note を省くと、コピーのボタンだけを重ねます。": "Leave out title and note to show only the copy button."
 }

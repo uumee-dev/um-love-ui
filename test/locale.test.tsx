@@ -2,6 +2,8 @@ import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
+  ActivityFeed,
+  ActivityLog,
   AnnotatedText,
   BadgeList,
   BarList,
@@ -28,6 +30,7 @@ import {
   type Locale,
   LocaleProvider,
   LogList,
+  Markdown,
   MediaPicker,
   MessageList,
   Meter,
@@ -178,6 +181,16 @@ const SCREENS: Record<string, ReactElement> = {
     max: 3,
     label: "Photos",
   }),
+  ActivityLog: createElement(
+    ActivityFeed,
+    null,
+    createElement(ActivityLog, {
+      entries: [{ id: 1, label: "Edit", target: "a.json", added: 2, removed: 1 }],
+      summary: (entries) => `${entries.length} steps`,
+      live: true,
+    }),
+  ),
+  Markdown: createElement(Markdown, null, "- [x] Done\n- [ ] Next\n\n```sh\nls\n```"),
   MessageList: createElement(MessageList),
   Meter: createElement(Meter, { label: "Storage", value: 10, max: 10 }),
   NumberInput: createElement(NumberInput, { label: "Count", defaultValue: 1200 }),

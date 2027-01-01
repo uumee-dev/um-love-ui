@@ -34,6 +34,8 @@ interface TextDiffProps {
   before: string;
   /** 変わった後の文 */
   after: string;
+  /** 渡した文が、元の文の何行目から始まるか（ファイルの途中だけを渡すとき）。前と後で違うときは、分けて渡します */
+  startLine?: number | { before: number; after: number };
   /** 違いがないときに出す文 */
   emptyText?: string;
   /** 高さの上限。超える行は、中でスクロールします */
@@ -45,6 +47,7 @@ export function TextDiff({
   title,
   before,
   after,
+  startLine = 1,
   emptyText = useMessages().textDiff.empty,
   maxHeight = "24rem",
 }: TextDiffProps) {
@@ -54,13 +57,14 @@ export function TextDiff({
   const lines = useMemo(() => diffText(before, after), [before, after]);
   const count = (kind: DiffLine["kind"]) => lines.filter((line) => line.kind === kind).length;
   const isSame = count("add") + count("remove") === 0;
+  const start = typeof startLine === "number" ? { before: startLine, after: startLine } : startLine;
   const row = (line: DiffLine) => (
     <div
       key={`${line.kind}-${line.line}`}
       data-tone={line.kind === "add" ? "success" : line.kind === "remove" ? "danger" : "neutral"}
       className={cn("flex pr-4", line.kind !== "same" && "bg-[color-mix(in_oklab,var(--tone)_13%,transparent)]")}
     >
-      <span className={NUMBER}>{line.line}</span>
+      <span className={NUMBER}>{line.line + (line.kind === "remove" ? start.before : start.after) - 1}</span>
       <span
         aria-label={line.kind === "same" ? undefined : words.textDiff[line.kind]}
         className="w-5 shrink-0 select-none font-bold text-tone-ink"

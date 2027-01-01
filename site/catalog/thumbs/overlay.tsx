@@ -200,6 +200,18 @@ export const overlay = {
       <Dot x={127} y={85.5} r={4} p="primary" />
     </Svg>
   ),
+  "activity-feed": () => (
+    <Svg>
+      <Path d="M24 26v10M24 60v12" />
+      <Dot x={24} y={18} r={4} />
+      <Bar x={42} y={16} w={50} />
+      <Dot x={24} y={48} r={9} hue="emerald" />
+      <Bar x={42} y={40} w={24} />
+      <Bar x={42} y={50} w={82} p="ink" h={5} />
+      <Dot x={24} y={82} r={4} />
+      <Bar x={42} y={80} w={64} />
+    </Svg>
+  ),
   composer: () => (
     <Svg>
       <Rect x={12} y={26} w={136} h={52} r={14} p="field" />

@@ -155,5 +155,8 @@
   "値の変化だけを日付ごとに並べるときは [[timeline]] を使います。": "To list only the changes in a value by date, use [[timeline]].",
   "中に [[message]] を並べ、下に [[composer]] を置きます。": "Line up [[message]] inside it, and put [[composer]] below.",
   "形のそろった大量の行は [[log-list]] を使います。": "For large numbers of similar rows, use [[log-list]].",
-  "送らずに保存する長い文は [[textarea]] を使います。": "For long text that is saved rather than sent, use [[textarea]]."
+  "送らずに保存する長い文は [[textarea]] を使います。": "For long text that is saved rather than sent, use [[textarea]].",
+  "コードや設定だけを見せるときは [[code-block]]、その場で直す文は [[editable-text]] を使います。": "To show only code or settings, use [[code-block]]. For text that is edited in place, use [[editable-text]].",
+  "1 つの結果に至るまでの作業を、読み返せるように残すときに使います。待っている間の進み具合だけなら [[task-list]] です。": "Use it to keep the work behind a result so it can be read later. If you only need progress while waiting, use [[task-list]].",
+  "人の操作の履歴は [[timeline]]、やり取りに 1 行だけ挟む記録は [[message]] の event を使います。": "For a history of what people did, use [[timeline]]. For a one-line record inside a conversation, use event in [[message]]."
 }

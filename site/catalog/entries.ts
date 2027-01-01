@@ -279,6 +279,12 @@ export const CATEGORIES: Category[] = [
       ]),
       ...group("compare", [
         ["code-block", "CodeBlock", "コードや設定を、行番号を付けて写せます。"],
+        [
+          "markdown",
+          "Markdown",
+          "Markdown で書かれた文を、見出し・表・コードの形で出します。",
+          ["HTML は解釈しません。リンクは別のタブで開きます。"],
+        ],
         ["text-diff", "TextDiff", "変わる前と後の違いを、行と語で見せます。"],
         [
           "annotated-text",
@@ -321,6 +327,18 @@ export const CATEGORIES: Category[] = [
           [
             "取り消せない送信は、submitKey を既定のままにします。",
             "社内だけのメモは tone を付けて、送り先の違いを見分けます。",
+            '画面の下に置いたままにする欄は layout="inline" にします。書く前は 1 行で、読む所を狭めません。',
+          ],
+        ],
+      ]),
+      ...group("records", [
+        [
+          "activity-feed",
+          "ActivityFeed・ActivityItem・ActivityLog",
+          "自動の処理がした事を 1 本の線でつなぎ、細かい作業を 1 行にたたみます。",
+          [
+            "読んでほしい段だけを emphasis にします。全部に付けると、見分けられません。",
+            "結果の本文は線の外に置きます。",
           ],
         ],
       ]),

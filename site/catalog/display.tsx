@@ -432,6 +432,16 @@ function DisclosureSmallDemo() {
   );
 }
 
+function DisclosurePlainDemo() {
+  return (
+    <DemoRow label="枠のない形" note="plain は、文や記録の途中に挟みます。" onPanel column>
+      <Disclosure variant="plain" title="取り込めなかった写真" note="3 枚">
+        元の画像が壊れていました。
+      </Disclosure>
+    </DemoRow>
+  );
+}
+
 function DisclosureActionsDemo() {
   const [name, setName] = useState("春の写真");
   return (
@@ -461,6 +471,7 @@ function DisclosurePage() {
     <>
       <DisclosureDemo />
       <DisclosureSmallDemo />
+      <DisclosurePlainDemo />
       <DisclosureActionsDemo />
     </>
   );
