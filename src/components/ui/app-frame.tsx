@@ -853,7 +853,8 @@ interface NavSectionProps {
 function NavSectionItems({ children }: { children: ReactNode }) {
   const list = useRef<HTMLDivElement>(null);
   const light = useRef<HTMLSpanElement>(null);
-  useLayoutEffect(() => {
+  // 光を、いまの項目の位置に合わせる。slide が false のときは、滑らせずにその場へ移す
+  const place = useCallback((slide: boolean) => {
     const item = list.current?.querySelector<HTMLElement>("[aria-current=page]");
     const mark = light.current;
     if (!mark) return;
@@ -863,15 +864,26 @@ function NavSectionItems({ children }: { children: ReactNode }) {
       return;
     }
     // 光がなかった所にともるときは、上の端から滑らせず、その場に出す
-    if (!wasOn) mark.style.transition = "none";
+    const isInstant = !wasOn || !slide;
+    if (isInstant) mark.style.transition = "none";
     mark.style.translate = `0 ${item.offsetTop}px`;
     mark.style.height = `${item.offsetHeight}px`;
     mark.dataset.on = "";
-    if (!wasOn) {
+    if (isInstant) {
       mark.getBoundingClientRect();
       mark.style.transition = "";
     }
-  });
+  }, []);
+  useLayoutEffect(() => place(true));
+  // 描いた後に行の高さが変わっても（幅の変化や書体の読み込みで、名前の折り返しが変わる）、光を付いて行かせる。
+  // 測った位置を覚えたままにすると、折り返した行より下で、光が別の行に重なる
+  useLayoutEffect(() => {
+    const element = list.current;
+    if (!element || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => place(false));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [place]);
   return (
     <div
       ref={list}
