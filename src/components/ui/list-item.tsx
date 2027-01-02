@@ -179,7 +179,8 @@ export function ListItem({
                 ? "tone-picked"
                 : opens && !trigger.disabled
                   ? "shadow-[inset_0_0_0_1px_var(--control-line)] hover:bg-hover-2 hover:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--row-light,var(--primary-ink))_70%,transparent)]"
-                  : "shadow-[inset_0_0_0_1px_var(--border)]",
+                  : // 「なかった」の点線は、実線の縁と重ねない（点線が読み取れなくなる）
+                    unavailable === undefined && "shadow-[inset_0_0_0_1px_var(--border)]",
             )
           : current
             ? "tone-chosen"

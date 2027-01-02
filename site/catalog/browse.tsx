@@ -1221,7 +1221,13 @@ function FramedRowsDemo() {
           current={current === "archive"}
           onOpen={() => setCurrent("archive")}
         />
-        <ListItem framed title="見積書_旧.pdf" description="読むだけの行は、縁が薄くなります" icon={<FileText />} />
+        <ListItem
+          framed
+          title="取り込みの記録.txt"
+          description="読むだけの行は、縁が薄くなります"
+          icon={<FileText />}
+        />
+        <ListItem framed title="見積書_旧.pdf" unavailable="削除されました" icon={<FileText />} />
       </div>
     </DemoRow>
   );

@@ -297,5 +297,6 @@
   "古い見積書の整理": "Tidy up old quotes",
   "12/28": "12/28",
   "3 年より前の見積書を、保管庫へ移します。移す前に、取引先ごとの件数を確かめてください。": "Quotes older than 3 years move to the archive. Check the count for each client before moving them.",
-  "読むだけの行は、縁が薄くなります": "A read-only row gets a lighter edge"
+  "読むだけの行は、縁が薄くなります": "A read-only row gets a lighter edge",
+  "取り込みの記録.txt": "import-log.txt"
 }

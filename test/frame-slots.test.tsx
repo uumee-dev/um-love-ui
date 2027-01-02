@@ -91,3 +91,9 @@ test("ListItem の framed は、押せる行に押せる印の縁を、読むだ
   expect(plain).toContain("row-glow");
   expect(plain).not.toContain("data-framed");
 });
+
+test("ListItem の framed と unavailable を一緒に使うと、縁は点線だけになる", () => {
+  const html = renderToStaticMarkup(<ListItem framed title="A" unavailable="B" onOpen={() => {}} />);
+  expect(html).toContain("border-dashed");
+  expect(html).not.toContain("inset_0_0_0_1px");
+});
