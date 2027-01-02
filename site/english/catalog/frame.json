@@ -241,5 +241,10 @@
   "縦に並べる幅では、高さを決めずに伸ばす": "When stacked, let the content set the height",
   "背景を敷く範囲。position と isolation を指定した要素の後ろに広がる": "The area to cover. The background spreads behind the element that has position and isolation",
   "決めた形とぼかしは、図形の種類を替えても残す。決めるまでは、種類ごとの既定を使う": "Keep the chosen shape and blur when the pattern changes. Until they are chosen, use each pattern’s default",
-  "選べる形は種類ごとに違う。立体の骨組みだけは、指定しないと違う形を組み合わせる": "Each pattern has its own shapes. Only the wireframe solids mix different shapes when none is given"
+  "選べる形は種類ごとに違う。立体の骨組みだけは、指定しないと違う形を組み合わせる": "Each pattern has its own shapes. Only the wireframe solids mix different shapes when none is given",
+  "ヘッダーなし": "Without the header",
+  "ヘッダーに置く物がアプリの名前しかないときは、header を false にして、読む所を広く取ります。スマホで、開いた 1 件の下に入力欄を置く画面では、hidePhoneNav で下の並びも隠し、戻る操作を画面の中に置きます。": "When the app name is the only thing the header would hold, set header to false to give the content more room. On phones, on a screen that shows one opened item with an input at the bottom, hidePhoneNav hides the bottom navigation too. Put a way back inside the screen.",
+  "設備の一覧に戻る": "Back to equipment",
+  "残り ${PLACE_LEFT[name]} 件": "${PLACE_LEFT[name]} left",
+  "場所ごとの、点検の残り。0 の場所には印を出さない": "Inspections left at each place. Places with none show no mark"
 }

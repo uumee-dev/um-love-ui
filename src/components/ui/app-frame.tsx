@@ -45,6 +45,9 @@ const NAV_BAR_NAME =
 const navLight = (isCurrent: boolean) =>
   isCurrent ? "tone-beam font-bold" : "text-muted-foreground hover:bg-hover hover:text-foreground";
 
+/** 別の AppFrame の中に置かれているか（文書のデモなど）。ページ全体に効く値は、いちばん外の枠だけが決める */
+const InsideFrameContext = createContext(false);
+
 interface AsideMeta {
   value: string;
   label: string;
@@ -140,9 +143,14 @@ export function AsidePanel({
 interface AppFrameProps {
   /**
    * アプリの名前。ヘッダーのいちばん左に出し、クリックするとトップの画面に移ります。
-   * 画面の幅が変わっても、この左には何も置きません（置く props もありません）
+   * 画面の幅が変わっても、この左には何も置きません（置く props もありません）。header を false にするときは省けます
    */
-  brand: string;
+  brand?: string;
+  /**
+   * false にすると、上のヘッダーを出しません。ヘッダーに置く物がアプリの名前しかなく、読む所を広く取りたいアプリで使います。
+   * 左の移動とスマホの下の並びは、そのままです。AsidePanel を開くボタンも出ないので、アプリが自分のボタンを置き、aside と onAsideChange で開け閉めします
+   */
+  header?: boolean;
   /** 名前の左に添えるロゴの画像 */
   logo?: ReactNode;
   /** トップの画面の URL。アプリの名前のリンク先になります */
@@ -165,6 +173,11 @@ interface AppFrameProps {
    * ここにない画面へは、並べた項目の中の画面から移れるようにします。省くと nav の項目をすべて並べます（隠す項目はありません）
    */
   phoneNav?: ReactNode;
+  /**
+   * スマホの下の並びを、この画面では出しません。開いた 1 件を読み、下の端に入力欄を置く画面のように、下の並びが読む所を狭くするときだけ指定します。
+   * 元の画面へ戻る操作を、画面の中に置いてください。細い帯と、名前つきの移動は隠しません
+   */
+  hidePhoneNav?: boolean;
   /**
    * ナビの状態。名前つき（open）か、アイコンだけの細い帯（rail）です。
    * 省くと、利用者が決めた状態を覚えます。中くらいの幅の画面では、open でも細い帯で出します
@@ -289,6 +302,7 @@ function NavBar({ children }: { children: ReactNode }) {
  */
 export function AppFrame({
   brand,
+  header = true,
   logo,
   homeHref = "/",
   onHome,
@@ -297,6 +311,7 @@ export function AppFrame({
   headerActions,
   nav,
   phoneNav,
+  hidePhoneNav = false,
   navState,
   defaultNavState = "open",
   onNavStateChange,
@@ -319,6 +334,16 @@ export function AppFrame({
   const isPhone = useMediaQuery("(max-width: 39.99rem)");
   const isSmall = useMediaQuery("(max-width: 63.99rem)");
   const isWide = useMediaQuery("(min-width: 80rem)");
+  // ヘッダーの下に出すもの（Sheet など）が、ない分の高さを空けないようにする
+  const isInside = useContext(InsideFrameContext);
+  useLayoutEffect(() => {
+    if (header || isInside) return;
+    const root = document.documentElement;
+    root.style.setProperty("--app-header-height", "env(safe-area-inset-top, 0px)");
+    return () => {
+      root.style.removeProperty("--app-header-height");
+    };
+  }, [header, isInside]);
 
   const key = (name: string) => (storageKey === null ? null : `${storageKey}:${name}`);
   const [savedState, saveState] = useStored(key("nav"), (value) =>
@@ -432,223 +457,240 @@ export function AppFrame({
       : { label: words.appFrame.expand, icon: <ChevronsRight />, onClick: () => changeNav("open") };
   return (
     <AsideContext value={asideContext}>
-      <div className="haze flex h-dvh max-h-full flex-col">
-        <header className="flex h-(--app-header-height) shrink-0 items-center gap-3 border-b bg-frame px-3 shadow-(--frame-shadow) z-30 [border-image:linear-gradient(to_right,var(--edge-light),var(--border)_50%)_1] md:px-4">
-          {/* 狭いときは、名前を途中で折る前に、headerStart を下の行へ回す */}
-          <div className="flex min-w-0 flex-wrap items-center gap-x-3 sm:shrink-0">
-            {/* いちばん左は、必ずアプリの名前。トップの画面へのリンクで、この左には何も置かない */}
-            <a
-              href={homeHref}
-              onClick={(event) => {
-                if (!onHome || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-                  return;
-                event.preventDefault();
-                onHome();
-              }}
-              className="focus-ring -mx-1.5 flex min-h-10 min-w-0 items-center gap-2.5 rounded-lg px-1.5 font-bold text-lg leading-tight transition-[background-color] duration-(--duration-fast) hover:bg-hover sm:shrink-0"
-            >
-              {logo && (
-                <span aria-hidden className="flex shrink-0 [&_img]:h-6.5 [&_img]:w-auto [&_svg]:size-6.5">
-                  {logo}
-                </span>
-              )}
-              <span className="min-w-0 text-balance [line-break:strict]">{brand}</span>
-            </a>
-            {headerStart && <div className="flex shrink-0 items-center">{headerStart}</div>}
-          </div>
-          <div className="mx-auto min-w-0 max-w-md flex-1 empty:-mr-3">{headerCenter}</div>
-          <div className="flex shrink-0 items-center gap-1">
-            {headerActions}
-            {/* 右のパネルのスイッチ。狭い画面では 1 つにまとめ、開いた中のタブで切り替える */}
-            {isNarrow && listed.length > 1 ? (
-              <IconButton
-                label={words.appFrame.aside}
-                icon={<PanelRight />}
-                tooltipSide="bottom"
-                pressed={opened?.hasButton ?? false}
-                variant={opened?.hasButton ? "outline" : "ghost"}
-                onClick={() => setAsideValue(opened?.hasButton ? null : (shown?.hasButton ? shown : listed[0]).value)}
-              />
-            ) : (
-              listed.map((item) => (
-                <IconButton
-                  key={item.value}
-                  label={item.label}
-                  icon={item.icon}
-                  count={item.count}
-                  tooltipSide="bottom"
-                  pressed={item.value === opened?.value}
-                  variant={item.value === opened?.value ? "outline" : "ghost"}
-                  onClick={() => setAsideValue(item.value === opened?.value ? null : item.value)}
+      <InsideFrameContext value>
+        <div className="haze flex h-dvh max-h-full flex-col">
+          {/* ヘッダーがないときは、時計や切り欠きに中身が重ならないように、上の端を空ける */}
+          {!header && <div aria-hidden className="h-[env(safe-area-inset-top)] shrink-0 bg-frame" />}
+          {header && (
+            <header className="flex h-(--app-header-height) shrink-0 items-center gap-3 border-b bg-frame px-3 shadow-(--frame-shadow) z-30 [border-image:linear-gradient(to_right,var(--edge-light),var(--border)_50%)_1] md:px-4">
+              {/* 狭いときは、名前を途中で折る前に、headerStart を下の行へ回す */}
+              <div className="flex min-w-0 flex-wrap items-center gap-x-3 sm:shrink-0">
+                {/* いちばん左は、必ずアプリの名前。トップの画面へのリンクで、この左には何も置かない */}
+                {brand !== undefined && (
+                  <a
+                    href={homeHref}
+                    onClick={(event) => {
+                      if (
+                        !onHome ||
+                        event.button !== 0 ||
+                        event.metaKey ||
+                        event.ctrlKey ||
+                        event.shiftKey ||
+                        event.altKey
+                      )
+                        return;
+                      event.preventDefault();
+                      onHome();
+                    }}
+                    className="focus-ring -mx-1.5 flex min-h-10 min-w-0 items-center gap-2.5 rounded-lg px-1.5 font-bold text-lg leading-tight transition-[background-color] duration-(--duration-fast) hover:bg-hover sm:shrink-0"
+                  >
+                    {logo && (
+                      <span aria-hidden className="flex shrink-0 [&_img]:h-6.5 [&_img]:w-auto [&_svg]:size-6.5">
+                        {logo}
+                      </span>
+                    )}
+                    <span className="min-w-0 text-balance [line-break:strict]">{brand}</span>
+                  </a>
+                )}
+                {headerStart && <div className="flex shrink-0 items-center">{headerStart}</div>}
+              </div>
+              <div className="mx-auto min-w-0 max-w-md flex-1 empty:-mr-3">{headerCenter}</div>
+              <div className="flex shrink-0 items-center gap-1">
+                {headerActions}
+                {/* 右のパネルのスイッチ。狭い画面では 1 つにまとめ、開いた中のタブで切り替える */}
+                {isNarrow && listed.length > 1 ? (
+                  <IconButton
+                    label={words.appFrame.aside}
+                    icon={<PanelRight />}
+                    tooltipSide="bottom"
+                    pressed={opened?.hasButton ?? false}
+                    variant={opened?.hasButton ? "outline" : "ghost"}
+                    onClick={() =>
+                      setAsideValue(opened?.hasButton ? null : (shown?.hasButton ? shown : listed[0]).value)
+                    }
+                  />
+                ) : (
+                  listed.map((item) => (
+                    <IconButton
+                      key={item.value}
+                      label={item.label}
+                      icon={item.icon}
+                      count={item.count}
+                      tooltipSide="bottom"
+                      pressed={item.value === opened?.value}
+                      variant={item.value === opened?.value ? "outline" : "ghost"}
+                      onClick={() => setAsideValue(item.value === opened?.value ? null : item.value)}
+                    />
+                  ))
+                )}
+              </div>
+            </header>
+          )}
+          {/* 閉じて右の外へ出した右のパネルの分だけ、画面が横に広がらないように切る */}
+          <div ref={rowRef} className="relative flex min-h-0 flex-1 overflow-x-clip">
+            {hasSideNav && (
+              <>
+                <div
+                  style={{
+                    width: view === "rail" ? "var(--app-nav-rail-width)" : (navWidth ?? "var(--app-nav-width)"),
+                  }}
+                  className={cn(
+                    // 中身と横に並ぶ（広げると中身が狭まる）ので、上に乗って見える影は付けない
+                    "relative z-10 flex shrink-0 overflow-hidden",
+                    // ドラッグ中は、指に付いてくるように動きを止める
+                    drag === null && "transition-[width] duration-(--duration-base) ease-standard",
+                  )}
+                >
+                  <NavContext value={{ look: view === "rail" ? "rail" : "list", close: () => {} }}>
+                    <nav
+                      aria-label={words.appFrame.nav}
+                      data-nav=""
+                      className={cn(
+                        "flex w-full min-w-0 flex-col gap-1 overflow-y-auto overflow-x-hidden border-r bg-frame p-2 [border-image:linear-gradient(to_bottom,var(--edge-light),var(--border)_50%)_1] [scrollbar-width:none]",
+                        navButton && "pr-3",
+                        // 細い帯では、名前に幅を渡す。右は、境界線の上のボタンが重ならない分だけ空ける
+                        view === "rail" && (navButton ? "pr-2 pl-1" : "px-1"),
+                      )}
+                    >
+                      {nav}
+                    </nav>
+                  </NavContext>
+                </div>
+                <ResizeHandle
+                  label={words.appFrame.navWidth}
+                  value={navPx}
+                  min={NAV_SIZE.rail}
+                  max={NAV_SIZE.max}
+                  resizable={!isCompact}
+                  onStart={() => {
+                    start.current = navPx;
+                    setDrag({ nav: savedNavWidth });
+                  }}
+                  onMove={(delta) => {
+                    const next = dragNav(start.current + delta);
+                    changeNav(next.state);
+                    // 細い帯になる所まで寄せたら、途中で通った幅は覚えない（開き直すと元の幅）
+                    setDrag({ nav: next.width ?? savedNavWidth });
+                  }}
+                  onEnd={() => {
+                    setDrag((now) => {
+                      if (now?.nav !== undefined) saveNavWidth(now.nav);
+                      return null;
+                    });
+                  }}
+                  onReset={() => {
+                    saveNavWidth(undefined);
+                    changeNav("open");
+                  }}
+                  onToggle={() => changeNav(view === "open" ? "rail" : "open")}
+                  button={navButton}
                 />
-              ))
+              </>
             )}
-          </div>
-        </header>
-        {/* 閉じて右の外へ出した右のパネルの分だけ、画面が横に広がらないように切る */}
-        <div ref={rowRef} className="relative flex min-h-0 flex-1 overflow-x-clip">
-          {hasSideNav && (
-            <>
-              <div
-                style={{
-                  width: view === "rail" ? "var(--app-nav-rail-width)" : (navWidth ?? "var(--app-nav-width)"),
-                }}
+            {/* 背景は main の外に置く。main の中に置くと、中身と一緒に流れる */}
+            <div className="relative flex min-w-0 flex-1">
+              {background}
+              <main
+                ref={main}
                 className={cn(
-                  // 中身と横に並ぶ（広げると中身が狭まる）ので、上に乗って見える影は付けない
-                  "relative z-10 flex shrink-0 overflow-hidden",
-                  // ドラッグ中は、指に付いてくるように動きを止める
-                  drag === null && "transition-[width] duration-(--duration-base) ease-standard",
+                  "relative min-w-0 flex-1",
+                  fill ? "overflow-hidden" : "overflow-y-auto [scrollbar-gutter:stable]",
+                  // 境界線のボタンが中身に重ならない余白。余白のある画面（fill でないとき）は、もともと空いている
+                  fill === true && hasSideNav && navButton && "ml-3",
                 )}
               >
-                <NavContext value={{ look: view === "rail" ? "rail" : "list", close: () => {} }}>
-                  <nav
-                    aria-label={words.appFrame.nav}
-                    data-nav=""
+                {fill === "padded" ? (
+                  <div className="size-full p-4 md:p-6">{children}</div>
+                ) : fill ? (
+                  children
+                ) : (
+                  // 余白は "padded" と同じにする。画面を移っても、タイトルの場所が動かない。
+                  // 縦に並べるのは、中身が grow で下の端まで伸びられるように。子は幅いっぱいのまま
+                  <div
                     className={cn(
-                      "flex w-full min-w-0 flex-col gap-1 overflow-y-auto overflow-x-hidden border-r bg-frame p-2 [border-image:linear-gradient(to_bottom,var(--edge-light),var(--border)_50%)_1] [scrollbar-width:none]",
-                      navButton && "pr-3",
-                      // 細い帯では、名前に幅を渡す。右は、境界線の上のボタンが重ならない分だけ空ける
-                      view === "rail" && (navButton ? "pr-2 pl-1" : "px-1"),
+                      "mx-auto flex min-h-full w-full flex-col px-4 pt-4 pb-[calc(1.5rem+var(--toast-space,0px))] *:w-full *:min-w-0 md:px-6 md:pt-6",
+                      contentWidth === "normal" && "max-w-7xl",
                     )}
                   >
-                    {nav}
-                  </nav>
-                </NavContext>
-              </div>
+                    {children}
+                  </div>
+                )}
+              </main>
+            </div>
+            {shown && isDocked && (isAsideOpen || drag?.aside !== undefined) && (
               <ResizeHandle
-                label={words.appFrame.navWidth}
-                value={navPx}
-                min={NAV_SIZE.rail}
-                max={NAV_SIZE.max}
-                resizable={!isCompact}
+                label={words.widthOf(title)}
+                value={asideWidth}
+                min={ASIDE.min}
+                max={asideMax}
                 onStart={() => {
-                  start.current = navPx;
-                  setDrag({ nav: savedNavWidth });
+                  start.current = asideWidth;
+                  setDrag({ aside: asideWidth });
                 }}
                 onMove={(delta) => {
-                  const next = dragNav(start.current + delta);
-                  changeNav(next.state);
-                  // 細い帯になる所まで寄せたら、途中で通った幅は覚えない（開き直すと元の幅）
-                  setDrag({ nav: next.width ?? savedNavWidth });
+                  const next = dragClosable(start.current - delta, ASIDE.min, asideMax);
+                  if (next !== null) setDrag({ aside: next });
+                  else {
+                    setDrag(null);
+                    closeAside();
+                  }
                 }}
                 onEnd={() => {
                   setDrag((now) => {
-                    if (now?.nav !== undefined) saveNavWidth(now.nav);
+                    if (now?.aside !== undefined) saveAsideWidth(now.aside);
                     return null;
                   });
                 }}
-                onReset={() => {
-                  saveNavWidth(undefined);
-                  changeNav("open");
-                }}
-                onToggle={() => changeNav(view === "open" ? "rail" : "open")}
-                button={navButton}
+                onReset={() => saveAsideWidth(undefined)}
               />
-            </>
-          )}
-          {/* 背景は main の外に置く。main の中に置くと、中身と一緒に流れる */}
-          <div className="relative flex min-w-0 flex-1">
-            {background}
-            <main
-              ref={main}
-              className={cn(
-                "relative min-w-0 flex-1",
-                fill ? "overflow-hidden" : "overflow-y-auto [scrollbar-gutter:stable]",
-                // 境界線のボタンが中身に重ならない余白。余白のある画面（fill でないとき）は、もともと空いている
-                fill === true && hasSideNav && navButton && "ml-3",
-              )}
-            >
-              {fill === "padded" ? (
-                <div className="size-full p-4 md:p-6">{children}</div>
-              ) : fill ? (
-                children
-              ) : (
-                // 余白は "padded" と同じにする。画面を移っても、タイトルの場所が動かない。
-                // 縦に並べるのは、中身が grow で下の端まで伸びられるように。子は幅いっぱいのまま
-                <div
-                  className={cn(
-                    "mx-auto flex min-h-full w-full flex-col px-4 pt-4 pb-[calc(1.5rem+var(--toast-space,0px))] *:w-full *:min-w-0 md:px-6 md:pt-6",
-                    contentWidth === "normal" && "max-w-7xl",
-                  )}
-                >
-                  {children}
-                </div>
-              )}
-            </main>
-          </div>
-          {shown && isDocked && (isAsideOpen || drag?.aside !== undefined) && (
-            <ResizeHandle
-              label={words.widthOf(title)}
-              value={asideWidth}
-              min={ASIDE.min}
-              max={asideMax}
-              onStart={() => {
-                start.current = asideWidth;
-                setDrag({ aside: asideWidth });
-              }}
-              onMove={(delta) => {
-                const next = dragClosable(start.current - delta, ASIDE.min, asideMax);
-                if (next !== null) setDrag({ aside: next });
-                else {
-                  setDrag(null);
-                  closeAside();
-                }
-              }}
-              onEnd={() => {
-                setDrag((now) => {
-                  if (now?.aside !== undefined) saveAsideWidth(now.aside);
-                  return null;
-                });
-              }}
-              onReset={() => saveAsideWidth(undefined)}
-            />
-          )}
-          {shown && rowWidth > 0 && (
-            // 並べる幅がないときは、本体の上に重ねる。後ろは暗くせず、そのまま使える。閉じるのは、開いたボタンで行う。
-            // 閉じても外さない。開閉で動き、閉じる途中も中身が見える。並べるときは幅を、重ねるときは位置を動かす
-            <aside
-              ref={asidePanel}
-              tabIndex={-1}
-              aria-label={title}
-              inert={!isAsideOpen}
-              style={isDocked ? { width: isAsideOpen ? asideWidth : 0 } : undefined}
-              onKeyDown={onEscape}
-              className={cn(
-                "flex shrink-0 overflow-hidden outline-none",
-                isDocked ? "relative" : "absolute inset-y-0 right-0 z-25 w-full max-w-md shadow-(--raised-shadow)",
-                !isAsideOpen && "invisible",
-                !isAsideOpen && !isDocked && "translate-x-full",
-                drag === null && "duration-(--duration-base) ease-standard",
-                drag === null && (isDocked ? "transition-[width,visibility]" : "transition-[translate,visibility]"),
-              )}
-            >
-              <div
-                style={{ width: isDocked ? asideWidth : "100%" }}
-                className="flex shrink-0 flex-col border-l bg-raised"
-              >
-                <h2 className="flex shrink-0 items-center gap-2 border-b px-4 py-3.5 font-bold [&_svg]:size-4.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground">
-                  <span aria-hidden>{shown.icon}</span>
-                  <span className="min-w-0 truncate">{title}</span>
-                </h2>
-                {/* 狭い画面では、ヘッダーのボタンが 1 つなので、中のタブで入れ替える */}
-                {isNarrow && shown.hasButton && listed.length > 1 && (
-                  <Tabs.Root value={shown.value} onValueChange={(next: string) => setAsideValue(next)}>
-                    <AsideTabList tabs={listed} />
-                  </Tabs.Root>
+            )}
+            {shown && rowWidth > 0 && (
+              // 並べる幅がないときは、本体の上に重ねる。後ろは暗くせず、そのまま使える。閉じるのは、開いたボタンで行う。
+              // 閉じても外さない。開閉で動き、閉じる途中も中身が見える。並べるときは幅を、重ねるときは位置を動かす
+              <aside
+                ref={asidePanel}
+                tabIndex={-1}
+                aria-label={title}
+                inert={!isAsideOpen}
+                style={isDocked ? { width: isAsideOpen ? asideWidth : 0 } : undefined}
+                onKeyDown={onEscape}
+                className={cn(
+                  "flex shrink-0 overflow-hidden outline-none",
+                  isDocked ? "relative" : "absolute inset-y-0 right-0 z-25 w-full max-w-md shadow-(--raised-shadow)",
+                  !isAsideOpen && "invisible",
+                  !isAsideOpen && !isDocked && "translate-x-full",
+                  drag === null && "duration-(--duration-base) ease-standard",
+                  drag === null && (isDocked ? "transition-[width,visibility]" : "transition-[translate,visibility]"),
                 )}
-                {/* 中身が入れ替わったら、先頭から見せる */}
-                <div key={shown.value} ref={setAsideBody} className="min-h-0 flex-1 overflow-y-auto p-4" />
-                <footer
-                  ref={setAsideFoot}
-                  data-toast-avoid=""
-                  className="flex flex-wrap gap-2 border-t px-4 py-3 empty:hidden"
-                />
-              </div>
-            </aside>
-          )}
+              >
+                <div
+                  style={{ width: isDocked ? asideWidth : "100%" }}
+                  className="flex shrink-0 flex-col border-l bg-raised"
+                >
+                  <h2 className="flex shrink-0 items-center gap-2 border-b px-4 py-3.5 font-bold [&_svg]:size-4.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground">
+                    <span aria-hidden>{shown.icon}</span>
+                    <span className="min-w-0 truncate">{title}</span>
+                  </h2>
+                  {/* 狭い画面では、ヘッダーのボタンが 1 つなので、中のタブで入れ替える */}
+                  {isNarrow && shown.hasButton && listed.length > 1 && (
+                    <Tabs.Root value={shown.value} onValueChange={(next: string) => setAsideValue(next)}>
+                      <AsideTabList tabs={listed} />
+                    </Tabs.Root>
+                  )}
+                  {/* 中身が入れ替わったら、先頭から見せる */}
+                  <div key={shown.value} ref={setAsideBody} className="min-h-0 flex-1 overflow-y-auto p-4" />
+                  <footer
+                    ref={setAsideFoot}
+                    data-toast-avoid=""
+                    className="flex flex-wrap gap-2 border-t px-4 py-3 empty:hidden"
+                  />
+                </div>
+              </aside>
+            )}
+          </div>
+          {hasNav && isPhone && !hidePhoneNav && <NavBar>{phoneNav ?? nav}</NavBar>}
         </div>
-        {hasNav && isPhone && <NavBar>{phoneNav ?? nav}</NavBar>}
-      </div>
+      </InsideFrameContext>
     </AsideContext>
   );
 }
@@ -964,26 +1006,38 @@ interface NavSubItemProps extends Omit<useRender.ComponentProps<"a">, "children"
   label: string;
   /** いま開いている画面か */
   current?: boolean;
+  /** 名前の右に添える短い印（Badge・件数など）。名前と一緒に読み上げます */
+  end?: ReactNode;
 }
 
 /** NavSection の中の項目です。render でルーターのリンクを渡せます */
-export function NavSubItem({ label, current = false, render, ...props }: NavSubItemProps) {
+export function NavSubItem({ label, current = false, end, render, ...props }: NavSubItemProps) {
   const { close } = useContext(NavContext);
+  const body =
+    end === undefined ? (
+      label
+    ) : (
+      <>
+        <span className="min-w-0 flex-1">{label}</span>
+        {/* 印は太字にしない（いまの項目でも、名前だけを強くする） */}
+        <span className="flex shrink-0 items-center font-normal text-muted-foreground text-xs tabular-nums">{end}</span>
+      </>
+    );
   return useRender({
     defaultTagName: "a",
     render:
       render && typeof render !== "function"
-        ? withChildren(render as ReactElement<Record<string, unknown>>, label)
+        ? withChildren(render as ReactElement<Record<string, unknown>>, body)
         : render,
     props: mergeProps<"a">(
       {
         "aria-current": current ? "page" : undefined,
         onClick: close,
         className: cn(
-          "focus-ring -outline-offset-2! relative ml-5.5 flex min-h-8 items-center rounded-r-md py-1 pr-2 pl-4.5 text-sm leading-snug wrap-anywhere transition-[background-color,color] duration-(--duration-fast) pointer-coarse:min-h-10",
+          "focus-ring -outline-offset-2! relative ml-5.5 flex min-h-8 items-center gap-2 rounded-r-md py-1 pr-2 pl-4.5 text-sm leading-snug wrap-anywhere transition-[background-color,color] duration-(--duration-fast) pointer-coarse:min-h-10",
           current ? "font-bold text-foreground" : "text-muted-foreground hover:bg-hover hover:text-foreground",
         ),
-        children: label,
+        children: body,
       },
       props,
     ),

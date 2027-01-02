@@ -29,6 +29,8 @@ interface ListItemProps extends Omit<
   meta?: ReactNode;
   /** 下に並べる種類や状態（Badge） */
   tags?: ReactNode;
+  /** いちばん下に、タイトルの左の端にそろえて置くもの（進み具合の Meter・小さい画像など）。中に、押せるものは置きません */
+  footer?: ReactNode;
   /** タイトルと文の中で強調する語（検索結果） */
   highlight?: readonly string[];
   /** 右下に出す件数。0 のときは出しません */
@@ -72,6 +74,7 @@ export function ListItem({
   icon,
   meta,
   tags,
+  footer,
   highlight = [],
   count = 0,
   countLabel = useMessages().unit,
@@ -145,6 +148,7 @@ export function ListItem({
           </span>
         )}
         {tags && <span className="flex flex-wrap gap-1 pt-1">{tags}</span>}
+        {footer && <span className="block pt-1.5">{footer}</span>}
       </span>
     </>
   );

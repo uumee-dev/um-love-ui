@@ -17,6 +17,7 @@ import {
   type Option,
   MediaCard,
   Pager,
+  Progress,
   pageOf,
   SavedViews,
   SearchInput,
@@ -1147,11 +1148,42 @@ function CompactDemo() {
   );
 }
 
+function ProgressRowsDemo() {
+  return (
+    <DemoRow
+      label="行の下の中身"
+      onPanel
+      note="footer は、タイトルの左の端にそろえて、行のいちばん下に出します。"
+      column
+    >
+      <div style={{ maxWidth: "24rem" }}>
+        <ListItem
+          title="写真の取り込み"
+          meta="今日 14:20"
+          icon={<Images />}
+          footer={<Progress label="写真の取り込み" value={4} max={6} barOnly />}
+          description="4 / 6 枚"
+          onOpen={() => toast.info("写真の取り込みを開きます")}
+        />
+        <ListItem
+          title="請求書の書き出し"
+          meta="昨日"
+          icon={<FileText />}
+          footer={<Progress label="請求書の書き出し" value={12} max={12} barOnly />}
+          description="12 / 12 件"
+          onOpen={() => toast.info("請求書の書き出しを開きます")}
+        />
+      </div>
+    </DemoRow>
+  );
+}
+
 function ListItemDemo() {
   return (
     <>
       <SearchResultsDemo />
       <RelatedDemo />
+      <ProgressRowsDemo />
       <InboxDemo />
       <CompactDemo />
     </>
