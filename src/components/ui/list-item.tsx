@@ -23,6 +23,11 @@ interface ListItemProps extends Omit<
   size?: "sm" | "md";
   /** タイトルを等幅の文字にします（ファイルの名前・値の場所など） */
   mono?: boolean;
+  /**
+   * 1 件を面で囲みます。文の量や、下に置く中身（footer・tags）が行ごとに違う一覧で、どこまでが 1 件かを形で分けます。
+   * 続けて並べると、間が空きます。Panel などの面の上に置きます
+   */
+  framed?: boolean;
   /** 左に置くもの（Avatar・IconTile・アイコン） */
   icon?: ReactNode;
   /** 右上の補足（日時・置き場所など） */
@@ -71,6 +76,7 @@ export function ListItem({
   wrap = false,
   size = "md",
   mono = false,
+  framed = false,
   icon,
   meta,
   tags,
@@ -162,9 +168,22 @@ export function ListItem({
     <div
       data-tone={tone}
       data-slot="list-item"
+      data-framed={framed ? "" : undefined}
       className={cn(
         "flex w-full min-w-0 items-center rounded-lg transition-[background-color,box-shadow] duration-(--duration-base)",
-        current ? "tone-chosen" : opens && !trigger.disabled && "row-glow",
+        // 面で囲む形は、離れて並ぶカードと同じ光り方にする。縁は、押せる行だけ Button の outline と同じ濃さ（押せる印）
+        framed
+          ? cn(
+              "bg-field [&+[data-framed]]:mt-2",
+              current
+                ? "tone-picked"
+                : opens && !trigger.disabled
+                  ? "shadow-[inset_0_0_0_1px_var(--control-line)] hover:bg-hover-2 hover:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--row-light,var(--primary-ink))_70%,transparent)]"
+                  : "shadow-[inset_0_0_0_1px_var(--border)]",
+            )
+          : current
+            ? "tone-chosen"
+            : opens && !trigger.disabled && "row-glow",
         tone !== "primary" && "[--row-light:var(--tone)]",
         unavailable !== undefined && "border border-dashed text-muted-foreground",
       )}

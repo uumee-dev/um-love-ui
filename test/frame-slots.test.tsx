@@ -76,3 +76,18 @@ test("読むだけの Badge は枠を付けず、押せる Badge と操作の付
     renderToStaticMarkup(<Badge actions={[{ label: "Remove", icon: null, onClick: () => {} }]}>Draft</Badge>),
   ).toContain("tone-tile");
 });
+
+test("ListItem の framed は、押せる行に押せる印の縁を、読むだけの行に薄い縁を付ける", () => {
+  const open = renderToStaticMarkup(<ListItem framed title="A" onOpen={() => {}} />);
+  expect(open).toContain("data-framed");
+  expect(open).toContain("var(--control-line)");
+  expect(open).not.toContain("row-glow");
+  const read = renderToStaticMarkup(<ListItem framed title="A" />);
+  expect(read).toContain("var(--border)");
+  expect(read).not.toContain("var(--control-line)");
+  expect(renderToStaticMarkup(<ListItem framed current title="A" onOpen={() => {}} />)).toContain("tone-picked");
+  // 省いたときは、これまでどおり
+  const plain = renderToStaticMarkup(<ListItem title="A" onOpen={() => {}} />);
+  expect(plain).toContain("row-glow");
+  expect(plain).not.toContain("data-framed");
+});
