@@ -1,0 +1,53 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, test } from "vitest";
+import { AppFrame, NavGroup, NavItem, NavSection, NavSubItem } from "../src/components/ui/app-frame";
+import { ListItem } from "../src/components/ui/list-item";
+
+const nav = (
+  <NavGroup>
+    <NavItem label="Files" icon={null} href="/files" />
+    <NavSection label="Places" icon={null} defaultOpen>
+      <NavSubItem label="Roof" href="/roof" end="2 left" />
+      <NavSubItem label="Annex" href="/annex" />
+    </NavSection>
+  </NavGroup>
+);
+
+test("header を false にすると、ヘッダーを出さず、移動は残す", () => {
+  const html = renderToStaticMarkup(
+    <AppFrame header={false} nav={nav} storageKey={null}>
+      body
+    </AppFrame>,
+  );
+  expect(html).not.toContain("<header");
+  expect(html).toContain('href="/files"');
+  expect(html).toContain("body");
+});
+
+test("header を省くと、これまでどおりアプリの名前を出す", () => {
+  const html = renderToStaticMarkup(
+    <AppFrame brand="Library" nav={nav} storageKey={null}>
+      body
+    </AppFrame>,
+  );
+  expect(html).toMatch(/<header[^>]*>.*Library/s);
+});
+
+test("NavSubItem の end は、名前の後ろに、リンクの中に出す", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <NavSubItem label="Roof" href="/roof" end="2 left" />
+      <NavSubItem label="Annex" href="/annex" />
+    </>,
+  );
+  expect(html).toMatch(/<a[^>]*href="\/roof"[^>]*>.*Roof.*2 left.*?<\/a>/s);
+  // 印のない項目は、これまでと同じく名前だけ
+  expect(html).toMatch(/<a[^>]*href="\/annex"[^>]*>Annex<\/a>/);
+});
+
+test("ListItem の footer は、行の中の、タイトルと同じ列に出す", () => {
+  const html = renderToStaticMarkup(<ListItem title="Import" tags="tag" footer={<i>bar</i>} onOpen={() => {}} />);
+  expect(html.indexOf("Import")).toBeLessThan(html.indexOf("<i>bar</i>"));
+  expect(html.indexOf("tag")).toBeLessThan(html.indexOf("<i>bar</i>"));
+  expect(html).toMatch(/<button[^>]*>.*<i>bar<\/i>.*<\/button>/s);
+});

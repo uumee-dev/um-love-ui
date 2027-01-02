@@ -77,6 +77,8 @@ const NAV = [
 ] as const;
 
 const PLACES = ["本館 1 階", "本館 3 階", "別館", "屋上"];
+/** 場所ごとの、点検の残り。0 の場所には印を出さない */
+const PLACE_LEFT: Record<string, number> = { "本館 1 階": 2, 別館: 5 };
 
 const EQUIPMENT = [
   { name: "空調機 2 号", note: "1 月 12 日に点検" },
@@ -129,6 +131,7 @@ function AppFrameDemo() {
                       label={name}
                       href="#"
                       current={name === place}
+                      end={PLACE_LEFT[name] ? `残り ${PLACE_LEFT[name]} 件` : undefined}
                       onClick={(event) => {
                         event.preventDefault();
                         setPlace(name);
@@ -1085,6 +1088,67 @@ function SceneFrameDemo() {
   );
 }
 
+function HeaderlessDemo() {
+  const [opened, setOpened] = useState(false);
+  return (
+    <DemoRow
+      label="ヘッダーなし"
+      note="ヘッダーに置く物がアプリの名前しかないときは、header を false にして、読む所を広く取ります。スマホで、開いた 1 件の下に入力欄を置く画面では、hidePhoneNav で下の並びも隠し、戻る操作を画面の中に置きます。"
+      column
+    >
+      <div style={{ height: "18rem", overflow: "hidden", borderRadius: "var(--radius)" }}>
+        <AppFrame
+          header={false}
+          hidePhoneNav={opened}
+          storageKey={null}
+          nav={
+            <NavGroup>
+              <NavItem
+                label="設備"
+                icon={<Wrench />}
+                tone="pink"
+                href="#"
+                current
+                onClick={(event) => {
+                  event.preventDefault();
+                  setOpened(false);
+                }}
+              />
+              <NavItem label="設定" icon={<Settings2 />} href="#" onClick={(event) => event.preventDefault()} />
+            </NavGroup>
+          }
+        >
+          {opened ? (
+            <Stack gap="md">
+              <div>
+                <Button variant="ghost" size="sm" onClick={() => setOpened(false)}>
+                  設備の一覧に戻る
+                </Button>
+              </div>
+              <Panel title={EQUIPMENT[0].name}>
+                <Text>{EQUIPMENT[0].note}</Text>
+              </Panel>
+            </Stack>
+          ) : (
+            <Panel title="今月の点検">
+              <ListItem title={EQUIPMENT[0].name} description={EQUIPMENT[0].note} onOpen={() => setOpened(true)} />
+            </Panel>
+          )}
+        </AppFrame>
+      </div>
+    </DemoRow>
+  );
+}
+
+function AppFrameDemos() {
+  return (
+    <>
+      <AppFrameDemo />
+      <HeaderlessDemo />
+    </>
+  );
+}
+
 function ScenePatternDemo() {
   return (
     <DemoRow
@@ -1180,7 +1244,7 @@ function SceneDemos() {
 }
 
 export const demos: DemoMap = {
-  "app-frame": AppFrameDemo,
+  "app-frame": AppFrameDemos,
   layout: LayoutDemo,
   "list-detail": ListDetailDemo,
   "detail-pane": DetailPaneDemo,

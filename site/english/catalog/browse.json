@@ -278,5 +278,14 @@
   "一覧のコンポーネントを、呼び方と単位だけを替えて組みます": "Builds the list components with only the names and units changed",
   "ビューは、絞り込みを名前と一緒に持つ": "A view keeps its filters together with its name",
   "ページを送ると選んだ行が見えなくなるので、表示の外の数を出す": "Selected rows go out of view when the page changes, so show how many are hidden",
-  "ja": "en"
+  "ja": "en",
+  "行の下の中身": "Content below the row",
+  "footer は、タイトルの左の端にそろえて、行のいちばん下に出します。": "footer sits at the bottom of the row, aligned with the left edge of the title.",
+  "写真の取り込み": "Photo import",
+  "今日 14:20": "Today 14:20",
+  "4 / 6 枚": "4 / 6 photos",
+  "写真の取り込みを開きます": "Opening the photo import",
+  "請求書の書き出し": "Invoice export",
+  "12 / 12 件": "12 / 12 invoices",
+  "請求書の書き出しを開きます": "Opening the invoice export"
 }
