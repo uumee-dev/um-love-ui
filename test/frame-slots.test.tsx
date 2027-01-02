@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { AppFrame, NavGroup, NavItem, NavSection, NavSubItem } from "../src/components/ui/app-frame";
+import { Composer } from "../src/components/ui/composer";
 import { ListItem } from "../src/components/ui/list-item";
 
 const nav = (
@@ -96,4 +97,12 @@ test("ListItem の framed と unavailable を一緒に使うと、縁は点線�
   const html = renderToStaticMarkup(<ListItem framed title="A" unavailable="B" onOpen={() => {}} />);
   expect(html).toContain("border-dashed");
   expect(html).not.toContain("inset_0_0_0_1px");
+});
+
+test("Composer の送信のボタンは、送れない間も枠と地を残す", () => {
+  const html = renderToStaticMarkup(<Composer value="" onValueChange={() => {}} onSubmit={() => {}} />);
+  const submit = html.slice(html.lastIndexOf("<button"));
+  expect(submit).toContain("disabled");
+  expect(submit).toContain("bg-field");
+  expect(submit).toContain("var(--control-line)");
 });
