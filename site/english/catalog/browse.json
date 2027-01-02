@@ -287,5 +287,16 @@
   "写真の取り込みを開きます": "Opening the photo import",
   "請求書の書き出し": "Invoice export",
   "12 / 12 件": "12 / 12 invoices",
-  "請求書の書き出しを開きます": "Opening the invoice export"
+  "請求書の書き出しを開きます": "Opening the invoice export",
+  "1 件を面で囲む": "Frame each item",
+  "文の量や、下に置く中身が行ごとに違うときは、framed で 1 件ずつを面にします。どこまでが 1 件かが、読まなくても分かります。": "When the amount of text or the content below differs from row to row, framed puts each item on its own surface. Where one item ends is clear without reading.",
+  "6 枚のうち 4 枚を取り込みました。残りの 2 枚は、形式を確かめています。": "4 of 6 photos have been imported. The format of the other 2 is being checked.",
+  "処理中": "In progress",
+  "完了": "Done",
+  "12 件を書き出しました。": "12 invoices were exported.",
+  "古い見積書の整理": "Tidy up old quotes",
+  "12/28": "12/28",
+  "3 年より前の見積書を、保管庫へ移します。移す前に、取引先ごとの件数を確かめてください。": "Quotes older than 3 years move to the archive. Check the count for each client before moving them.",
+  "読むだけの行は、縁が薄くなります": "A read-only row gets a lighter edge",
+  "取り込みの記録.txt": "import-log.txt"
 }

@@ -1178,12 +1178,68 @@ function ProgressRowsDemo() {
   );
 }
 
+function FramedRowsDemo() {
+  const [current, setCurrent] = useState("import");
+  return (
+    <DemoRow
+      label="1 件を面で囲む"
+      onPanel
+      note="文の量や、下に置く中身が行ごとに違うときは、framed で 1 件ずつを面にします。どこまでが 1 件かが、読まなくても分かります。"
+      column
+    >
+      <div style={{ maxWidth: "26rem" }}>
+        <ListItem
+          framed
+          wrap
+          title="写真の取り込み"
+          meta="今日 14:20"
+          icon={<Images />}
+          description="6 枚のうち 4 枚を取り込みました。残りの 2 枚は、形式を確かめています。"
+          tags={<Badge tone="info">処理中</Badge>}
+          footer={<Progress label="写真の取り込み" value={4} max={6} barOnly />}
+          current={current === "import"}
+          onOpen={() => setCurrent("import")}
+        />
+        <ListItem
+          framed
+          wrap
+          title="請求書の書き出し"
+          meta="昨日"
+          icon={<FileText />}
+          description="12 件を書き出しました。"
+          tags={<Badge tone="success">完了</Badge>}
+          current={current === "export"}
+          onOpen={() => setCurrent("export")}
+        />
+        <ListItem
+          framed
+          wrap
+          title="古い見積書の整理"
+          meta="12/28"
+          icon={<FileText />}
+          description="3 年より前の見積書を、保管庫へ移します。移す前に、取引先ごとの件数を確かめてください。"
+          current={current === "archive"}
+          onOpen={() => setCurrent("archive")}
+        />
+        <ListItem
+          framed
+          title="取り込みの記録.txt"
+          description="読むだけの行は、縁が薄くなります"
+          icon={<FileText />}
+        />
+        <ListItem framed title="見積書_旧.pdf" unavailable="削除されました" icon={<FileText />} />
+      </div>
+    </DemoRow>
+  );
+}
+
 function ListItemDemo() {
   return (
     <>
       <SearchResultsDemo />
       <RelatedDemo />
       <ProgressRowsDemo />
+      <FramedRowsDemo />
       <InboxDemo />
       <CompactDemo />
     </>

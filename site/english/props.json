@@ -1125,5 +1125,6 @@
   "追加した行の数": "The number of added lines",
   "削除した行の数": "The number of removed lines",
   "途中で書き残した文。渡すと、ほかの項目の代わりに文を出します": "Text written along the way. Pass it to show the text instead of the other items",
-  "カードで並べるときの、1 つの最小の幅（rem）。入る数だけ横に並びます。説明の長い選択肢では、20 ほどに広げます": "The minimum width (rem) of one card when shown as cards. As many as fit sit side by side. Widen it to about 20 for options with long descriptions"
+  "カードで並べるときの、1 つの最小の幅（rem）。入る数だけ横に並びます。説明の長い選択肢では、20 ほどに広げます": "The minimum width (rem) of one card when shown as cards. As many as fit sit side by side. Widen it to about 20 for options with long descriptions",
+  "1 件を面で囲みます。文の量や、下に置く中身（footer・tags）が行ごとに違う一覧で、どこまでが 1 件かを形で分けます。続けて並べると、間が空きます。Panel などの面の上に置きます": "Puts the item on its own surface. In a list where the amount of text or the content below (footer, tags) differs from row to row, the shape shows where one item ends. Items placed one after another get a gap between them. Place it on a surface such as Panel"
 }
