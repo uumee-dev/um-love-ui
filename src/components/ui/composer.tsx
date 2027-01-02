@@ -246,10 +246,10 @@ export function Composer({
               {stopLabel}
             </Button>
           ) : (
-            // 送れない間は塗らない（塗りのまま薄くすると、濁った色に見える）
+            // 送れない間は塗らない（塗りのまま薄くすると、濁った色に見える）。枠と地は残す（字だけにすると、文に見える）
             <Button
               size="sm"
-              variant={canSubmit ? "solid" : "ghost"}
+              variant={canSubmit ? "solid" : "outline"}
               disabled={!canSubmit}
               loading={pending}
               onClick={submit}
