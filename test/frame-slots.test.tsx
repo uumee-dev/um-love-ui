@@ -51,3 +51,19 @@ test("ListItem の footer は、行の中の、タイトルと同じ列に出す
   expect(html.indexOf("tag")).toBeLessThan(html.indexOf("<i>bar</i>"));
   expect(html).toMatch(/<button[^>]*>.*<i>bar<\/i>.*<\/button>/s);
 });
+
+test("RadioGroup と CheckboxGroup のカードは、cardMin を省くと 13rem、渡すとその幅で並べる", async () => {
+  const { RadioGroup } = await import("../src/components/ui/radio-group");
+  const { CheckboxGroup } = await import("../src/components/ui/checkbox");
+  const options = [
+    { value: "a", label: "A" },
+    { value: "b", label: "B" },
+  ];
+  for (const Group of [RadioGroup, CheckboxGroup]) {
+    expect(renderToStaticMarkup(<Group cards options={options} aria-label="x" />)).toContain("min(100%, 13rem)");
+    expect(renderToStaticMarkup(<Group cards cardMin={20} options={options} aria-label="x" />)).toContain(
+      "min(100%, 20rem)",
+    );
+    expect(renderToStaticMarkup(<Group options={options} aria-label="x" />)).not.toContain("grid-template-columns");
+  }
+});

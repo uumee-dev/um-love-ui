@@ -474,5 +474,14 @@
   "検索のデモで使う、番号の付いた取引先": "Numbered clients for the search demos",
   "呼び出し側で検索する宛先。値は社員番号で、欄には名前が出る": "Recipients searched by your app. The value is a staff number, and the field shows the name",
   "en-US": "fr-FR",
-  "/\\[参考\\d+\\]/g": "/\\[Ref \\d+\\]/g"
+  "/\\[参考\\d+\\]/g": "/\\[Ref \\d+\\]/g",
+  "説明の長いカード": "Cards with long descriptions",
+  "説明が細く折れるときは、cardMin でカードの最小の幅を広げます。": "When descriptions wrap into a thin column, widen the minimum card width with cardMin.",
+  "保存する場所": "Where to save",
+  "共有フォルダ": "Shared folder",
+  "メンバー全員が開けます。外の人に見せる前の下書きは、置かないでください": "Every member can open it. Don’t keep drafts here before they are ready for people outside",
+  "自分だけのフォルダ": "Private folder",
+  "ほかの人には見えません。共有するときは、後から共有フォルダへ移します": "No one else can see it. Move items to the shared folder later when you want to share them",
+  "保管庫": "Archive",
+  "書き換えられない形で残します。取り出すには、管理者の操作が要ります": "Kept in a form that can’t be changed. Taking items out needs an administrator"
 }

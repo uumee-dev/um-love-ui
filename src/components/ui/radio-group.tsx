@@ -17,6 +17,8 @@ interface RadioGroupProps<Value extends string> extends FieldTexts, FormProps {
   onClear?: () => void;
   /** 枠の付いたカードで並べます。選ぶと何が変わるかを、説明に書くときに使います */
   cards?: boolean;
+  /** カードで並べるときの、1 つの最小の幅（rem）。入る数だけ横に並びます。説明の長い選択肢では、20 ほどに広げます */
+  cardMin?: number;
   /**
    * 選択肢にポインターを乗せる・フォーカスするとその値、離れると null で呼びます。
    * 決める前の結果を、ほかの場所（Meter の next など）に出すのに使います
@@ -39,6 +41,7 @@ export function RadioGroup<Value extends string>({
   onValueChange,
   onClear,
   cards = false,
+  cardMin = 13,
   onPreviewChange,
   disabled = false,
   name,
@@ -50,14 +53,23 @@ export function RadioGroup<Value extends string>({
     if (next === null) onClear?.();
     else onValueChange?.(next);
   });
-  const [ref, columns] = useColumns<HTMLDivElement>(options.length, 13, 0.625);
+  const [ref, columns] = useColumns<HTMLDivElement>(options.length, cardMin, 0.625);
   return (
     <Field label={label} description={description} error={error} optional={optional} help={help} action={action}>
       {reset}
       <BaseGroup
         ref={cards ? ref : undefined}
         // 4 つが 3 + 1 にならないように、列の数を選ぶ
-        style={cards && columns ? { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` } : undefined}
+        style={
+          cards
+            ? {
+                // 幅を測るまでは、入る数だけ並べておく
+                gridTemplateColumns: columns
+                  ? `repeat(${columns}, minmax(0, 1fr))`
+                  : `repeat(auto-fill, minmax(min(100%, ${cardMin}rem), 1fr))`,
+              }
+            : undefined
+        }
         aria-label={ariaLabel}
         value={now}
         onValueChange={(next) => setNow(next as Value)}
@@ -66,7 +78,7 @@ export function RadioGroup<Value extends string>({
         required={required}
         readOnly={readOnly}
         className={cn(
-          cards ? "grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-2.5" : "flex flex-col gap-3",
+          cards ? "grid gap-2.5" : "flex flex-col gap-3",
           // どの列数でも 1 つ余るときは、最後の 1 つを 1 段いっぱいにする
           cards && columns && columns > 1 && options.length % columns === 1 && "*:last:col-span-full",
         )}
