@@ -65,9 +65,12 @@ export function Badge({
   const hasActions = actions.length > 0;
   const paint = onImage ? "bg-[color-mix(in_oklab,var(--tone)_26%,var(--veil))] text-tone-ink" : "tone-tile";
   const height = size === "sm" ? "min-h-5" : "min-h-6";
+  // 押せない札は、塗りだけにする。枠は「押せる」の印なので、押せる札と Button だけが持つ
+  const isPlain = onClick === undefined && !hasActions && !onImage;
   const look = cn(
     "inline-flex max-w-full items-center gap-1 rounded-sm font-bold",
-    paint,
+    // tone-tile から枠を除いた塗り。後から打ち消すと、CSS の並び順に頼ることになる
+    isPlain ? "bg-[color-mix(in_oklab,var(--tone)_18%,transparent)] text-tone-ink" : paint,
     height,
     size === "sm" ? "px-1.5 text-2xs [&_svg]:size-3" : "px-2 text-xs [&_svg]:size-3.5",
     wrap ? "py-0.5 text-left leading-snug" : "shrink-0",
@@ -212,7 +215,7 @@ export function BadgeList({ items, max = 3, unit = useMessages().unit }: BadgeLi
                 "focus-ring pointer-events-auto relative inline-flex h-6 shrink-0 cursor-pointer items-center rounded-sm px-2 font-bold text-xs tabular-nums after:absolute after:-inset-1",
                 isOnImage
                   ? "bg-[color-mix(in_oklab,var(--tone)_26%,var(--veil))] text-tone-ink"
-                  : "bg-field text-muted-foreground hover:text-foreground",
+                  : "bg-field text-muted-foreground shadow-[inset_0_0_0_1px_var(--control-line)] hover:text-foreground",
               )}
             >
               +{rest.length}
