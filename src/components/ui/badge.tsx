@@ -99,7 +99,8 @@ export function Badge({
       {body}
     </button>
   ) : (
-    <span data-on-image={image} data-tone={tone} title={hint} className={look}>
+    // 押せない札は、塗りだけにする。枠は「押せる」の印なので、押せる札と Button だけが持つ
+    <span data-on-image={image} data-tone={tone} title={hint} className={cn(look, !hasActions && "shadow-none")}>
       {body}
     </span>
   );

@@ -67,3 +67,12 @@ test("RadioGroup と CheckboxGroup のカードは、cardMin を省くと 13rem�
     expect(renderToStaticMarkup(<Group options={options} aria-label="x" />)).not.toContain("grid-template-columns");
   }
 });
+
+test("読むだけの Badge は枠を付けず、押せる Badge と操作の付いた Badge は枠を残す", async () => {
+  const { Badge } = await import("../src/components/ui/badge");
+  expect(renderToStaticMarkup(<Badge>Draft</Badge>)).toContain("shadow-none");
+  expect(renderToStaticMarkup(<Badge onClick={() => {}}>Draft</Badge>)).not.toContain("shadow-none");
+  expect(
+    renderToStaticMarkup(<Badge actions={[{ label: "Remove", icon: null, onClick: () => {} }]}>Draft</Badge>),
+  ).not.toContain("shadow-none");
+});
