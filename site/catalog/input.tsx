@@ -949,6 +949,31 @@ function RadioGroupDemo() {
           ]}
         />
       </DemoRow>
+      <DemoRow label="説明の長いカード" note="説明が細く折れるときは、cardMin でカードの最小の幅を広げます。" column>
+        <RadioGroup
+          cards
+          cardMin={20}
+          label="保存する場所"
+          defaultValue="shared"
+          options={[
+            {
+              value: "shared",
+              label: "共有フォルダ",
+              description: "メンバー全員が開けます。外の人に見せる前の下書きは、置かないでください",
+            },
+            {
+              value: "private",
+              label: "自分だけのフォルダ",
+              description: "ほかの人には見えません。共有するときは、後から共有フォルダへ移します",
+            },
+            {
+              value: "archive",
+              label: "保管庫",
+              description: "書き換えられない形で残します。取り出すには、管理者の操作が要ります",
+            },
+          ]}
+        />
+      </DemoRow>
     </>
   );
 }

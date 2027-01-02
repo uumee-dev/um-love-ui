@@ -1124,5 +1124,6 @@
   "対象の後ろに添える補足（「新規作成」など）": "A note after the target, such as “New”",
   "追加した行の数": "The number of added lines",
   "削除した行の数": "The number of removed lines",
-  "途中で書き残した文。渡すと、ほかの項目の代わりに文を出します": "Text written along the way. Pass it to show the text instead of the other items"
+  "途中で書き残した文。渡すと、ほかの項目の代わりに文を出します": "Text written along the way. Pass it to show the text instead of the other items",
+  "カードで並べるときの、1 つの最小の幅（rem）。入る数だけ横に並びます。説明の長い選択肢では、20 ほどに広げます": "The minimum width (rem) of one card when shown as cards. As many as fit sit side by side. Widen it to about 20 for options with long descriptions"
 }
